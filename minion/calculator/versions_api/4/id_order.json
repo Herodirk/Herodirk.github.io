@@ -5,7 +5,7 @@
     "inferno_grade", "inferno_distillate", "inferno_eyedrops", "rising_celsius_override",
     "afk", "afkpet", "afkpet_rarity", "afkpet_lvl", "enchanted_clock", "special_layout", "potato_accessory",
     "combat_wisdom", "mining_wisdom", "farming_wisdom", "fishing_wisdom", "foraging_wisdom", "alchemy_wisdom",
-    "mayor",
+    "PERK_PROSPECTION", "PERK_PET_XP_BUFF", "PERK_SHARING_IS_CARING", "PERK_TURBO_MINIONS", "PERK_MOAR_SKILLZ", "PERK_QUAD_TAXES",
     "levelingpet", "levelingpet_rarity", "taming", "falcon_attribute", "toucan_attribute", "pet_exp_boost", "beastmaster",
     "expsharepet", "expsharepet_rarity", "expsharepetslot2", "expsharepetslot2_rarity", "expsharepetslot3", "expsharepetslot3_rarity", "expshareitem",
     "sell_loc", "bazaar_sell_type", "bazaar_buy_type", "bazaar_taxes", "bazaar_flipper", "sell_form",

@@ -1382,7 +1382,7 @@
             }
         },
         "compact_tier": 0,
-        "collection": "PRISMARINE_CRYSTYALS"
+        "collection": "PRISMARINE_CRYSTALS"
     },
     "PRISMARINE_SHARD": {
         "compacting": {
@@ -1434,7 +1434,7 @@
     },
     "ENCHANTED_PRISMARINE_CRYSTALS": {
         "compact_tier": 1,
-        "collection": "PRISMARINE_CRYSTYALS",
+        "collection": "PRISMARINE_CRYSTALS",
         "collection_amount": 80
     },
     "ENCHANTED_PRISMARINE_SHARD": {
@@ -7442,16 +7442,9 @@
             }
         }
     },
-    "MAYOR_AATROX": {
-        "display": "Aatrox",
-        "speed_boost": 0,
-        "drop_multiplier": 1,
-        "xp_multiplier": 1,
-        "tax_multiplier": 1,
-        "affected_minions": null
-    },
-    "MAYOR_COLE": {
-        "display": "Cole",
+    "PERK_PROSPECTION": {
+        "display": "Prospection",
+        "mayor": "Cole",
         "speed_boost": 25,
         "drop_multiplier": 1,
         "xp_multiplier": 1,
@@ -7460,84 +7453,49 @@
             "mining_minion"
         ]
     },
-    "MAYOR_DIANA": {
-        "display": "Diana",
+    "PERK_PET_XP_BUFF": {
+        "display": "Pet XP Buff",
+        "mayor": "Diana",
         "speed_boost": 0,
         "drop_multiplier": 1,
         "xp_multiplier": 1,
         "tax_multiplier": 1,
         "affected_minions": []
     },
-    "MAYOR_DIAZ": {
-        "display": "Diaz",
+    "PERK_SHARING_IS_CARING": {
+        "display": "Sharing is Caring",
+        "mayor": "Diana",
         "speed_boost": 0,
         "drop_multiplier": 1,
         "xp_multiplier": 1,
         "tax_multiplier": 1,
-        "affected_minions": null
+        "affected_minions": []
     },
-    "MAYOR_FINNEGAN": {
-        "display": "Finnegan",
-        "speed_boost": 0,
-        "drop_multiplier": 1,
-        "xp_multiplier": 1,
-        "tax_multiplier": 1,
-        "affected_minions": null
-    },
-    "MAYOR_FOXY": {
-        "display": "Foxy",
-        "speed_boost": 0,
-        "drop_multiplier": 1,
-        "xp_multiplier": 1,
-        "tax_multiplier": 1,
-        "affected_minions": null
-    },
-    "MAYOR_MARINA": {
-        "display": "Marina",
-        "speed_boost": 0,
-        "drop_multiplier": 1,
-        "xp_multiplier": 1,
-        "tax_multiplier": 1,
-        "affected_minions": null
-    },
-    "MAYOR_PAUL": {
-        "display": "Paul",
-        "speed_boost": 0,
-        "drop_multiplier": 1,
-        "xp_multiplier": 1,
-        "tax_multiplier": 1,
-        "affected_minions": null
-    },
-    "MAYOR_JERRY": {
-        "display": "Jerry",
-        "speed_boost": 0,
-        "drop_multiplier": 1,
-        "xp_multiplier": 1,
-        "tax_multiplier": 1,
-        "affected_minions": null
-    },
-    "MAYOR_DERPY": {
-        "display": "Derpy",
+    "PERK_TURBO_MINIONS": {
+        "display": "TURBO MINIONS!!!",
+        "mayor": "Derpy",
         "speed_boost": 0,
         "drop_multiplier": 2,
-        "xp_multiplier": 1.5,
-        "tax_multiplier": 4,
+        "xp_multiplier": 1,
+        "tax_multiplier": 1,
         "affected_minions": []
     },
-    "MAYOR_SCORPIUS": {
-        "display": "Scorpius",
+    "PERK_MOAR_SKILLZ": {
+        "display": "MOAR SKILLZ!!!",
+        "mayor": "Derpy",
+        "speed_boost": 0,
+        "drop_multiplier": 1,
+        "xp_multiplier": 1.5,
+        "tax_multiplier": 1,
+        "affected_minions": []
+    },
+    "PERK_QUAD_TAXES": {
+        "display": "QUAD TAXES!!!",
+        "mayor": "Derpy",
         "speed_boost": 0,
         "drop_multiplier": 1,
         "xp_multiplier": 1,
-        "tax_multiplier": 1,
-        "affected_minions": null
-    },
-    "MAYOR_AURA": {
-        "display": "Aura",
-        "speed_boost": 0,
-        "drop_multiplier": 1,
-        "xp_multiplier": 1.5,
-        "tax_multiplier": 2,
+        "tax_multiplier": 4,
         "affected_minions": []
     },
     "PET_CUSTOM_PET": {
