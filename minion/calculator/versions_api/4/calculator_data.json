@@ -279,7 +279,17 @@
         "collection": "SAND"
     },
     "ENCHANTED_SAND": {
+        "compacting": {
+            "compact": {
+                "makes": "ENCHANTED_GLASS",
+                "per": 160
+            }
+        },
         "compact_tier": 1,
+        "collection": "SAND"
+    },
+    "ENCHANTED_GLASS": {
+        "compact_tier": 2,
         "collection": "SAND"
     },
     "SAND:1": {
@@ -498,6 +508,46 @@
     "ENCHANTED_COAL_BLOCK": {
         "compact_tier": 2,
         "collection": "COAL"
+    },
+    "COPPER_INGOT": {
+        "compacting": {
+            "block": {
+                "makes": "COPPER_BLOCK",
+                "per": 9
+            },
+            "compact": {
+                "makes": "ENCHANTED_COPPER_INGOT",
+                "per": 160
+            }
+        },
+        "compact_tier": 0,
+        "collection": "COPPER_INGOT"
+    },
+    "COPPER_BLOCK": {
+        "compacting": {
+            "compact": {
+                "makes": "ENCHANTED_COPPER_INGOT",
+                "amount": 9,
+                "per": 160
+            }
+        },
+        "compact_tier": 0,
+        "collection": "COPPER_INGOT",
+        "collection_amount": 9
+    },
+    "ENCHANTED_COPPER_INGOT": {
+        "compacting": {
+            "compact": {
+                "makes": "ENCHANTED_COPPER_BLOCK",
+                "per": 160
+            }
+        },
+        "compact_tier": 1,
+        "collection": "COPPER_INGOT"
+    },
+    "ENCHANTED_COPPER_BLOCK": {
+        "compact_tier": 2,
+        "collection": "COPPER_INGOT"
     },
     "IRON_ORE": {
         "compact_tier": 0
@@ -1344,66 +1394,6 @@
         "compact_tier": 0,
         "collection": "RAW_FISH"
     },
-    "RAW_FISH:1": {
-        "compacting": {
-            "compact": {
-                "makes": "ENCHANTED_RAW_SALMON",
-                "per": 160
-            }
-        },
-        "compact_tier": 0,
-        "collection": "RAW_FISH:1"
-    },
-    "RAW_FISH:3": {
-        "compacting": {
-            "compact": {
-                "makes": "ENCHANTED_PUFFERFISH",
-                "per": 160
-            }
-        },
-        "compact_tier": 0,
-        "collection": "RAW_FISH:3"
-    },
-    "RAW_FISH:2": {
-        "compacting": {
-            "compact": {
-                "makes": "ENCHANTED_CLOWNFISH",
-                "per": 160
-            }
-        },
-        "compact_tier": 0,
-        "collection": "RAW_FISH:2"
-    },
-    "PRISMARINE_CRYSTALS": {
-        "compacting": {
-            "compact": {
-                "makes": "ENCHANTED_PRISMARINE_CRYSTALS",
-                "per": 80
-            }
-        },
-        "compact_tier": 0,
-        "collection": "PRISMARINE_CRYSTALS"
-    },
-    "PRISMARINE_SHARD": {
-        "compacting": {
-            "compact": {
-                "makes": "ENCHANTED_PRISMARINE_SHARD",
-                "per": 80
-            }
-        },
-        "compact_tier": 0,
-        "collection": "PRISMARINE_SHARD"
-    },
-    "SPONGE": {
-        "compacting": {
-            "compact": {
-                "makes": "ENCHANTED_SPONGE",
-                "per": 40
-            }
-        },
-        "compact_tier": 0,
-        "collection": "SPONGE"
-    },
     "ENCHANTED_RAW_FISH": {
         "compacting": {
             "compact": {
@@ -1414,57 +1404,9 @@
         "compact_tier": 1,
         "collection": "RAW_FISH"
     },
-    "ENCHANTED_RAW_SALMON": {
-        "compacting": {
-            "compact": {
-                "makes": "ENCHANTED_COOKED_SALMON",
-                "per": 160
-            }
-        },
-        "compact_tier": 1,
-        "collection": "RAW_FISH:1"
-    },
-    "ENCHANTED_PUFFERFISH": {
-        "compact_tier": 1,
-        "collection": "RAW_FISH:3"
-    },
-    "ENCHANTED_CLOWNFISH": {
-        "compact_tier": 1,
-        "collection": "RAW_FISH:2"
-    },
-    "ENCHANTED_PRISMARINE_CRYSTALS": {
-        "compact_tier": 1,
-        "collection": "PRISMARINE_CRYSTALS",
-        "collection_amount": 80
-    },
-    "ENCHANTED_PRISMARINE_SHARD": {
-        "compact_tier": 1,
-        "collection": "PRISMARINE_SHARD",
-        "collection_amount": 80
-    },
-    "ENCHANTED_SPONGE": {
-        "compacting": {
-            "compact": {
-                "makes": "ENCHANTED_WET_SPONGE",
-                "per": 40
-            }
-        },
-        "compact_tier": 1,
-        "collection": "SPONGE",
-        "collection_amount": 40
-    },
     "ENCHANTED_COOKED_FISH": {
         "compact_tier": 2,
         "collection": "RAW_FISH"
-    },
-    "ENCHANTED_COOKED_SALMON": {
-        "compact_tier": 2,
-        "collection": "RAW_FISH:1"
-    },
-    "ENCHANTED_WET_SPONGE": {
-        "compact_tier": 2,
-        "collection": "SPONGE",
-        "collection_amount": 1600
     },
     "WATER_LILY": {
         "compacting": {
@@ -1489,6 +1431,158 @@
     "CONDENSED_WATER_LILY": {
         "compact_tier": 2,
         "collection": "WATER_LILY"
+    },
+    "SPONGE": {
+        "compacting": {
+            "compact": {
+                "makes": "ENCHANTED_SPONGE",
+                "per": 160
+            }
+        },
+        "compact_tier": 0,
+        "collection": "SPONGE"
+    },
+    "ENCHANTED_SPONGE": {
+        "compacting": {
+            "compact": {
+                "makes": "ENCHANTED_WET_SPONGE",
+                "per": 160
+            }
+        },
+        "compact_tier": 1,
+        "collection": "SPONGE"
+    },
+    "ENCHANTED_WET_SPONGE": {
+        "compact_tier": 2,
+        "collection": "SPONGE"
+    },
+    "INK_SACK": {
+        "compacting": {
+            "compact": {
+                "makes": "ENCHANTED_INK_SACK",
+                "per": 80
+            }
+        },
+        "compact_tier": 0,
+        "collection": "INK_SACK"
+    },
+    "ENCHANTED_INK_SACK": {
+        "compacting": {
+            "compact": {
+                "makes": "ENCHANTED_INK_PUDDLE",
+                "per": 160
+            }
+        },
+        "compact_tier": 1,
+        "collection": "INK_SACK",
+        "collection_amount": 80
+    },
+    "ENCHANTED_INK_PUDDLE": {
+        "compact_tier": 2,
+        "collection": "INK_SACK",
+        "collection_amount": 12800
+    },
+    "RAW_FISH:1": {
+        "compacting": {
+            "compact": {
+                "makes": "ENCHANTED_RAW_SALMON",
+                "per": 160
+            }
+        },
+        "compact_tier": 0,
+        "collection": "RAW_FISH:1"
+    },
+    "ENCHANTED_RAW_SALMON": {
+        "compacting": {
+            "compact": {
+                "makes": "ENCHANTED_COOKED_SALMON",
+                "per": 160
+            }
+        },
+        "compact_tier": 1,
+        "collection": "RAW_FISH:1"
+    },
+    "ENCHANTED_COOKED_SALMON": {
+        "compact_tier": 2,
+        "collection": "RAW_FISH:1"
+    },
+    "RAW_FISH:3": {
+        "compacting": {
+            "compact": {
+                "makes": "ENCHANTED_PUFFERFISH",
+                "per": 160
+            }
+        },
+        "compact_tier": 0,
+        "collection": "RAW_FISH:3"
+    },
+    "ENCHANTED_PUFFERFISH": {
+        "compacting": {
+            "compact": {
+                "makes": "ENCHANTED_COOKED_PUFFERFISH",
+                "per": 160
+            }
+        },
+        "compact_tier": 1,
+        "collection": "RAW_FISH:3"
+    },
+    "ENCHANTED_COOKED_PUFFERFISH": {
+        "compact_tier": 2,
+        "collection": "RAW_FISH:3"
+    },
+    "RAW_FISH:2": {
+        "compacting": {
+            "compact": {
+                "makes": "ENCHANTED_CLOWNFISH",
+                "per": 160
+            }
+        },
+        "compact_tier": 0,
+        "collection": "RAW_FISH:2"
+    },
+    "ENCHANTED_CLOWNFISH": {
+        "compacting": {
+            "compact": {
+                "makes": "ENCHANTED_COOKED_TROPICAL_FISH",
+                "per": 160
+            }
+        },
+        "compact_tier": 1,
+        "collection": "RAW_FISH:2"
+    },
+    "ENCHANTED_COOKED_TROPICAL_FISH": {
+        "compact_tier": 2,
+        "collection": "RAW_FISH:2"
+    },
+    "PRISMARINE_CRYSTALS": {
+        "compacting": {
+            "compact": {
+                "makes": "ENCHANTED_PRISMARINE_CRYSTALS",
+                "per": 80
+            }
+        },
+        "compact_tier": 0,
+        "collection": "PRISMARINE_CRYSTALS"
+    },
+    "ENCHANTED_PRISMARINE_CRYSTALS": {
+        "compact_tier": 1,
+        "collection": "PRISMARINE_CRYSTALS",
+        "collection_amount": 80
+    },
+    "PRISMARINE_SHARD": {
+        "compacting": {
+            "compact": {
+                "makes": "ENCHANTED_PRISMARINE_SHARD",
+                "per": 80
+            }
+        },
+        "compact_tier": 0,
+        "collection": "PRISMARINE_SHARD"
+    },
+    "ENCHANTED_PRISMARINE_SHARD": {
+        "compact_tier": 1,
+        "collection": "PRISMARINE_SHARD",
+        "collection_amount": 80
     },
     "ROTTEN_FLESH": {
         "compacting": {
@@ -2101,14 +2195,40 @@
     "REFINED_MITHRIL": {},
     "ENCHANTED_EYE_OF_ENDER": {},
     "SILVER_FANG": {},
-    "REVENANT_FLESH": {},
+    "REVENANT_FLESH": {
+        "compact_tier": 0
+    },
     "REVENANT_VISCERA": {},
-    "TARANTULA_WEB": {},
+    "TARANTULA_WEB": {
+        "compact_tier": 0
+    },
     "TARANTULA_SILK": {},
-    "NULL_SPHERE": {},
+    "WOLF_TOOTH": {
+        "compact_tier": 0
+    },
+    "GOLDEN_TOOTH": {},
+    "NULL_SPHERE": {
+        "compact_tier": 0
+    },
     "NULL_OVOID": {},
-    "DERELICT_ASHE": {},
+    "DERELICT_ASHE": {
+        "compact_tier": 0
+    },
     "MOLTEN_POWDER": {},
+    "SLAYER_TOKEN_DROP": {
+        "display": "Slayer Promotion Drop",
+        "prices": {
+            "npc": 0
+        },
+        "conditional_replacements": {
+            "REVENANT_MINION": { "REVENANT_FLESH": 1 },
+            "TARANTULA_MINION": { "TARANTULA_WEB": 1 },
+            "SVEN_MINION": { "WOLF_TOOTH": 1 },
+            "VOIDLING_MINION": { "NULL_SPHERE": 2 },
+            "INFERNO_MINION": { "DERELICT_ASHE": 2 }
+        },
+        "compact_tier": 0
+    },
     "ENCHANTED_FIREWORK_ROCKET": {},
     "ENCHANTED_FERMENTED_SPIDER_EYE": {},
     "LOTUS_DIAMOND": {},
@@ -2205,7 +2325,8 @@
         },
         "data": {
             "grades": { "HYPERGOLIC_GABAGOOL": 20, "HEAVY_GABAGOOL": 15, "FUEL_GABAGOOL": 10 },
-            "distilates": {
+            "distillate_chance": 0.8,
+            "distillates": {
                 "MAGMA_CREAM_DISTILLATE": ["MAGMA_CREAM", 2],
                 "BLAZE_ROD_DISTILLATE": ["BLAZE_ROD", 1],
                 "NETHER_STALK_DISTILLATE": ["NETHER_STALK", 5],
@@ -2306,7 +2427,6 @@
             "replacing": {
                 "COBBLESTONE": {"STONE": 1},
                 "SAND": {"GLASS": 1},
-                "SAND:1": {"GLASS": 1},
                 "CLAY_BALL": {"BRICK": 1},
                 "IRON_ORE": {"IRON_INGOT": 1},
                 "GOLD_ORE": {"GOLD_INGOT": 1},
@@ -2332,6 +2452,7 @@
                 "ICE": "block",
                 "SNOW_BALL": "block",
                 "COAL": "block",
+                "COPPER_INGOT": "block",
                 "IRON_INGOT": "block",
                 "GOLD_INGOT": "block",
                 "DIAMOND": "block",
@@ -2365,6 +2486,7 @@
                 "ENCHANTED_GLOWSTONE_DUST": "compact",
                 "FLINT": "compact",
                 "SAND": "compact",
+                "ENCHANTED_SAND": "compact",
                 "SAND:1": "compact",
                 "ENCHANTED_RED_SAND": "compact",
                 "MYCEL": "compact",
@@ -2380,6 +2502,9 @@
                 "COAL": "compact",
                 "COAL_BLOCK": "compact",
                 "ENCHANTED_COAL": "compact",
+                "COPPER_INGOT": "compact",
+                "COPPER_BLOCK": "compact",
+                "ENCHANTED_COPPER_INGOT": "compact",
                 "IRON_INGOT": "compact",
                 "IRON_BLOCK": "compact",
                 "ENCHANTED_IRON": "compact",
@@ -2442,17 +2567,21 @@
                 "MOONFLOWER": "compact",
                 "ENCHANTED_MOONFLOWER": "compact",
                 "RAW_FISH": "compact",
-                "RAW_FISH:1": "compact",
-                "RAW_FISH:3": "compact",
-                "RAW_FISH:2": "compact",
-                "PRISMARINE_CRYSTALS": "compact",
-                "PRISMARINE_SHARD": "compact",
-                "SPONGE": "compact",
                 "ENCHANTED_RAW_FISH": "compact",
-                "ENCHANTED_RAW_SALMON": "compact",
-                "ENCHANTED_SPONGE": "compact",
                 "WATER_LILY": "compact",
                 "ENCHANTED_WATER_LILY": "compact",
+                "RAW_FISH:1": "compact",
+                "ENCHANTED_RAW_SALMON": "compact",
+                "SPONGE": "compact",
+                "ENCHANTED_SPONGE": "compact",
+                "INK_SACK": "compact",
+                "ENCHANTED_INK_SACK": "compact",
+                "RAW_FISH:3": "compact",
+                "ENCHANTED_PUFFERFISH": "compact",
+                "RAW_FISH:2": "compact",
+                "ENCHANTED_CLOWNFISH": "compact",
+                "PRISMARINE_CRYSTALS": "compact",
+                "PRISMARINE_SHARD": "compact",
                 "ROTTEN_FLESH": "compact",
                 "POISONOUS_POTATO": "compact",
                 "ENCHANTED_ENDER_PEARL": "compact",
@@ -2504,7 +2633,6 @@
             "replacing": {
                 "COBBLESTONE": {"STONE": 1},
                 "SAND": {"GLASS": 1},
-                "SAND:1": {"GLASS": 1},
                 "CLAY_BALL": {"BRICK": 1},
                 "IRON_ORE": {"IRON_INGOT": 1},
                 "GOLD_ORE": {"GOLD_INGOT": 1},
@@ -2531,6 +2659,7 @@
                 "ENCHANTED_GLOWSTONE_DUST": "compact",
                 "FLINT": "compact",
                 "SAND": "compact",
+                "ENCHANTED_SAND": "compact",
                 "SAND:1": "compact",
                 "ENCHANTED_RED_SAND": "compact",
                 "MYCEL": "compact",
@@ -2546,6 +2675,9 @@
                 "COAL": "compact",
                 "COAL_BLOCK": "compact",
                 "ENCHANTED_COAL": "compact",
+                "COPPER_INGOT": "compact",
+                "COPPER_BLOCK": "compact",
+                "ENCHANTED_COPPER_INGOT": "compact",
                 "IRON_INGOT": "compact",
                 "IRON_BLOCK": "compact",
                 "ENCHANTED_IRON": "compact",
@@ -2608,17 +2740,21 @@
                 "MOONFLOWER": "compact",
                 "ENCHANTED_MOONFLOWER": "compact",
                 "RAW_FISH": "compact",
-                "RAW_FISH:1": "compact",
-                "RAW_FISH:3": "compact",
-                "RAW_FISH:2": "compact",
-                "PRISMARINE_CRYSTALS": "compact",
-                "PRISMARINE_SHARD": "compact",
-                "SPONGE": "compact",
                 "ENCHANTED_RAW_FISH": "compact",
-                "ENCHANTED_RAW_SALMON": "compact",
-                "ENCHANTED_SPONGE": "compact",
                 "WATER_LILY": "compact",
                 "ENCHANTED_WATER_LILY": "compact",
+                "RAW_FISH:1": "compact",
+                "ENCHANTED_RAW_SALMON": "compact",
+                "SPONGE": "compact",
+                "ENCHANTED_SPONGE": "compact",
+                "INK_SACK": "compact",
+                "ENCHANTED_INK_SACK": "compact",
+                "RAW_FISH:3": "compact",
+                "ENCHANTED_PUFFERFISH": "compact",
+                "RAW_FISH:2": "compact",
+                "ENCHANTED_CLOWNFISH": "compact",
+                "PRISMARINE_CRYSTALS": "compact",
+                "PRISMARINE_SHARD": "compact",
                 "ROTTEN_FLESH": "compact",
                 "POISONOUS_POTATO": "compact",
                 "ENCHANTED_ENDER_PEARL": "compact",
@@ -2815,6 +2951,20 @@
             "ENCHANTED_IRON_BLOCK": 3,
             "CHIRPING_STEREO": 2,
             "PLANTBOY_ADVANCE": 1
+        }
+    },
+    "LAZULIAN_BRAIN": {
+        "speed_boost": 0,
+        "drop_multiplier": 1,
+        "upgrade_effects": {}
+    },
+    "SLAYER_PROMOTION": {
+        "speed_boost": 0,
+        "drop_multiplier": 1,
+        "upgrade_effects": {
+            "adding": {
+                "SLAYER_TOKEN_DROP": 0.01
+            }
         }
     },
     "HUNTER_KNIFE": {
@@ -3027,7 +3177,6 @@
     "PERFECT_AMBER_GEM": {},
     "PERFECT_TOPAZ_GEM": {},
     "PET_ITEM_MINING_SKILL_BOOST_COMMON": {
-        "display": "Common Mining Exp Boost",
         "rarity": "COMMON",
         "exp_boost_type": "mining",
         "exp_boost_amount": 20,
@@ -3036,7 +3185,6 @@
         }
     },
     "PET_ITEM_MINING_SKILL_BOOST_UNCOMMON": {
-        "display": "Uncommon Mining Exp Boost",
         "rarity": "UNCOMMON",
         "exp_boost_type": "mining",
         "exp_boost_amount": 30,
@@ -3045,7 +3193,6 @@
         }
     },
     "PET_ITEM_MINING_SKILL_BOOST_RARE": {
-        "display": "Rare Mining Exp Boost",
         "rarity": "RARE",
         "exp_boost_type": "mining",
         "exp_boost_amount": 40,
@@ -3054,7 +3201,6 @@
         ]
     },
     "PET_ITEM_FARMING_SKILL_BOOST_COMMON": {
-        "display": "Common Farming Exp Boost",
         "rarity": "COMMON",
         "exp_boost_type": "farming",
         "exp_boost_amount": 20,
@@ -3063,7 +3209,6 @@
         }
     },
     "PET_ITEM_FARMING_SKILL_BOOST_UNCOMMON": {
-        "display": "Uncommon Farming Exp Boost",
         "rarity": "UNCOMMON",
         "exp_boost_type": "farming",
         "exp_boost_amount": 30,
@@ -3072,7 +3217,6 @@
         ]
     },
     "PET_ITEM_FARMING_SKILL_BOOST_RARE": {
-        "display": "Rare Farming Exp Boost",
         "rarity": "RARE",
         "exp_boost_type": "farming",
         "exp_boost_amount": 40,
@@ -3081,7 +3225,6 @@
         }
     },
     "PET_ITEM_FARMING_SKILL_BOOST_EPIC": {
-        "display": "Epic Farming Exp Boost",
         "rarity": "EPIC",
         "exp_boost_type": "farming",
         "exp_boost_amount": 50,
@@ -3090,7 +3233,6 @@
         }
     },
     "PET_ITEM_FISHING_SKILL_BOOST_COMMON": {
-        "display": "Common Fishing Exp Boost",
         "rarity": "COMMON",
         "exp_boost_type": "fishing",
         "exp_boost_amount": 20,
@@ -3099,7 +3241,6 @@
         }
     },
     "PET_ITEM_FISHING_SKILL_BOOST_UNCOMMON": {
-        "display": "Uncommon Fishing Exp Boost",
         "rarity": "UNCOMMON",
         "exp_boost_type": "fishing",
         "exp_boost_amount": 30,
@@ -3108,7 +3249,6 @@
         ]
     },
     "PET_ITEM_FISHING_SKILL_BOOST_RARE": {
-        "display": "Rare Fishing Exp Boost",
         "rarity": "RARE",
         "exp_boost_type": "fishing",
         "exp_boost_amount": 40,
@@ -3117,7 +3257,6 @@
         ]
     },
     "PET_ITEM_FISHING_SKILL_BOOST_EPIC": {
-        "display": "Epic Fishing Exp Boost",
         "rarity": "EPIC",
         "exp_boost_type": "fishing",
         "exp_boost_amount": 50,
@@ -3126,7 +3265,6 @@
         ]
     },
     "PET_ITEM_COMBAT_SKILL_BOOST_COMMON": {
-        "display": "Common Combat Exp Boost",
         "rarity": "COMMON",
         "exp_boost_type": "combat",
         "exp_boost_amount": 20,
@@ -3135,7 +3273,6 @@
         }
     },
     "PET_ITEM_COMBAT_SKILL_BOOST_UNCOMMON": {
-        "display": "Uncommon Combat Exp Boost",
         "rarity": "UNCOMMON",
         "exp_boost_type": "combat",
         "exp_boost_amount": 30,
@@ -3144,7 +3281,6 @@
         ]
     },
     "PET_ITEM_COMBAT_SKILL_BOOST_RARE": {
-        "display": "Rare Combat Exp Boost",
         "rarity": "RARE",
         "exp_boost_type": "combat",
         "exp_boost_amount": 40,
@@ -3153,7 +3289,6 @@
         ]
     },
     "PET_ITEM_COMBAT_SKILL_BOOST_EPIC": {
-        "display": "Epic Combat Exp Boost",
         "rarity": "EPIC",
         "exp_boost_type": "combat",
         "exp_boost_amount": 50,
@@ -3162,7 +3297,6 @@
         ]
     },
     "PET_ITEM_FORAGING_SKILL_BOOST_COMMON": {
-        "display": "Common Foraging Exp Boost",
         "rarity": "COMMON",
         "exp_boost_type": "foraging",
         "exp_boost_amount": 20,
@@ -3171,7 +3305,6 @@
         }
     },
     "PET_ITEM_FORAGING_SKILL_BOOST_UNCOMMON": {
-        "display": "Uncommon Foraging Exp Boost",
         "rarity": "UNCOMMON",
         "exp_boost_type": "foraging",
         "exp_boost_amount": 30,
@@ -3180,7 +3313,6 @@
         ]
     },
     "PET_ITEM_FORAGING_SKILL_BOOST_RARE": {
-        "display": "Rare Foraging Exp Boost",
         "rarity": "RARE",
         "exp_boost_type": "foraging",
         "exp_boost_amount": 40,
@@ -3189,7 +3321,6 @@
         ]
     },
     "PET_ITEM_FORAGING_SKILL_BOOST_EPIC": {
-        "display": "Epic Foraging Exp Boost",
         "rarity": "EPIC",
         "exp_boost_type": "foraging",
         "exp_boost_amount": 50,
@@ -3198,7 +3329,6 @@
         ]
     },
     "PET_ITEM_ALL_SKILLS_BOOST_COMMON": {
-        "display": "All Skills Exp Boost",
         "rarity": "COMMON",
         "exp_boost_type": "all",
         "exp_boost_amount": 10,
@@ -4046,6 +4176,70 @@
             },
             "12": {
                 "ENCHANTED_COAL_BLOCK": 16,
+                "COIN": 2000000
+            }
+        }
+    },
+    "COPPER_MINION": {
+        "display": "Copper",
+        "drops": {
+            "COPPER_INGOT": 1
+        },
+        "speed": {
+            "1": 17,
+            "2": 17,
+            "3": 15,
+            "4": 15,
+            "5": 14,
+            "6": 14,
+            "7": 12,
+            "8": 12,
+            "9": 10,
+            "10": 10,
+            "11": 8,
+            "12": 7
+        },
+        "tags": [
+            "mining_minion",
+            "mob_minion"
+        ],
+        "minion_costs": {
+            "1": {
+                "COPPER_INGOT": 80,
+                "WOOD_PICKAXE": 1
+            },
+            "2": {
+                "COPPER_INGOT": 160
+            },
+            "3": {
+                "COPPER_INGOT": 320
+            },
+            "4": {
+                "COPPER_INGOT": 512
+            },
+            "5": {
+                "ENCHANTED_COPPER_INGOT": 8
+            },
+            "6": {
+                "ENCHANTED_COPPER_INGOT": 24
+            },
+            "7": {
+                "ENCHANTED_COPPER_INGOT": 64
+            },
+            "8": {
+                "ENCHANTED_COPPER_INGOT": 128
+            },
+            "9": {
+                "ENCHANTED_COPPER_INGOT": 256
+            },
+            "10": {
+                "ENCHANTED_COPPER_INGOT": 512
+            },
+            "11": {
+                "ENCHANTED_COPPER_BLOCK": 8
+            },
+            "12": {
+                "ENCHANTED_COPPER_BLOCK": 16,
                 "COIN": 2000000
             }
         }
@@ -5583,6 +5777,70 @@
             }
         }
     },
+    "COD_MINION": {
+        "display": "Cod",
+        "drops": {
+            "RAW_FISH": 1
+        },
+        "speed": {
+            "1": 38,
+            "2": 38,
+            "3": 34,
+            "4": 34,
+            "5": 30,
+            "6": 30,
+            "7": 26,
+            "8": 26,
+            "9": 22,
+            "10": 22,
+            "11": 18,
+            "12": 15
+        },
+        "tags": [
+            "mob_minion"
+        ],
+        "minion_costs": {
+            "1": {
+                "RAW_FISH": 64,
+                "FISHING_ROD": 1
+            },
+            "2": {
+                "RAW_FISH": 128
+            },
+            "3": {
+                "RAW_FISH": 256
+            },
+            "4": {
+                "RAW_FISH": 512
+            },
+            "5": {
+                "ENCHANTED_RAW_FISH": 8
+            },
+            "6": {
+                "ENCHANTED_RAW_FISH": 24
+            },
+            "7": {
+                "ENCHANTED_RAW_FISH": 64
+            },
+            "8": {
+                "ENCHANTED_RAW_FISH": 128
+            },
+            "9": {
+                "ENCHANTED_RAW_FISH": 256
+            },
+            "10": {
+                "ENCHANTED_RAW_FISH": 512
+            },
+            "11": {
+                "ENCHANTED_COOKED_FISH": 8
+            },
+            "12": {
+                "ENCHANTED_COOKED_FISH": 16,
+                "COIN": 2000000,
+                "FISHY_TREAT": 256
+            }
+        }
+    },
     "LILY_PAD_MINION": {
         "display": "Lily Pad",
         "drops": {
@@ -5639,6 +5897,296 @@
             },
             "12": {
                 "LOTUS_DIAMOND": 1
+            }
+        }
+    },
+    "SPONGE_MINION": {
+        "display": "Sponge",
+        "drops": {
+            "SPONGE": 1
+        },
+        "speed": {
+            "1": 75,
+            "2": 75,
+            "3": 67,
+            "4": 67,
+            "5": 59,
+            "6": 59,
+            "7": 51,
+            "8": 51,
+            "9": 43,
+            "10": 43,
+            "11": 35
+        },
+        "notes": {
+            "Always": "only harvests"
+        },
+        "minion_costs": {
+            "1": {
+                "SPONGE": 64,
+                "FISHING_ROD": 1
+            },
+            "2": {
+                "SPONGE": 128
+            },
+            "3": {
+                "SPONGE": 256
+            },
+            "4": {
+                "SPONGE": 512
+            },
+            "5": {
+                "ENCHANTED_SPONGE": 8
+            },
+            "6": {
+                "ENCHANTED_SPONGE": 32
+            },
+            "7": {
+                "ENCHANTED_SPONGE": 64
+            },
+            "8": {
+                "ENCHANTED_SPONGE": 128
+            },
+            "9": {
+                "ENCHANTED_SPONGE": 256
+            },
+            "10": {
+                "ENCHANTED_SPONGE": 512
+            },
+            "11": {
+                "ENCHANTED_WET_SPONGE": 8
+            }
+        }
+    },
+    "SQUID_MINION": {
+        "display": "Squid",
+        "drops": {
+            "INK_SACK": 1
+        },
+        "speed": {
+            "1": 38,
+            "2": 38,
+            "3": 34,
+            "4": 34,
+            "5": 30,
+            "6": 30,
+            "7": 26,
+            "8": 26,
+            "9": 22,
+            "10": 22,
+            "11": 18
+        },
+        "tags": [
+            "mob_minion"
+        ],
+        "minion_costs": {
+            "1": {
+                "INK_SACK": 64,
+                "FISHING_ROD": 1
+            },
+            "2": {
+                "INK_SACK": 128
+            },
+            "3": {
+                "INK_SACK": 256
+            },
+            "4": {
+                "INK_SACK": 512
+            },
+            "5": {
+                "ENCHANTED_INK_SACK": 8
+            },
+            "6": {
+                "ENCHANTED_INK_SACK": 32
+            },
+            "7": {
+                "ENCHANTED_INK_SACK": 64
+            },
+            "8": {
+                "ENCHANTED_INK_SACK": 128
+            },
+            "9": {
+                "ENCHANTED_INK_SACK": 256
+            },
+            "10": {
+                "ENCHANTED_INK_SACK": 512
+            },
+            "11": {
+                "ENCHANTED_INK_PUDDLE": 8
+            }
+        }
+    },
+    "SALMON_MINION": {
+        "display": "Salmon",
+        "drops": {
+            "RAW_FISH:1": 1
+        },
+        "speed": {
+            "1": 38,
+            "2": 38,
+            "3": 34,
+            "4": 34,
+            "5": 30,
+            "6": 30,
+            "7": 26,
+            "8": 26,
+            "9": 22,
+            "10": 22,
+            "11": 18
+        },
+        "tags": [
+            "mob_minion"
+        ],
+        "minion_costs": {
+            "1": {
+                "RAW_FISH:1": 64,
+                "FISHING_ROD": 1
+            },
+            "2": {
+                "RAW_FISH:1": 128
+            },
+            "3": {
+                "RAW_FISH:1": 256
+            },
+            "4": {
+                "RAW_FISH:1": 512
+            },
+            "5": {
+                "ENCHANTED_RAW_SALMON": 8
+            },
+            "6": {
+                "ENCHANTED_RAW_SALMON": 32
+            },
+            "7": {
+                "ENCHANTED_RAW_SALMON": 64
+            },
+            "8": {
+                "ENCHANTED_RAW_SALMON": 128
+            },
+            "9": {
+                "ENCHANTED_RAW_SALMON": 256
+            },
+            "10": {
+                "ENCHANTED_RAW_SALMON": 512
+            },
+            "11": {
+                "ENCHANTED_COOKED_SALMON": 8
+            }
+        }
+    },
+    "PUFFERFISH_MINION": {
+        "display": "Pufferfish",
+        "drops": {
+            "RAW_FISH:3": 1
+        },
+        "speed": {
+            "1": 38,
+            "2": 38,
+            "3": 34,
+            "4": 34,
+            "5": 30,
+            "6": 30,
+            "7": 26,
+            "8": 26,
+            "9": 22,
+            "10": 22,
+            "11": 18
+        },
+        "tags": [
+            "mob_minion"
+        ],
+        "minion_costs": {
+            "1": {
+                "RAW_FISH:3": 64,
+                "FISHING_ROD": 1
+            },
+            "2": {
+                "RAW_FISH:3": 128
+            },
+            "3": {
+                "RAW_FISH:3": 256
+            },
+            "4": {
+                "RAW_FISH:3": 512
+            },
+            "5": {
+                "ENCHANTED_PUFFERFISH": 8
+            },
+            "6": {
+                "ENCHANTED_PUFFERFISH": 32
+            },
+            "7": {
+                "ENCHANTED_PUFFERFISH": 64
+            },
+            "8": {
+                "ENCHANTED_PUFFERFISH": 128
+            },
+            "9": {
+                "ENCHANTED_PUFFERFISH": 256
+            },
+            "10": {
+                "ENCHANTED_PUFFERFISH": 512
+            },
+            "11": {
+                "ENCHANTED_COOKED_PUFFERFISH": 8
+            }
+        }
+    },
+    "TROPICAL_FISH_MINION": {
+        "display": "Tropical Fish",
+        "drops": {
+            "RAW_FISH:2": 1
+        },
+        "speed": {
+            "1": 38,
+            "2": 38,
+            "3": 34,
+            "4": 34,
+            "5": 30,
+            "6": 30,
+            "7": 26,
+            "8": 26,
+            "9": 22,
+            "10": 22,
+            "11": 18
+        },
+        "tags": [
+            "mob_minion"
+        ],
+        "minion_costs": {
+            "1": {
+                "RAW_FISH:2": 64,
+                "FISHING_ROD": 1
+            },
+            "2": {
+                "RAW_FISH:2": 128
+            },
+            "3": {
+                "RAW_FISH:2": 256
+            },
+            "4": {
+                "RAW_FISH:2": 512
+            },
+            "5": {
+                "ENCHANTED_CLOWNFISH": 8
+            },
+            "6": {
+                "ENCHANTED_CLOWNFISH": 32
+            },
+            "7": {
+                "ENCHANTED_CLOWNFISH": 64
+            },
+            "8": {
+                "ENCHANTED_CLOWNFISH": 128
+            },
+            "9": {
+                "ENCHANTED_CLOWNFISH": 256
+            },
+            "10": {
+                "ENCHANTED_CLOWNFISH": 512
+            },
+            "11": {
+                "ENCHANTED_COOKED_TROPICAL_FISH": 8
             }
         }
     },
@@ -5730,7 +6278,8 @@
         },
         "tags": [
             "mob_minion",
-            "combat_minion"
+            "combat_minion",
+            "slayer_minion"
         ],
         "minion_costs": {
             "1": {
@@ -5826,7 +6375,8 @@
         },
         "tags": [
             "mob_minion",
-            "combat_minion"
+            "combat_minion",
+            "slayer_minion"
         ],
         "minion_costs": {
             "1": {
@@ -5920,7 +6470,8 @@
         },
         "tags": [
             "mob_minion",
-            "combat_minion"
+            "combat_minion",
+            "slayer_minion"
         ],
         "minion_costs": {
             "1": {
@@ -6239,7 +6790,8 @@
         },
         "tags": [
             "mob_minion",
-            "combat_minion"
+            "combat_minion",
+            "slayer_minion"
         ],
         "minion_costs": {
             "1": {
@@ -6304,6 +6856,103 @@
             },
             "12": {
                 "TARANTULA_SILK": 64,
+                "COIN": 2000000
+            }
+        }
+    },
+    "SVEN_MINION": {
+        "display": "Sven",
+        "drops": {
+            "LEATHER": 3.1,
+            "MUTTON": 0.4,
+            "GOLD_INGOT": 0.2
+        },
+        "speed": {
+            "1": 29,
+            "2": 29,
+            "3": 26,
+            "4": 26,
+            "5": 23,
+            "6": 23,
+            "7": 19,
+            "8": 19,
+            "9": 14.5,
+            "10": 14.5,
+            "11": 10,
+            "12": 8
+        },
+        "afkcorrupt": 2.1,
+        "notes": {
+            "AFK": "multiple corrupt drops"
+        },
+        "tags": [
+            "mob_minion",
+            "combat_minion",
+            "slayer_minion"
+        ],
+        "minion_costs": {
+            "1": {
+                "WOLF_TOOTH": 80,
+                "ENCHANTED_LEATHER": 1
+            },
+            "2": {
+                "WOLF_TOOTH": 140,
+                "GOLD_INGOT": 80,
+                "WOOD_PICKAXE": 1
+            },
+            "3": {
+                "WOLF_TOOTH": 280,
+                "MUTTON": 192,
+                "WOOD_SWORD": 1
+            },
+            "4": {
+                "WOLF_TOOTH": 448,
+                "GOLD_INGOT": 560,
+                "WOOD_PICKAXE": 1
+            },
+            "5": {
+                "GOLDEN_TOOTH": 7,
+                "MUTTON": 960,
+                "WOOD_SWORD": 1
+            },
+            "6": {
+                "GOLDEN_TOOTH": 14,
+                "GOLD_INGOT": 1072,
+                "ENCHANTED_GOLD": 8,
+                "WOOD_PICKAXE": 1
+            },
+            "7": {
+                "GOLDEN_TOOTH": 28,
+                "MUTTON": 960,
+                "ENCHANTED_MUTTON": 32,
+                "WOOD_SWORD": 1
+            },
+            "8": {
+                "GOLDEN_TOOTH": 56,
+                "GOLD_INGOT": 1072,
+                "ENCHANTED_GOLD": 96,
+                "WOOD_PICKAXE": 1
+            },
+            "9": {
+                "GOLDEN_TOOTH": 112,
+                "MUTTON": 960,
+                "ENCHANTED_MUTTON": 224,
+                "WOOD_SWORD": 1
+            },
+            "10": {
+                "GOLDEN_TOOTH": 224,
+                "GOLD_INGOT": 1072,
+                "ENCHANTED_GOLD_INGOT": 480,
+                "WOOD_PICKAXE": 1
+            },
+            "11": {
+                "GOLDEN_TOOTH": 448,
+                "MUTTON": 960,
+                "ENCHANTED_MUTTON": 992,
+                "WOOD_SWORD": 1
+            },
+            "12": {
+                "GOLDEN_TOOTH": 64,
                 "COIN": 2000000
             }
         }
