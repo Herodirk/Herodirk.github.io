@@ -1627,7 +1627,8 @@
     },
     "ABSOLUTE_ENDER_PEARL": {
         "compact_tier": 2,
-        "collection": "ENDER_PEARL"
+        "collection": "ENDER_PEARL",
+        "collection_amount": 1600
     },
     "CRUDE_GABAGOOL": {
         "compacting": {
@@ -1656,10 +1657,12 @@
         "compact_tier": 0
     },
     "INFERNO_APEX": {
-        "compact_tier": 0
+        "compact_tier": 0,
+        "stack_size": 1
     },
     "REAPER_PEPPER": {
-        "compact_tier": 0
+        "compact_tier": 0,
+        "stack_size": 1
     },
     "GABAGOOL_THE_FISH": {
         "tags": [
@@ -2347,7 +2350,7 @@
         "drop_multiplier": 1,
         "fuel_duration": -1,
         "upgrade_effects": {
-            "replacing": {
+            "loot_table_change": {
                 "YELLOW_FLOWER": {},
                 "RED_ROSE": {},
                 "RED_ROSE:1": {"WILD_ROSE": 44},
@@ -2369,7 +2372,7 @@
         "drop_multiplier": 1,
         "fuel_duration": -1,
         "upgrade_effects": {
-            "replacing": {
+            "loot_table_change": {
                 "MOONFLOWER": {"DOUBLE_PLANT": 1}
             }
         }
@@ -2379,7 +2382,7 @@
         "drop_multiplier": 1,
         "fuel_duration": -1,
         "upgrade_effects": {
-            "replacing": {
+            "loot_table_change": {
                 "DOUBLE_PLANT": {"MOONFLOWER": 1}
             }
         }
@@ -3179,23 +3182,23 @@
     "PET_ITEM_MINING_SKILL_BOOST_COMMON": {
         "rarity": "COMMON",
         "exp_boost_type": "mining",
-        "exp_boost_amount": 20,
+        "exp_boost_amount": 15,
         "prices": {
-            "custom": 60000
+            "custom": 1000
         }
     },
     "PET_ITEM_MINING_SKILL_BOOST_UNCOMMON": {
         "rarity": "UNCOMMON",
         "exp_boost_type": "mining",
         "exp_boost_amount": 30,
-        "prices": {
-            "custom": 250000
-        }
+        "tags": [
+            "auction_price"
+        ]
     },
     "PET_ITEM_MINING_SKILL_BOOST_RARE": {
         "rarity": "RARE",
         "exp_boost_type": "mining",
-        "exp_boost_amount": 40,
+        "exp_boost_amount": 45,
         "tags": [
             "auction_price"
         ]
@@ -3203,9 +3206,9 @@
     "PET_ITEM_FARMING_SKILL_BOOST_COMMON": {
         "rarity": "COMMON",
         "exp_boost_type": "farming",
-        "exp_boost_amount": 20,
+        "exp_boost_amount": 15,
         "prices": {
-            "custom": 60000
+            "custom": 1000
         }
     },
     "PET_ITEM_FARMING_SKILL_BOOST_UNCOMMON": {
@@ -3219,15 +3222,15 @@
     "PET_ITEM_FARMING_SKILL_BOOST_RARE": {
         "rarity": "RARE",
         "exp_boost_type": "farming",
-        "exp_boost_amount": 40,
+        "exp_boost_amount": 45,
         "prices": {
-            "custom": 500000
+            "custom": 125000
         }
     },
     "PET_ITEM_FARMING_SKILL_BOOST_EPIC": {
         "rarity": "EPIC",
         "exp_boost_type": "farming",
-        "exp_boost_amount": 50,
+        "exp_boost_amount": 60,
         "prices": {
             "custom": 1500000
         }
@@ -3235,9 +3238,9 @@
     "PET_ITEM_FISHING_SKILL_BOOST_COMMON": {
         "rarity": "COMMON",
         "exp_boost_type": "fishing",
-        "exp_boost_amount": 20,
+        "exp_boost_amount": 15,
         "prices": {
-            "custom": 60000
+            "custom": 1000
         }
     },
     "PET_ITEM_FISHING_SKILL_BOOST_UNCOMMON": {
@@ -3251,7 +3254,7 @@
     "PET_ITEM_FISHING_SKILL_BOOST_RARE": {
         "rarity": "RARE",
         "exp_boost_type": "fishing",
-        "exp_boost_amount": 40,
+        "exp_boost_amount": 45,
         "tags": [
             "auction_price"
         ]
@@ -3259,7 +3262,7 @@
     "PET_ITEM_FISHING_SKILL_BOOST_EPIC": {
         "rarity": "EPIC",
         "exp_boost_type": "fishing",
-        "exp_boost_amount": 50,
+        "exp_boost_amount": 60,
         "tags": [
             "auction_price"
         ]
@@ -3267,23 +3270,23 @@
     "PET_ITEM_COMBAT_SKILL_BOOST_COMMON": {
         "rarity": "COMMON",
         "exp_boost_type": "combat",
-        "exp_boost_amount": 20,
+        "exp_boost_amount": 15,
         "prices": {
-            "custom": 60000
+            "custom": 1000
         }
     },
     "PET_ITEM_COMBAT_SKILL_BOOST_UNCOMMON": {
         "rarity": "UNCOMMON",
         "exp_boost_type": "combat",
         "exp_boost_amount": 30,
-        "tags": [
-            "auction_price"
-        ]
+        "prices": {
+            "custom": 250000
+        }
     },
     "PET_ITEM_COMBAT_SKILL_BOOST_RARE": {
         "rarity": "RARE",
         "exp_boost_type": "combat",
-        "exp_boost_amount": 40,
+        "exp_boost_amount": 45,
         "tags": [
             "auction_price"
         ]
@@ -3291,7 +3294,7 @@
     "PET_ITEM_COMBAT_SKILL_BOOST_EPIC": {
         "rarity": "EPIC",
         "exp_boost_type": "combat",
-        "exp_boost_amount": 50,
+        "exp_boost_amount": 60,
         "tags": [
             "auction_price"
         ]
@@ -3299,9 +3302,9 @@
     "PET_ITEM_FORAGING_SKILL_BOOST_COMMON": {
         "rarity": "COMMON",
         "exp_boost_type": "foraging",
-        "exp_boost_amount": 20,
+        "exp_boost_amount": 15,
         "prices": {
-            "custom": 60000
+            "custom": 1000
         }
     },
     "PET_ITEM_FORAGING_SKILL_BOOST_UNCOMMON": {
@@ -3315,7 +3318,7 @@
     "PET_ITEM_FORAGING_SKILL_BOOST_RARE": {
         "rarity": "RARE",
         "exp_boost_type": "foraging",
-        "exp_boost_amount": 40,
+        "exp_boost_amount": 45,
         "tags": [
             "auction_price"
         ]
@@ -3323,7 +3326,7 @@
     "PET_ITEM_FORAGING_SKILL_BOOST_EPIC": {
         "rarity": "EPIC",
         "exp_boost_type": "foraging",
-        "exp_boost_amount": 50,
+        "exp_boost_amount": 60,
         "tags": [
             "auction_price"
         ]
@@ -3333,13 +3336,29 @@
         "exp_boost_type": "all",
         "exp_boost_amount": 10,
         "prices": {
-            "custom": 50000
+            "custom": 1000
         }
     },
     "ALL_SKILLS_SUPER_BOOST": {
         "rarity": "UNCOMMON",
         "exp_boost_type": "all",
         "exp_boost_amount": 20,
+        "tags": [
+            "auction_price"
+        ]
+    },
+    "CRETAN_URN": {
+        "rarity": "EPIC",
+        "exp_boost_type": "all",
+        "exp_boost_amount": 30,
+        "tags": [
+            "auction_price"
+        ]
+    },
+    "HEPHAESTUS_URN": {
+        "rarity": "LEGENDARY",
+        "exp_boost_type": "all",
+        "exp_boost_amount": 60,
         "tags": [
             "auction_price"
         ]
@@ -5735,6 +5754,9 @@
         "notes": {
             "Always": "only harvests"
         },
+        "tags": [
+            "only_harvests"
+        ],
         "minion_costs": {
             "1": {
                 "RAW_FISH": 64,
@@ -5921,6 +5943,9 @@
         "notes": {
             "Always": "only harvests"
         },
+        "tags": [
+            "only_harvests"
+        ],
         "minion_costs": {
             "1": {
                 "SPONGE": 64,
@@ -8102,15 +8127,6 @@
             "mining_minion"
         ]
     },
-    "PERK_PET_XP_BUFF": {
-        "display": "Pet XP Buff",
-        "mayor": "Diana",
-        "speed_boost": 0,
-        "drop_multiplier": 1,
-        "xp_multiplier": 1,
-        "tax_multiplier": 1,
-        "affected_minions": []
-    },
     "PERK_SHARING_IS_CARING": {
         "display": "Sharing is Caring",
         "mayor": "Diana",
@@ -8185,11 +8201,11 @@
     "PET_BAL": {
         "display": "Bal",
         "pet_type": "mining",
-        "pet_rarities": ["EPIC", "LEGENDARY"]
+        "pet_rarities": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"]
     },
     "PET_BAT": {
         "display": "Bat",
-        "pet_type": "mining",
+        "pet_type": "fishing",
         "pet_rarities": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY", "MYTHIC"]
     },
     "PET_BEE": {
@@ -8225,6 +8241,11 @@
         "pet_type": "farming",
         "pet_rarities": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"]
     },
+    "PET_COPPER_GOLEM": {
+        "display": "Copper Golem",
+        "pet_type": "mining",
+        "pet_rarities": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"]
+    },
     "PET_CROW": {
         "display": "Crow",
         "pet_type": "combat",
@@ -8233,7 +8254,7 @@
     "PET_DOLPHIN": {
         "display": "Dolphin",
         "pet_type": "fishing",
-        "pet_rarities": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"]
+        "pet_rarities": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY", "MYTHIC"]
     },
     "PET_EAGLE": {
         "display": "Eagle",
@@ -8271,7 +8292,7 @@
     "PET_FLYING_FISH": {
         "display": "Flying Fish",
         "pet_type": "fishing",
-        "pet_rarities": ["RARE", "EPIC", "LEGENDARY", "MYTHIC"]
+        "pet_rarities": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY", "MYTHIC"]
     },
     "PET_FROG": {
         "display": "Frog",
@@ -8281,7 +8302,7 @@
     "PET_GHOUL": {
         "display": "Ghoul",
         "pet_type": "combat",
-        "pet_rarities": ["EPIC", "LEGENDARY"]
+        "pet_rarities": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"]
     },
     "PET_GIRAFFE": {
         "display": "Giraffe",
@@ -8322,10 +8343,13 @@
             "hatched_dragon_pet"
         ]
     },
-    "PET_GOLEM": {
-        "display": "Golem",
-        "pet_type": "combat",
-        "pet_rarities": ["EPIC", "LEGENDARY"]
+    "PET_GOLD_GOLEM": {
+        "display": "Gold Golem",
+        "pet_type": "mining",
+        "pet_rarities": ["SPECIAL"],
+        "tags": [
+            "no_ah_api"
+        ]
     },
     "PET_GRANDMA_WOLF": {
         "display": "Grandma Wolf",
@@ -8363,7 +8387,12 @@
     "PET_HOUND": {
         "display": "Hound",
         "pet_type": "combat",
-        "pet_rarities": ["EPIC", "LEGENDARY"]
+        "pet_rarities": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"]
+    },
+    "PET_GOLEM": {
+        "display": "Iron Golem",
+        "pet_type": "combat",
+        "pet_rarities": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"]
     },
     "PET_JADE_DRAGON": {
         "display": "Jade Dragon",
@@ -8451,7 +8480,7 @@
     "PET_MEGALODON": {
         "display": "Megalodon",
         "pet_type": "fishing",
-        "pet_rarities": ["EPIC", "LEGENDARY"]
+        "pet_rarities": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"]
     },
     "PET_MITHRIL_GOLEM": {
         "display": "Mithril Golem",
@@ -8633,7 +8662,7 @@
     "PET_SCATHA": {
         "display": "Scatha",
         "pet_type": "mining",
-        "pet_rarities": ["RARE", "EPIC", "LEGENDARY"]
+        "pet_rarities": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"]
     },
     "PET_SEAL": {
         "display": "Seal",
@@ -8668,7 +8697,7 @@
     "PET_SLUG": {
         "display": "Slug",
         "pet_type": "farming",
-        "pet_rarities": ["EPIC", "LEGENDARY"]
+        "pet_rarities": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY"]
     },
     "PET_SNAIL": {
         "display": "Snail",
@@ -8748,7 +8777,7 @@
     "PET_TARANTULA": {
         "display": "Tarantula",
         "pet_type": "combat",
-        "pet_rarities": ["EPIC", "LEGENDARY", "MYTHIC"]
+        "pet_rarities": ["COMMON", "UNCOMMON", "RARE", "EPIC", "LEGENDARY", "MYTHIC"]
     },
     "PET_TIGER": {
         "display": "Tiger",
@@ -8855,5 +8884,65 @@
     "CUSTOM_RARITY": {
         "display": "Custom",
         "max_lvl_pet_xp_amount": 25353230
+    },
+    "COMBAT_XP": {
+        "display": "Combat XP",
+        "prices": {
+            "npc": 0
+        },
+        "xp": {
+            "combat": 1
+        },
+        "stack_size": 0
+    },
+    "FARMING_XP": {
+        "display": "Farming XP",
+        "prices": {
+            "npc": 0
+        },
+        "xp": {
+            "farming": 1
+        },
+        "stack_size": 0
+    },
+    "FISHING_XP": {
+        "display": "Fishing XP",
+        "prices": {
+            "npc": 0
+        },
+        "xp": {
+            "fishing": 1
+        },
+        "stack_size": 0
+    },
+    "MINING_XP": {
+        "display": "Mining XP",
+        "prices": {
+            "npc": 0
+        },
+        "xp": {
+            "mining": 1
+        },
+        "stack_size": 0
+    },
+    "FORAGING_XP": {
+        "display": "Foraging XP",
+        "prices": {
+            "npc": 0
+        },
+        "xp": {
+            "foraging": 1
+        },
+        "stack_size": 0
+    },
+    "ALCHEMY_XP": {
+        "display": "Alchemy XP",
+        "prices": {
+            "npc": 0
+        },
+        "xp": {
+            "alchemy": 1
+        },
+        "stack_size": 0
     }
 }

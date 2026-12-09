@@ -220,7 +220,6 @@
         "POTATO_RING"
     ],
     "PERK_PROSPECTION": "boolean",
-    "PERK_PET_XP_BUFF": "boolean",
     "PERK_SHARING_IS_CARING": "boolean",
     "PERK_TURBO_MINIONS": "boolean",
     "PERK_MOAR_SKILLZ": "boolean",
@@ -240,6 +239,7 @@
         "PET_BLAZE",
         "PET_BLUE_WHALE",
         "PET_CHICKEN",
+        "PET_COPPER_GOLEM",
         "PET_CROW",
         "PET_DOLPHIN",
         "PET_EERIE",
@@ -256,7 +256,7 @@
         "PET_GOLDEN_DRAGON",
         "PET_GOLDEN_DRAGON_EGG",
         "PET_GOLDEN_DRAGON_HATCHED",
-        "PET_GOLEM",
+        "PET_GOLD_GOLEM",
         "PET_GRANDMA_WOLF",
         "PET_GRIFFIN",
         "PET_GUARDIAN",
@@ -264,6 +264,7 @@
         "PET_HERMIT_CRAB",
         "PET_HORSE",
         "PET_HOUND",
+        "PET_GOLEM",
         "PET_JADE_DRAGON",
         "PET_JADE_DRAGON_EGG",
         "PET_JADE_DRAGON_HATCHED",
@@ -363,7 +364,9 @@
         "PET_ITEM_FORAGING_SKILL_BOOST_RARE",
         "PET_ITEM_FORAGING_SKILL_BOOST_EPIC",
         "PET_ITEM_ALL_SKILLS_BOOST_COMMON",
-        "ALL_SKILLS_SUPER_BOOST"
+        "ALL_SKILLS_SUPER_BOOST",
+        "CRETAN_URN",
+        "HEPHAESTUS_URN"
     ],
     "expshareitem": "boolean",
     "scale_time": "boolean",
