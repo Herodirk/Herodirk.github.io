@@ -229,7 +229,8 @@
         "compacting": {
             "compact": {
                 "makes": "ENCHANTED_GLOWSTONE_DUST",
-                "per": 40
+                "amount": 4,
+                "per": 160
             }
         },
         "compact_tier": 0,
@@ -2959,7 +2960,9 @@
     "LAZULIAN_BRAIN": {
         "speed_boost": 0,
         "drop_multiplier": 1,
-        "upgrade_effects": {}
+        "upgrade_effects": {
+            "lazulian_brain": 1
+        }
     },
     "SLAYER_PROMOTION": {
         "speed_boost": 0,
