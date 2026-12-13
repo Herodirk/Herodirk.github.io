@@ -54,6 +54,7 @@
         },
         "compact_tier": 0,
         "collection": "CUSTOM",
+        "collection_amount": 1,
         "max_collection": 10000
     },
     "CUSTOM_BLOCK": {
@@ -101,7 +102,8 @@
             }
         },
         "compact_tier": 1,
-        "collection": "CUSTOM"
+        "collection": "CUSTOM",
+        "collection_amount": 160
     },
     "ENCHANTED_CUSTOM_BLOCK": {
         "display": "Enchanted Custom Block",
@@ -117,7 +119,8 @@
             "mining": 0
         },
         "compact_tier": 2,
-        "collection": "CUSTOM"
+        "collection": "CUSTOM",
+        "collection_amount": 25600
     },
     "LUSH_BERBERIS": {
         "compacting": {
@@ -8896,7 +8899,7 @@
         "xp": {
             "combat": 1
         },
-        "stack_size": 0
+        "stack_size": 100000
     },
     "FARMING_XP": {
         "display": "Farming XP",
@@ -8906,7 +8909,7 @@
         "xp": {
             "farming": 1
         },
-        "stack_size": 0
+        "stack_size": 100000
     },
     "FISHING_XP": {
         "display": "Fishing XP",
@@ -8916,7 +8919,7 @@
         "xp": {
             "fishing": 1
         },
-        "stack_size": 0
+        "stack_size": 100000
     },
     "MINING_XP": {
         "display": "Mining XP",
@@ -8926,7 +8929,7 @@
         "xp": {
             "mining": 1
         },
-        "stack_size": 0
+        "stack_size": 100000
     },
     "FORAGING_XP": {
         "display": "Foraging XP",
@@ -8936,7 +8939,7 @@
         "xp": {
             "foraging": 1
         },
-        "stack_size": 0
+        "stack_size": 100000
     },
     "ALCHEMY_XP": {
         "display": "Alchemy XP",
@@ -8946,6 +8949,6 @@
         "xp": {
             "alchemy": 1
         },
-        "stack_size": 0
+        "stack_size": 100000
     }
 }
