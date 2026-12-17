@@ -2964,7 +2964,10 @@
         "speed_boost": 0,
         "drop_multiplier": 1,
         "upgrade_effects": {
-            "lazulian_brain": 1
+            "replace_with_xp": {
+                "additive_removed_harvests": 0.5,
+                "additive_xp_multiplier": 1
+            }
         }
     },
     "SLAYER_PROMOTION": {
@@ -6973,7 +6976,7 @@
             "10": {
                 "GOLDEN_TOOTH": 224,
                 "GOLD_INGOT": 1072,
-                "ENCHANTED_GOLD_INGOT": 480,
+                "ENCHANTED_GOLD": 480,
                 "WOOD_PICKAXE": 1
             },
             "11": {
