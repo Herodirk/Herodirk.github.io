@@ -404,7 +404,7 @@ class H_data_M {
                 final_cost[item] += amount;
             };
         };
-        return JSON.parse(JSON.stringify(final_cost));
+        return structuredClone(final_cost);
     };
 
     get_data(data_location, fallback=null) {
@@ -412,7 +412,7 @@ class H_data_M {
         let data_location_keys = data_location.split(".");
         for (let key of data_location_keys) {
             if (!(key in data_pointer)) {
-                console.debug(`get_data - Could not find ${key} in calculator data for ${data_location}, fallback used: ${fallback}`)
+                // console.debug(`get_data - Could not find ${key} in calculator data for ${data_location}, fallback used: ${fallback}`)
                 return fallback;
             };
             data_pointer = data_pointer[key];

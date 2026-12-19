@@ -729,7 +729,7 @@ class Hvar {
         this.translation_dict = {};
         this.reverse_translation_dict = {};
         if (this.options !== null && !(this.options instanceof Array)) {
-            this.translation_dict = JSON.parse(JSON.stringify(this.options));
+            this.translation_dict = structuredClone(this.options);
             translation = (x) => this.translation_dict[x];
             for (let [untranslated, translated] of Object.entries(this.options)) {
                 this.reverse_translation_dict[translated] = untranslated;

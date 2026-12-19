@@ -215,7 +215,7 @@ class Calc_add_ons {
         Object.assign(setup_data, Object.fromEntries(Array.from(Object.entries(this.calc.decode_id(outputs["calculated_ID"])), (entry) => [entry[0], this.calc.var_dict[entry[0]].formatting_function === null ? entry[1] : this.calc.var_dict[entry[0]].formatting_function(entry[1])])));
         setup_data["used_pet_prices"] = this.calc.used_pet_prices.formatting_function(outputs["used_pet_prices"]);
         setup_data["bazaar_update_txt"] = this.calc.bazaar_update_txt.get();
-        let text_output_order = JSON.parse(JSON.stringify(this.output_order_inputs));
+        let text_output_order = structuredClone(this.output_order_inputs);
         if (auto_crystal) {
             text_output_order["Upgrades: "][""].delete("crystal");
         };
