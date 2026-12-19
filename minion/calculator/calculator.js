@@ -595,7 +595,7 @@ class Calculator {
             return_str += "\n> ";
             let formatted_list = [];
             for (let [list_key, list_val] of data) {
-                formatted_list.push(list_key + ": " + markdown_formatting_function(list_val));
+                formatted_list.push(`${list_key} ${markdown_formatting_function(list_val)}`);
             };
             return_str += formatted_list.join(", ");
         } else if (markdown && var_key === "calculated_ID") {
