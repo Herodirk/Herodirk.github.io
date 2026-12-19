@@ -1,7 +1,11 @@
 class GUI_creator {
-    constructor() {
+    constructor(main) {
+        this.main = main
         this.switches = {};
-        this.reduced_amounts = {0: "", 1: "k", 2: "M", 3: "B", 4: "T", 5: "Qd"};
+        this.reduced_amounts = {0: "", 1: "k", 2: "M", 3: "B", 4: "T", 5: "Q"};
+        this.expanded_amounts = {"": 0, "k": 1, "M": 2, "B": 3, "T": 4, "Q": 5, "K": 1, "m": 2, "b": 3, "t": 4, "q": 5};
+        this.shorthand_number_outputs = true;
+        this.regex_shorthand_number = /[0-9]*\.?[0-9]+[kMBTQKmbtq]?/;
         this.reduced_amounts_length = 6;
         this.current_color_palette = "dark_red";
         this.color_palettes = {
@@ -50,7 +54,12 @@ class GUI_creator {
                 "selection": "#DBDBDB",
             },
         };
-        this.palette_names = {"Dark": "dark", "Dark Red": "dark_red", "Light": "light", "Gray Text": "gray_text"}
+        this.color_palettes_names = {
+            "Dark": "dark",
+            "Dark Red": "dark_red",
+            "Light": "light",
+            "Gray Text": "gray_text"
+        };
         this.edit_vars_requests = {};
     };
 
@@ -58,7 +67,7 @@ class GUI_creator {
     // Color Palette
 
     update_color_palette() {
-        let new_color_palette = this.palette_names[this.main.color_palette.get()];
+        let new_color_palette = this.color_palettes_names[this.main.color_palette.get()];
         if (new_color_palette === this.current_color_palette) {
             return;
         };
@@ -190,7 +199,10 @@ class GUI_creator {
             output_elem = id;
         };
         output_elem.innerHTML = "";
-        for (const line of lines) {
+        for (let line of lines) {
+            if (line instanceof Array) {
+                line = line.join(" ");
+            };
             let list_elem = document.createElement("li");
             list_elem.appendChild(document.createTextNode(line));
             output_elem.appendChild(list_elem);
@@ -298,6 +310,19 @@ class GUI_creator {
         };
     };
     
+    force_switch(switch_id, state) {
+        if (!(switch_id in this.switches)) {
+            console.log(`ERROR - force_switch - ID ${switch_id} does not exist in switch storage`);
+            return;
+        };
+        let current_state = this.switches[switch_id]["state"];
+        if (current_state == state) {
+            return;
+        };
+        this.toggle_switch(switch_id, null);
+        return;
+    };
+
     create_switch_call(switch_id, controlvar=null) {
         if (controlvar === null) {
             return () => this.toggle_switch(switch_id, null);
@@ -333,37 +358,30 @@ class GUI_creator {
         return raw_data;
     };
 
-    get_from_GUI(var_keys, translate=true) {
+    mass_get(var_keys, formatted=false, from_ui=false) {
         let var_values = {};
         for (const var_key of var_keys) {
             if (!(var_key in this.main.var_dict)) {
                 console.log(`WARNING: ${var_key} key not in this.var_dict`);
                 continue;
             };
-            if (this.main.var_dict[var_key].dtype === "object") {
-                var_values[var_key] = JSON.parse(JSON.stringify(this.main.var_dict[var_key].list));
-            } else {
-                var_values[var_key] = this.main.var_dict[var_key].get(translate);
+            if (from_ui) {
+                this.main.var_dict[var_key].get_ui();
             };
+            var_values[var_key] = this.main.var_dict[var_key].get(formatted);
         };
         return var_values;
     };
 
-    send_to_GUI(outputs) {
-        for (const var_key of Object.keys(outputs)) {
+    mass_set(var_key_vals, formatted=false, to_ui=false) {
+        for (const var_key of Object.keys(var_key_vals)) {
             if (!(var_key in this.main.var_dict)) {
                 console.log(`WARNING: Output ${var_key} not found in this.var_dict`);
                 continue;
             };
-            if (this.main.var_dict[var_key].dtype === "object") {
-                this.clear_object(this.main.var_dict[var_key].list);
-                if (this.main.var_dict[var_key].list instanceof Array) {
-                    this.main.var_dict[var_key].list.push(...outputs[var_key]);
-                } else {
-                    Object.assign(this.main.var_dict[var_key].list, outputs[var_key]);
-                };
-            } else {
-                this.main.var_dict[var_key].set(outputs[var_key]);
+            this.main.var_dict[var_key].set(var_key_vals[var_key], formatted);
+            if (to_ui) {
+                this.main.var_dict[var_key].set_ui();
             };
         };
         return;
@@ -384,6 +402,21 @@ class GUI_creator {
             };
         };
         return;
+    };
+
+    function_composition(f, g) {
+        if (f === null && g === null) {
+            return null;
+        };
+        if (f === null && g !== null) {
+            return g;
+        };
+        if (f !== null && g === null) {
+            return f;
+        };
+        if (f !== null && g !== null) {
+            return (...args) => f(g(...args));
+        };
     };
 
     time_number(time_unit, time_amount, custom_time_unit_seconds=1.0) {
@@ -436,6 +469,8 @@ class GUI_creator {
             html_element.checked = value;
         } else if (html_element.tagName === "SPAN") {
             html_element.innerText = value;
+        } else if (html_element.tagName === "UL") {
+            this.fill_list_box(id, value);
         } else {
             html_element.value = value;
         };
@@ -465,20 +500,47 @@ class GUI_creator {
         return number;
     };
 
-    reduced_number(number, decimal=2) {
-        if (number === Infinity) {
-            return "Infinite";
+    format_number_to_string(number, decimal=2, override_toggle=null) {
+        if ((this.shorthand_number_outputs && override_toggle !== false) || override_toggle === true) {
+            if (number === Infinity) {
+                return "Infinite";
+            };
+            if (number === 0.0) {
+                return "0";
+            } else if (Math.abs(number) < 1) {
+                return String(this.round_number(number, decimal - 1 + Math.trunc(Math.abs(Math.floor(Math.log10(Math.abs(number)))))));
+            };
+            let highest_reduction = Math.min(Math.trunc(Math.floor(Math.log10(Math.abs(number))) / 3), this.reduced_amounts_length - 1);
+            let reduced = this.round_number((number / (Math.pow(10, 3 * highest_reduction))), decimal);
+            let output_string = `${reduced}${this.reduced_amounts[highest_reduction]}`;
+            return output_string;
+        } else {
+            return String(number);
         };
-        if (number === 0.0) {
-            return "0";
-        } else if (Math.abs(number) < 1) {
-            return String(this.round_number(number, decimal - 1 + Math.trunc(Math.abs(Math.floor(Math.log10(Math.abs(number)))))));
-        };
-        let highest_reduction = Math.min(Math.trunc(Math.floor(Math.log10(Math.abs(number))) / 3), this.reduced_amounts_length - 1);
-        let reduced = this.round_number((number / (Math.pow(10, 3 * highest_reduction))), decimal);
-        let output_string = `${reduced}${this.reduced_amounts[highest_reduction]}`;
-        return output_string;
     };
+
+    format_str_to_number(number, fallback="0") {
+        let isolated_number;
+        try {
+            isolated_number = number.match(this.regex_shorthand_number)[0]
+        } catch(error) {
+            if (fallback === null) {
+                return null;
+            };
+            isolated_number = fallback
+            console.log("ERROR - format_str_to_number - failed to parse number: " + number + ", " + typeof(number))
+        }
+        let scale_letter = isolated_number.slice(-1);
+        let numerical_part = isolated_number.slice(0, -1);
+        if (!(scale_letter in this.expanded_amounts)) {
+            scale_letter = ""
+            numerical_part = isolated_number
+        }
+        if (numerical_part == "") {
+            numerical_part = "0"
+        }
+        return Number(numerical_part) * 10 **(3 * this.expanded_amounts[scale_letter])
+    }
 
     toTitleCase(str) {
         // source: https://stackoverflow.com/a/196991
@@ -515,14 +577,19 @@ class GUI_creator {
 
     edit_confirm(request_id) {
         let results = {};
-        for (let [var_key, dict] of Object.entries(this.edit_vars_requests[request_id]["variables"])) {
-            if (dict === null) {
-                results[var_key] = this.get_value(request_id + "_" + var_key);
-            } else if (dict === true) {
-                results[var_key] = this.get_value(request_id + "_" + var_key);
-                this.main.var_dict[var_key].set(this.get_value(request_id + "_" + var_key))
+        for (let [var_key, var_data] of Object.entries(this.edit_vars_requests[request_id]["variables"])) {
+            let var_val;
+            if (var_data === null) {
+                var_val = this.get_value(request_id + "_" + var_key);
+            } else if (typeof var_data === "object") {
+                var_val = var_data;
             } else {
-                results[var_key] = dict;
+                var_val = this.get_value(var_data);
+            };
+            if (var_key in this.edit_vars_requests[request_id]["parse_funcs"] && this.edit_vars_requests[request_id]["parse_funcs"][var_key] !== null) {
+                results[var_key] = this.edit_vars_requests[request_id]["parse_funcs"][var_key](var_val);
+            } else {
+                results[var_key] = var_val;
             };
         };
         this.toggle_switch(`edit_vars_${request_id}`);
@@ -538,7 +605,8 @@ class GUI_creator {
         //       dtype : data type,
         //       display : str,
         //       initial : value of dtype,
-        //       options : list
+        //       options : list,
+        //       parsing : function
         //   },
         //   dict_key : {
         //       dtype := dict,
@@ -548,8 +616,12 @@ class GUI_creator {
         // }
         this.edit_vars_requests[request_id] = {};
         this.edit_vars_requests[request_id]["variables"] = {};
+        this.edit_vars_requests[request_id]["parse_funcs"] = {};
         // frame : main frame
         // exit_func : exit function
+        // parse_funcs : {
+        //   edit_vars_key : function
+        // }
         // variables : {
         //   edit_var_key : null if element ID is var_key, else string with element ID
         //   edit_dict_key : dict
@@ -572,10 +644,7 @@ class GUI_creator {
         for (let [var_key, var_data] of Object.entries(variables)) {
             var_widget_id = request_id + "_" + var_key;
             this.edit_vars_requests[request_id]["variables"][var_key] = null;
-            if (var_data === null) {
-                this.edit_vars_requests[request_id]["variables"][var_key] = true;
-                widgets_dict[var_key] = this.def_input_var(var_widget_id, this.main.var_dict[var_key].dtype, `${this.main.var_dict[var_key].get_display()}:`, this.main.var_dict[var_key].get(false), this.main.var_dict[var_key].options, null);
-            } else if (var_data["dtype"] === "object") {
+            if (var_data["dtype"] === "object") {
                 widgets_dict[var_key] = this.def_output_var(var_widget_id, "object", `${var_data['display']}:`, var_data["initial"], 35, 10);
                 this.fill_list_box(widgets_dict[var_key][1].childNodes[0], Array.from(Object.entries(var_data["initial"]), (entry) => `${entry[0]}: ${entry[1]}`));
                 widgets_dict[var_key + "_edit_key"] = this.def_input_var(var_widget_id + "_edit_key", "string", "Key:");
@@ -584,6 +653,9 @@ class GUI_creator {
                 this.edit_vars_requests[request_id]["variables"][var_key] = var_data["initial"];
             } else {
                 widgets_dict[var_key] = this.def_input_var(var_widget_id, var_data["dtype"], `${var_data['display']}:`, var_data["initial"], var_data["options"], null);
+            };
+            if ("parsing" in var_data) {
+                this.edit_vars_requests[request_id]["parse_funcs"][var_key] = var_data["parsing"];
             };
         };
         
@@ -608,8 +680,9 @@ class GUI_creator {
                 delete dict_to_edit[edit_key];
             };
         } else {
-            if (!(Number.isNaN(Number(edit_val)))) {
-                edit_val = Number(edit_val);
+            let try_format = this.format_str_to_number(edit_val, null);
+            if (try_format !== null) {
+                edit_val = try_format;
             };
             dict_to_edit[edit_key] = edit_val;
         };
@@ -623,7 +696,7 @@ class GUI_creator {
 class Hvar {
     constructor(data_input) {
         // asking for one object as functions arguments so they do not need to be ordered when calling
-        let defaults = {"frame": null, "fancy_display": null, "widget_width": null, "widget_height": null, "options": null, "command": null, "switch_initial": null, "checkbox_text": null, "tags": null}
+        let defaults = {"frame": null, "fancy_display": null, "widget_width": null, "widget_height": null, "options": null, "formatting_function": null, "parsing_function": null, "command": null, "switch_initial": null, "checkbox_text": null, "tags": null}
         let inputted_data = {...defaults, ...data_input}
         this.huim = inputted_data["huim"];
         this.key = inputted_data["key"];
@@ -640,60 +713,93 @@ class Hvar {
         // Optional data:
         this.frame = inputted_data["frame"];
         this.fancy_name_display = inputted_data["fancy_display"];
-        if (this.dtype === "boolean") {
-            this.options = [false, true];
-        } else {
-            this.options = inputted_data["options"];
-        };
         this.command = inputted_data["command"];
         this.switch_initial = inputted_data["switch_initial"];
         this.widget_width = inputted_data["widget_width"];
         this.widget_height = inputted_data["widget_height"];
         this.checkbox_text = inputted_data["checkbox_text"];
         this.tags = inputted_data["tags"];
+        
+        // Options and formatting
+        if (this.dtype === "boolean") {
+            this.options = [false, true];
+        } else {
+            this.options = inputted_data["options"];
+        };
+        let translation = null;
+        let reverse_translation = null;
+        if (this.options !== null && !(this.options instanceof Array)) {
+            translation = (x, d=this.options) => d[x];
+            let reverse_translation_dict = {};
+            for (let [untranslated, translated] of Object.entries(this.options)) {
+                reverse_translation_dict[translated] = untranslated;
+            };
+            reverse_translation = (x, d=reverse_translation_dict) => d[x]
+            this.options = Object.values(this.options);
+        };
+        this.formatting_function = this.huim.function_composition(inputted_data["formatting_function"], reverse_translation)
+        this.parsing_function = this.huim.function_composition(inputted_data["parsing_function"], translation)
 
         // Generated data:
-        this.var = null;
-        this.list = null;
-        if (this.dtype === "object") {
-            this.list = this.initial;
-        };
+        this.val = this.initial;
         this.widget = null;
-        this.translation = null;
-        this.reverse_translation = null;
-        if (this.options !== null && !(this.options instanceof Array)) {
-            this.translation = this.options;
-            this.options = Object.keys(this.options);
-            this.reverse_translation = {};
-            for (let [untranslated, translated] of Object.entries(this.translation)) {
-                this.reverse_translation[translated] = untranslated;
+
+        this.formatted_initial = this.initial;
+        this.formatted_options = this.options;
+        if (this.formatting_function !== null) {
+            this.formatted_initial = this.formatting_function(this.formatted_initial);
+            if (this.options !== null) {
+                this.formatted_options = Array.from(this.formatted_options, x => this.formatting_function(x));
             };
         };
-
         if (this.vtype === "input") {
-            this.widget = this.huim.def_input_var(this.key, this.dtype, `${this.name_display}: `, this.initial, this.options, this.command);
+            this.widget = this.huim.def_input_var(this.key, this.dtype, `${this.name_display}: `, this.formatted_initial, this.formatted_options, this.command);
         } else if (this.vtype === "output") {
-            this.widget = this.huim.def_output_var(this.key, this.dtype, `${this.name_display}: `, this.initial, this.widget_width, this.widget_height);
-        } else if (this.vtype === "storage") {
-            this.var = this.initial;
+            this.widget = this.huim.def_output_var(this.key, this.dtype, `${this.name_display}: `, this.formatted_initial, this.widget_width, this.widget_height);
         };
         if (this.switch_initial !== null) {
             this.widget.push(this.huim.def_input_var(`${this.key}_output_switch`, "boolean", null, this.switch_initial));
         };
     };
 
-    get(translate=true) {
-        let val;
-        if (this.vtype === "storage" || document.getElementById(this.key) === null) {
-            val = this.var;
-        } else {
-            val = this.huim.get_value(this.key);
+    get_ui(return_val=false) {
+        if (document.getElementById(this.key) === null) {
+            return;
         };
-        if ((this.translation === null) || (translate === false)) {
-            return val;
-        } else {
-            return this.translation[val];
+        if (return_val) {
+            return this.huim.get_value(this.key);
         };
+        this.set(this.huim.get_value(this.key), true);
+        return;
+    };
+
+    set_ui(val_overwrite=null) {
+        if (document.getElementById(this.key) === null) {
+            return;
+        };
+        if (val_overwrite === null) {
+            this.huim.set_value(this.key, this.get(true));
+        } else {
+            this.huim.set_value(this.key, val_overwrite);
+        };
+        return;
+    };
+
+    get(formatted=false) {
+        if (formatted && this.formatting_function !== null) {
+            return this.formatting_function(this.val);
+        } else {
+            return this.val;
+        };
+    };
+
+    set(value, formatted=false) {
+        if (formatted && this.parsing_function !== null) {
+            this.val = this.parsing_function(value);
+        } else {
+            this.val = value;
+        };
+        return;
     };
 
     get_display(fancy=false) {
@@ -717,60 +823,20 @@ class Hvar {
         return (this.tags.includes(tag));
     };
 
-    set(value, translated=false) {
-        if ((this.translation !== null) && (translated === true)) {
-            value = this.reverse_translation[value];
-        };
-        if (this.vtype === "storage" || document.getElementById(this.key) === null) {
-            this.var = value;
-        } else {
-            this.huim.set_value(this.key, value);
-        };
-        return;
-    };
-
-    update_listbox(key_format_function= x => x, value_format_function= x => x, filter= (key, val) => true) {
-        if (this.dtype !== "object" || this.vtype !== "output") {
-            return;
-        };
-        let listbox_list = [];
-        if (this.list instanceof Array) {
-            for (const val of this.list) {
-                if (!(filter(null, val))) {
-                    continue;
-                };
-                listbox_list.push(key_format_function(val));
-            };
-        } else {
-            for (const [key, val] of Object.entries(this.list)) {
-                if (!(filter(key, val))) {
-                    continue;
-                };
-                listbox_list.push(`${key_format_function(key)}: ${value_format_function(val)}`);
-            };
-        };
-        this.huim.fill_list_box(this.key, listbox_list);
-        return;
-    };
-
-    update_option_list(new_list, translated=false) {
+    update_option_list(new_list, formatted=false) {
         if (this.dtype === "boolean") {
             return;
         };
         if (this.options === null) {
             return;
         };
-        if (translated) {
-            let translated_list = [];
-            for (let list_item of new_list) {
-                translated_list.push(this.reverse_translation[list_item]);
-            };
-            new_list = translated_list;
+        if (!(formatted)) {
+            new_list = Array.from(new_list, this.formatting_function);
         };
-        if (!(new_list.every((list_item) => this.options.includes(list_item)))) {
+        if (!(new_list.every((list_item) => this.formatted_options.includes(list_item)))) {
             return;
         };
-        let old_value = this.get(false);
+        let old_value = this.get_ui(true);
         this.widget[1].innerHTML = "";
         let option_elem;
         for (let list_item of new_list) {
@@ -779,9 +845,9 @@ class Hvar {
             this.widget[1].add(option_elem);
         };
         if (!(new_list.includes(old_value))) {
-            this.set(new_list[new_list.length - 1]);
+            this.set_ui(new_list[new_list.length - 1]);
         } else {
-            this.set(old_value);
+            this.set_ui(old_value);
         };
         return;
     };
