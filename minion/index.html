@@ -43,6 +43,7 @@
                         <ul>
                             <li><a href="#afk">AFK</a></li>
                             <li><a href="#wisdom">Wisdom</a></li>
+                            <li><a href="#mayor_perks">Mayor Perks</a></li>
                             <li><a href="#pet_leveling">Pet Leveling</a></li>
                         </ul>
                     </li>
@@ -79,9 +80,9 @@
         The first number will most likely stay 1 forever.<br>
         The second number indicates internal system version, like variable storage.<br>
         The last number is for any other changes, often changes to setup calculation or data.<br>
-        Current version is <span class="code">1.2.2</span>.<br>
+        Current version is <span class="code">1.3</span>.<br>
         The data version specifies changes to the inputs of the calculator (see <a href="#setup_id">Setup ID</a> for more).<br>
-        Current data version is <span class="code">2</span>.
+        Current data version is <span class="code">4</span>.
 
         <h3 id="py_vs_js">Python versus Javascript</h3>
         The calculator is made in both <a href="https://github.com/Herodirk/Minion_Calculator/releases">Python</a> and <a href="calculator/main.html">Javascript</a>.<br>
@@ -102,7 +103,7 @@
         <h2 id="setup_id">Setup ID</h2>
         A Setup ID is a string of characters representing the minion setup in the calculator.<br>
         The first part of an ID is the data version.<br>
-        The calculator will only accept IDs of matching data versions.<br><!-- link to page with each version and valid data version -->
+        The calculator will only accept IDs of matching data versions (see <a href="https://herodirk.github.io/minion/calculator/versions_api/ranges.json">Versions API</a>).<br><!-- link to page with each version and valid data version -->
         Setup IDs can be converted to a different data version <a href="https://herodirk.github.io/minion/calculator/setup_id_converter/index.html">here</a>.<br>
         The rest is all the inputs represented by one character if there are a limited amount of options.<br>
         For real number variables it adds the whole number between exclamation marks.<br>
@@ -116,15 +117,14 @@
         <h3 id="template">Template</h3>
         Relevant inputs: <span class="code">Templates, Load ID</span><br>
         A template is a list of automatic inputs.<br>
-        For example, the template <span class="it">Corrupt</span> automatically selects <span class="it">Corrupt Soil</span>, <span class="it">Enchanted Hopper</span>, <span class="it">Diamond Spreading</span> as internal upgrades and <span class="it">Hopper</span> as <span class="code">Sell Location</span>.<br>
-        (Python only) The list of templates is at the top of the main file and can be edited by the user.<br>
+        For example, the template <span class="it">Corrupt</span> automatically selects <span class="it">Corrupt Soil</span>, <span class="it">Enchanted Golden Hopper</span>, <span class="it">Diamond Spreading</span> as internal upgrades and <span class="it">Hopper</span> as <span class="code">Sell Location</span>.<br>
+        (Python only) An input point for external templates is at the top of the main file and can be edited by the user.<br>
         <br>
         There are four special templates named <span class="it">Choose Template</span>, <span class="it">Load ID</span> and <span class="it">Clean</span>.<br>
         The template <span class="it">Choose Template</span> is the default text shown in the option menu.<br>
         The template <span class="it">Load ID</span> takes the inputted setup ID from <span class="code">Load ID</span>.<br>
         The template <span class="it">Clean</span> resets all inputs to their standard values, except <span class="code">Minion</span>, <span class="code">Tier</span>, and <span class="code">Amount</span>.<br>
-        The template <span class="it">Crystal and Pet</span> uses the <a href="#addons">Add-ons</a> of the same name to automatically select a <span class="code">Crystal</span> and <span class="code">AFK Pet</span> for the inputted <span class="code">Minion</span>.<br>
-        These four should not be editted.
+        The template <span class="it">Crystal and Pet</span> automatically select a <span class="code">Crystal</span> and <span class="code">AFK Pet</span> for the inputted <span class="code">Minion</span>.
 
         <h3 id="minion_inputs">Minion</h3>
         Relevant inputs: <span class="code">Minion, Tier, Amount, Fuel, Hopper, Upgrade 1, Upgrade 2, Chest, Infusion, Free Will</span><br>
@@ -157,19 +157,18 @@
         If set to <span class="it">True</span>, the beacon fuel cost will be set to 0. This is useful if you have your beacon fuel coming from somewhere else.
 
         <h3 id="player">Player</h3>
-        Revevant inputs: <span class="code">AFK, Wisdom, Mayor, Leveling Pet, Leveling Pet Rarity</span><br>
+        Revevant inputs: <span class="code">AFK, Wisdom, Mayor Perks, Leveling Pet, Leveling Pet Rarity</span><br>
         Inputs relavent to the player.<br>
         When selecting <span class="it">True</span> for <span class="code">AFK</span>, AFK options will show.<br>
         When selecting any <span class="code">Leveling Pet</span>, pet leveling options will appear.<br>
-        When selecting <span class="it">Diana</span> as <span class="code">Mayor</span>, two extra pet exp share slots will show if pet leveling options are shown.
+        When setting <span class="code">Perk Sharing Is Caring</span> to <span class="it">True</span>, two extra pet exp share slots will show if pet leveling options are shown.
 
         <h4 id="afk">AFK</h4>
-        Relevant inputs: <span class="code">AFK Pet, AFK Pet Rarity, AFK Pet level, Enchanted Clock, Special layout, Player Harvests, Looting, Potato Accessory</span><br>
+        Relevant inputs: <span class="code">AFK Pet, AFK Pet Rarity, AFK Pet level, Enchanted Clock, Special layout, Potato Accessory</span><br>
         To specify, AFKing minions is the act of leaving an account online 24/7 to keep the private island loaded (warning: Hypixel does not allow the use of alt-accounts for this).<br>
         <span class="code">AFK Pet</span> and related inputs are for pets that give speed boosts to minions. This is conditional on <span class="code">Minion</span>.<br>
         <span class="code">Enchanted Clock</span> is a toggle for using the Enchanted Clock while on the island, which will do offline calculations while online.<br>
         <span class="code">Special Layout</span> is a toggle for using a layout that changes how the minion behaves.<br>
-        <span class="code">Player Harvests</span> and <span class="code">Looting</span> are inputs for when the player is doing the harvests instead of the minion.<br>
         The input for <span class="code">Potato Accessory</span> will remain hidden until <span class="code">Minion</span> is set to <span class="it">Potato</span> and is conditional on this.<br>
         <br>
         Available special layouts and other changes in behaviour while AFK can be found in several places:
@@ -181,14 +180,18 @@
 
         <h4 id="wisdom">Wisdom</h4>
         Relevant inputs: <span class="code">Combat wisdom, Mining wisdom, Farming wisdom, Fishing wisdom, Foraging wisdom, Alchemy wisdom</span><br>
-        Wisdom inputs are hidden by default and can be made visible with the <span class="code">Toggle extra options</span> button next to <span class="code">Wisdoms:</span><br>
+        Wisdom inputs are hidden by default and can be made visible with the <span class="code">Toggle extra options</span> button next to <span class="code">Wisdoms:</span>.<br>
         Input wisdom values as the same value as the in-game stat.
 
+        <h4 id="mayor_perks">Mayor Perks</h4>
+        Relevant inputs: <span class="code">Prospection, Sharing is Caring, TURBO MINIONS!!!, MOAR SKILLZ!!!, QUAD TAXES!!!</span><br>
+        Mayor perk inputs are hidden by default and can be made visible with the <span class="code">Toggle extra options</span> button next to <span class="code">Mayor Perks:</span>.
+
         <h4 id="pet_leveling">Pet Leveling</h4>
-        Relevant inputs: <span class="code">Taming, Battle Experience, Pet XP boost, Beastmaster, Exp Share pet, Exp Share pet Rarity, Exp Share pet 2, Exp Share pet 2 Rarity, Exp Share pet 3, Exp Share pet 3 Rarity, Why Not More, Exp Share pet item</span><br>
+        Relevant inputs: <span class="code">Pet Growth, Battle Experience, Pet XP boost, Exp Share pet, Exp Share pet Rarity, Exp Share pet 2, Exp Share pet 2 Rarity, Exp Share pet 3, Exp Share pet 3 Rarity, Taming, Why Not More, Exp Share pet item</span><br>
         These inputs are hidden when <span class="code">Leveling Pet</span> is set to <span class="it">None</span>.<br>
-        <span class="code">Exp Share pet 2</span>, <span class="code">Exp Share pet 3</span> and their rarity inputs will remain hidden until <span class="code">Mayor</span> is set to <span class="it">Diana</span>.<br>
-        For <span class="code">Taming</span> input the skill level and for <span class="code">Beastmaster</span> input the percentage as seen on a beastmaster crest (so if a beastmaster crest shows 5%, input 5).<br>
+        <span class="code">Exp Share pet 2</span>, <span class="code">Exp Share pet 3</span> and their rarity inputs will remain hidden until <span class="code">Sharing is Caring</span> is set to <span class="it">True</span>.<br>
+        For <span class="code">Pet Growth</span> input the same value as the in-game stat without any pet items and for <span class="code">Taming</span> input the skill level.<br>
         <span class="code">Battle Experience</span> and <span class="code">Why Not More</span> are the attributes given by the Falcon and Toucan shards, respectively, inputted as attribute level.<br>
         Pet prices are requested from <a href="https://sky.coflnet.com/data">SkyCofl API</a>. It first tries to get the average of the two lowest BIN prices.<br>
         If there are too little BIN auctions active, it will take the average price of the last 2 days. If it still cannot find a price, it will not update the price.<br>
@@ -255,22 +258,22 @@
         </ul>
         
         <h3 id="minion_outputs">Minion</h3>
-        Relevant outputs: <span class="code">Harvests, Item amounts, Used Storage, XP amounts, Pets levelled</span><br>
+        Relevant outputs: <span class="code">Harvests, Item amounts, Used Storage, Collection amounts, XP amounts, Pets levelled</span><br>
         These outputs are what the minions make directly.<br>
         <span class="code">Harvests</span> is the combined amount of harvests in the inputted time span by all minions in the setup.<br>
-        <span class="code">Used Storage</span> is the amount of storage slots needed to storage all the items from <span class="code">Item amounts</span>.<br>
+        <span class="code">Used Storage</span> is the amount of storage slots needed for one minion to store its share of the items from <span class="code">Item amounts</span>.<br>
         <span class="code">Wisdom</span> is already applied to the shown <span class="code">XP amounts</span>.<br>
-        <span class="code">Pets levelled</span> gives the (possibly fractional) amount of pets levelled based on total pet XP. The fractional amounts are not based on pet level.
+        <span class="code">Pets levelled</span> gives the (possibly fractional) amount of pets levelled based on total pet XP. The fractional amounts are not based on pet level, but on total pet xp needed for max level.
 
 
         <h3 id="profit">Profit</h3>
-        Relevant outputs: <span class="code">Bazaar data, Setup cost, Setup part costs, Extra cost, Tier Free Will, Sell locations, Itemtype profits, Total item profit, Used Pet Prices, Pet profit, Fuel cost, Total profit</span><br>
+        Relevant outputs: <span class="code">Bazaar data, Setup cost, Setup part costs, Extra cost, Tier Free Will, Sell locations, Itemtype profits, Total item profit, Used Pet Prices, Pet profit, Pet cost, Fuel cost, Total profit</span><br>
         <span class="code">Bazaar data</span> shows the date and time of the used bazaar data. It is recommended to always print this with the output.<br>
         <span class="code">Setup part costs</span> shows cost of each part of the setup. It is hidden by default and can be shown by pressing the <span class="code">Toggle breakdown</span> button.<br>
         <span class="code">Extra cost</span> shows costs that were not translated into coins.<br>
         <span class="code">Tier Free Will</span> is optimal tier to apply Free Wills to, this is hidden until <span class="code">Free Will</span> is set to <span class="it">True</span>.<br>
         <span class="code">Sell locations</span> will appear when <span class="it">Best (NPC/bazaar)</span> is selected as <span class="code">Sell Location</span>, it will show per item where the best price is.<br>
-        <span class="code">Used Pet Prices</span> and <span class="code">Pet profit</span> are only shown when <span class="code">Leveling Pet</span> is not <span class="it">None</span>.
+        <span class="code">Used Pet Prices</span>, <span class="code">Pet profit</span>, and <span class="code">Pet cost</span> are only shown when <span class="code">Leveling Pet</span> is not <span class="it">None</span>.
 
 
         <h2 id="controls">Controls</h2>
@@ -287,9 +290,10 @@
         Also in the controls menu are links to the used APIs, a link to this website and the calculator version.<br>
 
         <h2 id="settings">Settings</h2>
-        Settings accessible in GUI: <span class="code">API Auto Update, API Cooldown (s), Pet API Cooldown (s), Over-compacting (coin), Output to Clipboard, Color Palette</span> and (Python only) <span class="code">Debug Mode</span><br>
+        Settings accessible in GUI: <span class="code">Number Shorthand, API Auto Update, API Cooldown (s), Pet API Cooldown (s), Over-compacting (coin), Output to Clipboard, Color Palette</span> and (Python only) <span class="code">Debug Mode</span><br>
         (Python only) Settings outside the GUI: <span class="code">window_width, window_height, calculated_ID, external_add_ons, templateList</span>
         The settings accessible in GUI can be edited with the <span class="code">Edit Settings</span> button in the <a href="#controls">controls</a> menu.<br>
+        <span class="code">Number Shorthand</span> is a toggle for outputting the numbers in shorthand notation, like <span class="it">10k</span> or <span class="it">2.5M</span>.<br>
         <span class="code">API Auto Update</span> is a toggle for automatically updating prices through API when a calculation is started and the cooldown has passed.<br>
         <span class="code">API Cooldown (s)</span>, inputted in seconds, limits how quickly API can be called, this is to prevent spamming the APIs.<br>
         <span class="code">Pet API Cooldown (s)</span>, inputted in seconds, limits how quickly API can be called for updating pet prices, this is to prevent spamming the APIs.<br>
@@ -297,17 +301,17 @@
         <span class="code">Output to Clipboard</span> is a toggle to let the calculator add the text output to the computer's clipboard.<br>
         <span class="code">Color Palette</span> is an input for which color palette the calculator uses. The standard available color palettes are
         <ul>
-            <li>Dark (dark)</li>
-            <li>Dark Red (dark_red)</li>
-            <li>Light (light)</li>
-            <li>Gray Text (gray_text)</li>
+            <li>Dark: white text on a gray background with gray buttons</li>
+            <li>Dark Red: white text on a very dark red background with red buttons</li>
+            <li>Light: black text on a white background with yellow buttons</li>
+            <li>Gray Text: gray text on a dark red background with red buttons</li>
         </ul>
         (Python only) The available color palettes can be edited in <span class="code">Hero_UI_Manager.py</span>.<br>
         (Python only) <span class="code">Debug Mode</span> turns on or off extra logging messages in the terminal.<br>
         (Python only) <span class="code">window_width</span> and <span class="code">window_height</span> remember the used window size.<br>
         (Python only) <span class="code">calculated_ID</span> remembers the last calculated setup ID and puts it in the <span class="code">Load ID</span> input on start up.<br>
         (Python only) <span class="code">external_add_ons</span> is a dictionary to import add-on classes, inputted as <span class="code">{"class_id": class_reference, ...}</span>. Instructions on the structure of the class can be found in <span class="code">main.py</span> below <span class="code">external_add_ons</span>.<br>
-        (Python only) <span class="code">templateList</span> is the list of templates (see <a href="#template">Template</a>). The structure for this is the name of the template as the first key with a dictionary as value.<br>
+        (Python only) <span class="code">external_templates</span> is a dictionary to import templates (see <a href="#template">Template</a>). The structure for this is the name of the template as the first key with a dictionary as value.<br>
         This dictionary consists of the inputs that the template changes with variable keys as keys and the input value as value.<br>
         
 
@@ -333,21 +337,12 @@
                 <span class="code">Minion</span>, <span class="code">Fuel</span>, and <span class="code">Force Rising Celsius</span> are forced to <span class="it">Inferno</span>, <span class="it">Inferno Minion Fuel</span>, and <span class="it">True</span> respectively.<br>
                 <span class="code">Chest</span> is forced to <span class="it">XX-Large Storage</span> if <span class="code">Grade</span> is set to <span class="it">Hypergolic Gabagool</span>.
             </li>
-            <li><span class="code">Exact Pet Levelling</span>: Calculates the exact amount of pets levelled from the xp generated by the setup. The pets start with the inputted starting pet xp.</li>
             <li>
-                <span class="code">Chili Pepper Collection</span>: For the chosen inputs, an ordering, and a setup cost, a time, and a minion amount limit, loops through every combination of tier and amount within the limits, then filters on the setup cost and time, and shows to the terminal the top 10 tier and amount combinations for maxing the Chili Pepper Collection ordered by the requested ordering.<br>
-                Several inputs are forced to certain values:
-                <ul>
-                    <li><span class="code">Minion</span> = <span class="it">Inferno</span></li>
-                    <li><span class="code">Fuel</span> = <span class="it">Inferno Minion Fuel</span></li>
-                    <li><span class="code">Grade</span> = <span class="it">Hypergolic Gabagool</span></li>
-                    <li><span class="code">Force Rising Celsius</span> = <span class="it">True</span></li>
-                    <li><span class="code">Chest</span> = <span class="it">XX-Large Storage</span></li>
-                    <li><span class="code">Chest</span> = <span class="it">XX-Large Storage</span></li>
-                    <li><span class="code">Sell Form</span> = <span class="it">Compacted</span></li>
-                    <li><span class="code">Scale Time</span> = <span class="it">False</span></li>
-                </ul>
+                <span class="code">Collection Maxing</span>: For the chosen inputs, a collection, a collection amount, an ordering, and a setup cost, a time, and a minion amount limit, loops through every combination of tier and amount within the limits, then filters on the setup cost and time, and shows to the terminal the top 10 tier and amount combinations for reaching the requested collection amount ordered by the requested ordering.<br>
+                If <span class="code">Collection amount</span> is set to <span class="it">max</span>, the add-on will get the amount of collection needed to max it from <a href="https://api.hypixel.net/">Hypixel's API</a>.<br>
+                <span class="code">Scale Time</span> is forced to be <span class="it">False</span>.
             </li>
+            <li><span class="code">Manual Harvesting</span>: Calculates the setup with the player doing the harvesting instead of the minions. This makes the minions only spawn, so drop multipliers and other internal upgrades have no effect. For the mob minions <span class="code">Magic Find</span> does have an effect. The calculator does not have the correct xp rates for manual harvesting.</li>
         </ul>
         <br>
         (Python only) Be careful when downloading add-ons from other places, they are python programs and technically can have full access to your computer.<br>
@@ -359,7 +354,7 @@
         The following aspects of the Custom Inputs can be editted:
         <ul>
             <li><span class="it">Custom Minion</span>: base action times, storage slots, drops, AFK corrupt multiplier</li>
-            <li><span class="it">Custom Materials</span>: NPC price, xp, compacting</li>
+            <li><span class="it">Custom Materials</span>: NPC price, xp, compacting, collection amount, max collection</li>
             <li><span class="it">Custom Upgrade</span>: speed bonus, drop multiplier, XP multiplier, upgrade effects (spreading, adding, cooldown)</li>
             <li><span class="it">Custom Pet</span>: type, pet xp for max level, pet price</li>
         </ul>

@@ -6,11 +6,13 @@ class Calculator {
     };
 
     async init() {
-
         this.var_dict = {}
-        this.gui = new GUI_creator(this);
-        this.md = new H_data_M(this.gui);
-        await this.md.init(this.version, 0)
+        this.huim = new GUI_creator(this);
+        console.debug("H_UI_M defined");
+        this.md = new H_data_M(this.huim);
+        console.debug("H_data_M defined");
+        await this.md.init(this.version, 0);
+        console.debug("H_data_M init done");
         this.frames = {
             "inputs_minion_grid": document.getElementById("inputs_minion_grid"),
             "inputs_player_grid": document.getElementById("inputs_player_grid"),
@@ -21,115 +23,116 @@ class Calculator {
             "add_ons_output_grid": document.getElementById("add_ons_output_grid"),
         };
 
-        Object.assign(this.md.templates, this.external_templates)
+        Object.assign(this.md.templates, this.external_templates);
 
-        this.data_version = new Hvar({"huim": this.gui, "key": "data_version", "vtype": "storage", "dtype": "number", "display": "Data Version", "initial": 0});
-        this.number_shorthand = new Hvar({"huim": this.gui, "key": "number_shorthand", "vtype": "setting", "dtype": "boolean", "display": "Number Shorthand", "initial": true});
-        this.API_auto_update = new Hvar({"huim": this.gui, "key": "API_auto_update", "vtype": "setting", "dtype": "boolean", "display": "API Auto Update", "initial": true});
-        this.API_cooldown = new Hvar({"huim": this.gui, "key": "API_cooldown", "vtype": "setting", "dtype": "number", "display": "API Cooldown (s)", "initial": 120});
-        this.pet_API_cooldown = new Hvar({"huim": this.gui, "key": "pet_API_cooldown", "vtype": "setting", "dtype": "number", "display": "Pet API Cooldown (s)", "initial": 1800});
-        this.compact_tolerance = new Hvar({"huim": this.gui, "key": "compact_tolerance", "vtype": "setting", "dtype": "number", "display": "Over-compacting (coin)", "initial": 10000});
-        this.output_to_clipboard = new Hvar({"huim": this.gui, "key": "output_to_clipboard", "vtype": "setting", "dtype": "boolean", "display": "Output to Clipboard", "initial": true});
-        this.color_palette = new Hvar({"huim": this.gui, "key": "color_palette", "vtype": "setting", "dtype": "string", "display": "Color Palette", "initial": "Dark Red", "options": Object.keys(this.gui.color_palettes_names)});
-        this.template = new Hvar({"huim": this.gui, "key": "template", "vtype": "input", "display": "Templates", "initial": "Choose Template", "dtype": "string", "frame": "inputs_minion_grid", "options": Object.keys(this.md.templates), "command": this.load_template.bind(this)});
-        this.load_ID = new Hvar({"huim": this.gui, "key": "load_id", "vtype": "input", "dtype": "string", "frame": "inputs_minion_grid", "display": "Load ID", "initial": ""});
-        this.minion = new Hvar({"huim": this.gui, "key": "minion", "vtype": "input", "dtype": "string", "display": "Minion", "frame": "inputs_minion_grid", "initial": "CUSTOM_MINION", "options": this.md.get_display_options(this.md.input_options["minion"]), "command": () => this.multiswitch('minion')});
-        this.miniontier = new Hvar({"huim": this.gui, "key": "miniontier", "vtype": "input", "dtype": "number", "display": "Tier", "frame": "inputs_minion_grid", "initial": 12, "options": this.md.input_options["miniontier"], "command": () => this.multiswitch('tier')});
-        this.amount = new Hvar({"huim": this.gui, "key": "amount", "vtype": "input", "dtype": "string", "display": "Amount", "frame": "inputs_minion_grid", "initial": 1, "options": null, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.fuel = new Hvar({"huim": this.gui, "key": "fuel", "vtype": "input", "dtype": "string", "display": "Fuel", "frame": "inputs_minion_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["fuel"]), "command": () => this.multiswitch('fuel')});
-        this.inferno_grade = new Hvar({"huim": this.gui, "key": "inferno_grade", "vtype": "input", "dtype": "string", "display": "Grade", "frame": "inputs_minion_grid", "initial": "HYPERGOLIC_GABAGOOL", "options": this.md.get_display_options(this.md.input_options["inferno_grade"])});
-        this.inferno_distillate = new Hvar({"huim": this.gui, "key": "inferno_distillate", "vtype": "input", "dtype": "string", "display": "Distillate", "frame": "inputs_minion_grid", "initial": "CRUDE_GABAGOOL_DISTILLATE", "options": this.md.get_display_options(this.md.input_options["inferno_distillate"])});
-        this.inferno_eyedrops = new Hvar({"huim": this.gui, "key": "inferno_eyedrops", "vtype": "input", "dtype": "boolean", "display": "Eyedrops", "frame": "inputs_minion_grid", "initial": false});
-        this.hopper = new Hvar({"huim": this.gui, "key": "hopper", "vtype": "input", "dtype": "string", "display": "Hopper", "frame": "inputs_minion_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["hopper"])});
-        this.upgrade1 = new Hvar({"huim": this.gui, "key": "upgrade1", "vtype": "input", "dtype": "string", "display": "Upgrade 1", "frame": "inputs_minion_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["upgrade"])});
-        this.upgrade2 = new Hvar({"huim": this.gui, "key": "upgrade2", "vtype": "input", "dtype": "string", "display": "Upgrade 2", "frame": "inputs_minion_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["upgrade"])});
-        this.chest = new Hvar({"huim": this.gui, "key": "chest", "vtype": "input", "dtype": "string", "display": "Chest", "frame": "inputs_minion_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["chest"])});
-        this.beacon = new Hvar({"huim": this.gui, "key": "beacon", "vtype": "input", "dtype": "string", "display": "Beacon", "frame": "inputs_minion_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["beacon"]), "command": this.gui.create_switch_call("beacon", "beacon")});
-        this.beacon_fuel = new Hvar({"huim": this.gui, "key": "beacon_fuel", "vtype": "input", "dtype": "string", "display": "Beacon Fuel", "frame": "inputs_minion_grid", "initial": "POWER_CRYSTAL", "options": this.md.get_display_options(this.md.input_options["beacon_fuel"])});
-        this.free_fuel_beacon = new Hvar({"huim": this.gui, "key": "free_fuel_beacon", "vtype": "input", "dtype": "boolean", "display": "Free Fuel Beacon", "frame": "inputs_minion_grid", "initial": false});
-        this.infusion = new Hvar({"huim": this.gui, "key": "infusion", "vtype": "input", "dtype": "boolean", "display": "Infusion", "frame": "inputs_minion_grid", "initial": false, "tags": ["key_replace_bool"]});
-        this.crystal = new Hvar({"huim": this.gui, "key": "crystal", "vtype": "input", "dtype": "string", "display": "Crystal", "frame": "inputs_minion_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["crystal"]), "command": this.gui.create_switch_call("cornucopia_bonus", "crystal")});
-        this.unique_farming_minions = new Hvar({"huim": this.gui, "key": "unique_farming_minions", "vtype": "input", "dtype": "string", "display": "Uniques", "fancy_display": "Unique Farming Minions", "frame": "inputs_minion_grid", "initial": 1, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.free_will = new Hvar({"huim": this.gui, "key": "free_will", "vtype": "input", "dtype": "boolean", "display": "Free Will", "frame": "inputs_minion_grid", "initial": false, "command": this.gui.create_switch_call("optimal_free_will", "free_will"), "tags": ["key_replace_bool"]});
-        this.postcard = new Hvar({"huim": this.gui, "key": "postcard", "vtype": "input", "dtype": "boolean", "display": "Postcard", "frame": "inputs_minion_grid", "initial": false, "tags": ["key_replace_bool"]});
-        this.afk = new Hvar({"huim": this.gui, "key": "afk", "vtype": "input", "dtype": "boolean", "display": "AFK", "frame": "inputs_player_grid", "initial": false, "command": () => this.multiswitch("afk")});
-        this.afkpet = new Hvar({"huim": this.gui, "key": "afkpet", "vtype": "input", "dtype": "string", "display": "AFK Pet", "frame": "inputs_player_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["afkpet"]), "command": () => this.afkpet_rarity.update_option_list(Object.keys(this.md.calculator_data[this.afkpet.parsing_function(this.afkpet.get_ui(true))]["boosting_pet"]))});
-        this.afkpet_rarity = new Hvar({"huim": this.gui, "key": "afkpet_rarity", "vtype": "input", "dtype": "string", "display": "AFK Pet Rarity", "frame": "inputs_player_grid", "initial": "LEGENDARY", "options": this.md.get_display_options(this.md.input_options["pet_rarity"])});
-        this.afkpet_lvl = new Hvar({"huim": this.gui, "key": "afkpet_lvl", "vtype": "input", "dtype": "string", "display": "AFK Pet level", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.enchanted_clock = new Hvar({"huim": this.gui, "key": "enchanted_clock", "vtype": "input", "dtype": "boolean", "display": "Enchanted Clock", "frame": "inputs_player_grid", "initial": false});
-        this.special_layout = new Hvar({"huim": this.gui, "key": "special_layout", "vtype": "input", "dtype": "boolean", "display": "Special Layout", "frame": "inputs_player_grid", "initial": false});
-        this.potato_accessory = new Hvar({"huim": this.gui, "key": "potato_accessory", "vtype": "input", "dtype": "string", "display": "Potato Accessory", "frame": "inputs_player_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["potato_accessory"])});
-        this.combat_wisdom = new Hvar({"huim": this.gui, "key": "combat_wisdom", "vtype": "input", "dtype": "string", "display": "Combat wisdom", "fancy_display": "Combat", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.mining_wisdom = new Hvar({"huim": this.gui, "key": "mining_wisdom", "vtype": "input", "dtype": "string", "display": "Mining wisdom", "fancy_display": "Mining", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.farming_wisdom = new Hvar({"huim": this.gui, "key": "farming_wisdom", "vtype": "input", "dtype": "string", "display": "Farming wisdom", "fancy_display": "Farming", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.fishing_wisdom = new Hvar({"huim": this.gui, "key": "fishing_wisdom", "vtype": "input", "dtype": "string", "display": "Fishing wisdom", "fancy_display": "Fishing", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.foraging_wisdom = new Hvar({"huim": this.gui, "key": "foraging_wisdom", "vtype": "input", "dtype": "string", "display": "Foraging wisdom", "fancy_display": "Foraging", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.alchemy_wisdom = new Hvar({"huim": this.gui, "key": "alchemy_wisdom", "vtype": "input", "dtype": "string", "display": "Alchemy wisdom", "fancy_display": "Alchemy", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
+        this.data_version = new Hvar({"huim": this.huim, "key": "data_version", "vtype": "storage", "dtype": "number", "display": "Data Version", "initial": 0});
+        this.number_shorthand = new Hvar({"huim": this.huim, "key": "number_shorthand", "vtype": "setting", "dtype": "boolean", "display": "Number Shorthand", "initial": true});
+        this.API_auto_update = new Hvar({"huim": this.huim, "key": "API_auto_update", "vtype": "setting", "dtype": "boolean", "display": "API Auto Update", "initial": true});
+        this.API_cooldown = new Hvar({"huim": this.huim, "key": "API_cooldown", "vtype": "setting", "dtype": "number", "display": "API Cooldown (s)", "initial": 120});
+        this.pet_API_cooldown = new Hvar({"huim": this.huim, "key": "pet_API_cooldown", "vtype": "setting", "dtype": "number", "display": "Pet API Cooldown (s)", "initial": 1800});
+        this.compact_tolerance = new Hvar({"huim": this.huim, "key": "compact_tolerance", "vtype": "setting", "dtype": "number", "display": "Over-compacting (coin)", "initial": 10000});
+        this.output_to_clipboard = new Hvar({"huim": this.huim, "key": "output_to_clipboard", "vtype": "setting", "dtype": "boolean", "display": "Output to Clipboard", "initial": true});
+        this.color_palette = new Hvar({"huim": this.huim, "key": "color_palette", "vtype": "setting", "dtype": "string", "display": "Color Palette", "initial": "Dark Red", "options": Object.keys(this.huim.color_palettes_names)});
+        this.template = new Hvar({"huim": this.huim, "key": "template", "vtype": "input", "display": "Templates", "initial": "Choose Template", "dtype": "string", "frame": "inputs_minion_grid", "options": Object.keys(this.md.templates), "command": this.load_template.bind(this)});
+        this.load_ID = new Hvar({"huim": this.huim, "key": "load_id", "vtype": "input", "dtype": "string", "frame": "inputs_minion_grid", "display": "Load ID", "initial": ""});
+        this.minion = new Hvar({"huim": this.huim, "key": "minion", "vtype": "input", "dtype": "string", "display": "Minion", "frame": "inputs_minion_grid", "initial": "CUSTOM_MINION", "options": this.md.get_display_options(this.md.input_options["minion"]), "command": () => this.multiswitch('minion')});
+        this.miniontier = new Hvar({"huim": this.huim, "key": "miniontier", "vtype": "input", "dtype": "number", "display": "Tier", "frame": "inputs_minion_grid", "initial": 12, "options": this.md.input_options["miniontier"], "command": () => this.multiswitch('tier')});
+        this.amount = new Hvar({"huim": this.huim, "key": "amount", "vtype": "input", "dtype": "string", "display": "Amount", "frame": "inputs_minion_grid", "initial": 1, "options": null, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.fuel = new Hvar({"huim": this.huim, "key": "fuel", "vtype": "input", "dtype": "string", "display": "Fuel", "frame": "inputs_minion_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["fuel"]), "command": () => this.multiswitch('fuel')});
+        this.inferno_grade = new Hvar({"huim": this.huim, "key": "inferno_grade", "vtype": "input", "dtype": "string", "display": "Grade", "frame": "inputs_minion_grid", "initial": "HYPERGOLIC_GABAGOOL", "options": this.md.get_display_options(this.md.input_options["inferno_grade"])});
+        this.inferno_distillate = new Hvar({"huim": this.huim, "key": "inferno_distillate", "vtype": "input", "dtype": "string", "display": "Distillate", "frame": "inputs_minion_grid", "initial": "CRUDE_GABAGOOL_DISTILLATE", "options": this.md.get_display_options(this.md.input_options["inferno_distillate"])});
+        this.inferno_eyedrops = new Hvar({"huim": this.huim, "key": "inferno_eyedrops", "vtype": "input", "dtype": "boolean", "display": "Eyedrops", "frame": "inputs_minion_grid", "initial": false});
+        this.hopper = new Hvar({"huim": this.huim, "key": "hopper", "vtype": "input", "dtype": "string", "display": "Hopper", "frame": "inputs_minion_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["hopper"])});
+        this.upgrade1 = new Hvar({"huim": this.huim, "key": "upgrade1", "vtype": "input", "dtype": "string", "display": "Upgrade 1", "frame": "inputs_minion_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["upgrade"])});
+        this.upgrade2 = new Hvar({"huim": this.huim, "key": "upgrade2", "vtype": "input", "dtype": "string", "display": "Upgrade 2", "frame": "inputs_minion_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["upgrade"])});
+        this.chest = new Hvar({"huim": this.huim, "key": "chest", "vtype": "input", "dtype": "string", "display": "Chest", "frame": "inputs_minion_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["chest"])});
+        this.beacon = new Hvar({"huim": this.huim, "key": "beacon", "vtype": "input", "dtype": "string", "display": "Beacon", "frame": "inputs_minion_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["beacon"]), "command": this.huim.create_switch_call("beacon", "beacon")});
+        this.beacon_fuel = new Hvar({"huim": this.huim, "key": "beacon_fuel", "vtype": "input", "dtype": "string", "display": "Beacon Fuel", "frame": "inputs_minion_grid", "initial": "POWER_CRYSTAL", "options": this.md.get_display_options(this.md.input_options["beacon_fuel"])});
+        this.free_fuel_beacon = new Hvar({"huim": this.huim, "key": "free_fuel_beacon", "vtype": "input", "dtype": "boolean", "display": "Free Fuel Beacon", "frame": "inputs_minion_grid", "initial": false});
+        this.infusion = new Hvar({"huim": this.huim, "key": "infusion", "vtype": "input", "dtype": "boolean", "display": "Infusion", "frame": "inputs_minion_grid", "initial": false, "tags": ["key_replace_bool"]});
+        this.crystal = new Hvar({"huim": this.huim, "key": "crystal", "vtype": "input", "dtype": "string", "display": "Crystal", "frame": "inputs_minion_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["crystal"]), "command": this.huim.create_switch_call("cornucopia_bonus", "crystal")});
+        this.unique_farming_minions = new Hvar({"huim": this.huim, "key": "unique_farming_minions", "vtype": "input", "dtype": "string", "display": "Uniques", "fancy_display": "Unique Farming Minions", "frame": "inputs_minion_grid", "initial": 1, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.free_will = new Hvar({"huim": this.huim, "key": "free_will", "vtype": "input", "dtype": "boolean", "display": "Free Will", "frame": "inputs_minion_grid", "initial": false, "command": this.huim.create_switch_call("optimal_free_will", "free_will"), "tags": ["key_replace_bool"]});
+        this.postcard = new Hvar({"huim": this.huim, "key": "postcard", "vtype": "input", "dtype": "boolean", "display": "Postcard", "frame": "inputs_minion_grid", "initial": false, "tags": ["key_replace_bool"]});
+        this.afk = new Hvar({"huim": this.huim, "key": "afk", "vtype": "input", "dtype": "boolean", "display": "AFK", "frame": "inputs_player_grid", "initial": false, "command": () => this.multiswitch("afk")});
+        this.afkpet = new Hvar({"huim": this.huim, "key": "afkpet", "vtype": "input", "dtype": "string", "display": "AFK Pet", "frame": "inputs_player_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["afkpet"]), "command": () => this.afkpet_rarity.update_option_list(Object.keys(this.md.calculator_data[this.afkpet.parsing_function(this.afkpet.get_ui(true))]["boosting_pet"]))});
+        this.afkpet_rarity = new Hvar({"huim": this.huim, "key": "afkpet_rarity", "vtype": "input", "dtype": "string", "display": "AFK Pet Rarity", "frame": "inputs_player_grid", "initial": "LEGENDARY", "options": this.md.get_display_options(this.md.input_options["pet_rarity"])});
+        this.afkpet_lvl = new Hvar({"huim": this.huim, "key": "afkpet_lvl", "vtype": "input", "dtype": "string", "display": "AFK Pet level", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.enchanted_clock = new Hvar({"huim": this.huim, "key": "enchanted_clock", "vtype": "input", "dtype": "boolean", "display": "Enchanted Clock", "frame": "inputs_player_grid", "initial": false});
+        this.special_layout = new Hvar({"huim": this.huim, "key": "special_layout", "vtype": "input", "dtype": "boolean", "display": "Special Layout", "frame": "inputs_player_grid", "initial": false});
+        this.potato_accessory = new Hvar({"huim": this.huim, "key": "potato_accessory", "vtype": "input", "dtype": "string", "display": "Potato Accessory", "frame": "inputs_player_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["potato_accessory"])});
+        this.combat_wisdom = new Hvar({"huim": this.huim, "key": "combat_wisdom", "vtype": "input", "dtype": "string", "display": "Combat wisdom", "fancy_display": "Combat", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.mining_wisdom = new Hvar({"huim": this.huim, "key": "mining_wisdom", "vtype": "input", "dtype": "string", "display": "Mining wisdom", "fancy_display": "Mining", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.farming_wisdom = new Hvar({"huim": this.huim, "key": "farming_wisdom", "vtype": "input", "dtype": "string", "display": "Farming wisdom", "fancy_display": "Farming", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.fishing_wisdom = new Hvar({"huim": this.huim, "key": "fishing_wisdom", "vtype": "input", "dtype": "string", "display": "Fishing wisdom", "fancy_display": "Fishing", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.foraging_wisdom = new Hvar({"huim": this.huim, "key": "foraging_wisdom", "vtype": "input", "dtype": "string", "display": "Foraging wisdom", "fancy_display": "Foraging", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.alchemy_wisdom = new Hvar({"huim": this.huim, "key": "alchemy_wisdom", "vtype": "input", "dtype": "string", "display": "Alchemy wisdom", "fancy_display": "Alchemy", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
         for (let [perk_key, perk_label] of Object.entries(this.md.mayor_perks)) {
             if (perk_key == "PERK_SHARING_IS_CARING") {
-                new Hvar({"huim": this.gui, "key": perk_key, "vtype": "input", "dtype": "boolean", "display": perk_label, "frame": "inputs_player_grid", "initial": false, "tags": ["key_replace_bool"], "command": () => this.multiswitch("PERK_SHARING_IS_CARING", this.var_dict["PERK_SHARING_IS_CARING"].get_ui(true))});
+                new Hvar({"huim": this.huim, "key": perk_key, "vtype": "input", "dtype": "boolean", "display": perk_label, "frame": "inputs_player_grid", "initial": false, "tags": ["key_replace_bool"], "command": () => this.multiswitch("PERK_SHARING_IS_CARING", this.var_dict["PERK_SHARING_IS_CARING"].get_ui(true))});
                 continue;
             };
-            new Hvar({"huim": this.gui, "key": perk_key, "vtype": "input", "dtype": "boolean", "display": perk_label, "frame": "inputs_player_grid", "initial": false, "tags": ["key_replace_bool"]});
+            new Hvar({"huim": this.huim, "key": perk_key, "vtype": "input", "dtype": "boolean", "display": perk_label, "frame": "inputs_player_grid", "initial": false, "tags": ["key_replace_bool"]});
         };
-        this.levelingpet = new Hvar({"huim": this.gui, "key": "levelingpet", "vtype": "input", "dtype": "string", "display": "Leveling pet", "frame": "inputs_player_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["levelingpet"]), "command": () => this.multiswitch("pet_leveling")});
-        this.levelingpet_rarity = new Hvar({"huim": this.gui, "key": "levelingpet_rarity", "vtype": "input", "dtype": "string", "display": "Leveling pet Rarity", "frame": "inputs_player_grid", "initial": "LEGENDARY", "options": this.md.get_display_options(this.md.input_options["pet_rarity"])});
-        this.pet_growth = new Hvar({"huim": this.gui, "key": "pet_growth", "vtype": "input", "dtype": "string", "display": "Pet Growth", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.taming = new Hvar({"huim": this.gui, "key": "taming", "vtype": "input", "dtype": "string", "display": "Taming", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.falcon_attribute = new Hvar({"huim": this.gui, "key": "falcon_attribute", "vtype": "input", "dtype": "number", "display": "Battle Experience", "frame": "inputs_player_grid", "initial": 0, "options": this.md.input_options["attribute"]});
-        this.toucan_attribute = new Hvar({"huim": this.gui, "key": "toucan_attribute", "vtype": "input", "dtype": "number", "display": "Why Not More", "frame": "inputs_player_grid", "initial": 0, "options": this.md.input_options["attribute"]});
-        this.pet_exp_boost = new Hvar({"huim": this.gui, "key": "pet_exp_boost", "vtype": "input", "dtype": "string", "display": "Pet XP boost", "frame": "inputs_player_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["pet_exp_boost"])});
-        this.expsharepet = new Hvar({"huim": this.gui, "key": "expsharepet", "vtype": "input", "dtype": "string", "display": "Exp Share pet", "frame": "inputs_player_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["levelingpet"]), "command": () => this.expsharepet_rarity.update_option_list(this.md.calculator_data[this.expsharepet.parsing_function(this.expsharepet.get_ui(true))]["pet_rarities"])});
-        this.expsharepet_rarity = new Hvar({"huim": this.gui, "key": "expsharepet_rarity", "vtype": "input", "dtype": "string", "display": "Exp Share pet Rarity", "frame": "inputs_player_grid", "initial": "LEGENDARY", "options": this.md.get_display_options(this.md.input_options["pet_rarity"])});
-        this.expsharepetslot2 = new Hvar({"huim": this.gui, "key": "expsharepetslot2", "vtype": "input", "dtype": "string", "display": "Exp Share pet 2", "frame": "inputs_player_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["levelingpet"]), "command": () => this.expsharepetslot2_rarity.update_option_list(this.md.calculator_data[this.expsharepetslot2.parsing_function(this.expsharepetslot2.get_ui(true))]["pet_rarities"])});
-        this.expsharepetslot2_rarity = new Hvar({"huim": this.gui, "key": "expsharepetslot2_rarity", "vtype": "input", "dtype": "string", "display": "Exp Share pet Rarity", "frame": "inputs_player_grid", "initial": "LEGENDARY", "options": this.md.get_display_options(this.md.input_options["pet_rarity"])});
-        this.expsharepetslot3 = new Hvar({"huim": this.gui, "key": "expsharepetslot3", "vtype": "input", "dtype": "string", "display": "Exp Share pet 3", "frame": "inputs_player_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["levelingpet"]), "command": () => this.expsharepetslot3_rarity.update_option_list(this.md.calculator_data[this.expsharepetslot3.parsing_function(this.expsharepetslot3.get_ui(true))]["pet_rarities"])});
-        this.expsharepetslot3_rarity = new Hvar({"huim": this.gui, "key": "expsharepetslot3_rarity", "vtype": "input", "dtype": "string", "display": "Exp Share pet Rarity", "frame": "inputs_player_grid", "initial": "LEGENDARY", "options": this.md.get_display_options(this.md.input_options["pet_rarity"])});
-        this.expshareitem = new Hvar({"huim": this.gui, "key": "expshareitem", "vtype": "input", "dtype": "boolean", "display": "Exp Share pet item", "frame": "inputs_player_grid", "initial": false});
-        this.scale_time = new Hvar({"huim": this.gui, "key": "scale_time", "vtype": "input", "dtype": "boolean", "display": "Scale Time", "frame": "inputs_player_grid", "initial": false, "command": this.gui.create_switch_call("scaled_time_switch", "scale_time")});
-        this.sell_loc = new Hvar({"huim": this.gui, "key": "sell_loc", "vtype": "input", "dtype": "string", "display": "Sell Location", "frame": "inputs_player_grid", "initial": "Best (NPC/Bazaar)", "options": this.md.input_options["sell_loc"], "command": this.gui.create_switch_call("NPC_Bazaar", "sell_loc")});
-        this.bazaar_sell_type = new Hvar({"huim": this.gui, "key": "bazaar_sell_type", "vtype": "input", "dtype": "string", "display": "Bazaar sell type", "frame": "inputs_player_grid", "initial": "buyPrice", "options": this.md.input_options["bazaar_sell_type"]});
-        this.bazaar_buy_type = new Hvar({"huim": this.gui, "key": "bazaar_buy_type", "vtype": "input", "dtype": "string", "display": "Bazaar buy type", "frame": "inputs_player_grid", "initial": "sellPrice", "options": this.md.input_options["bazaar_buy_type"]});
-        this.bazaar_taxes = new Hvar({"huim": this.gui, "key": "bazaar_taxes", "vtype": "input", "dtype": "boolean", "display": "Taxes", "frame": "inputs_player_grid", "initial": true, "command": this.gui.create_switch_call("bazaar_tax", "bazaar_taxes")});
-        this.bazaar_flipper = new Hvar({"huim": this.gui, "key": "bazaar_flipper", "vtype": "input", "dtype": "number", "display": "Bazaar Flipper", "frame": "inputs_player_grid", "initial": 1, "options": this.md.input_options["bazaar_flipper"]});
-        this.sell_form = new Hvar({"huim": this.gui, "key": "sell_form", "vtype": "input", "dtype": "string", "display": "Sell Form", "frame": "inputs_player_grid", "initial": 1, "options": this.md.input_options["sell_form"]})
-        this.calculated_ID = new Hvar({"huim": this.gui, "key": "calculated_ID", "vtype": "output", "dtype": "string", "display": "Setup ID", "frame": "outputs_setup_grid", "initial": "", "switch_initial": true});
-        this.ID_container = new Hvar({"huim": this.gui, "key": "ID_container", "vtype": "output", "dtype": "object", "display": "ID", "frame": "outputs_setup_grid", "widget_width": 35, "widget_height": 1, "initial": [], "switch_initial": null});
-        this.scaled_time = new Hvar({"huim": this.gui, "key": "scaled_time", "vtype": "output", "dtype": "string", "display": "Scaled Time", "frame": "outputs_setup_grid", "initial": [1, "Days"], "switch_initial": true, "formatting_function": (L) => `${this.gui.format_number_to_string(L[0])} ${L[1]}`});
-        this.time_seconds = new Hvar({"huim": this.gui, "key": "time_seconds", "vtype": "storage", "dtype": "number", "display": "Time (s)", "initial": 86400.0});
-        this.empty_time = new Hvar({"huim": this.gui, "key": "empty_time", "vtype": "output", "dtype": "string", "display": "Empty Time", "fancy_display": "Empty every", "frame": "outputs_setup_grid", "initial": [1, "Days"], "switch_initial": true, "formatting_function": (L) => `${this.gui.format_number_to_string(L[0])} ${L[1]}`});
-        this.actiontime = new Hvar({"huim": this.gui, "key": "actiontime", "vtype": "output", "dtype": "number", "display": "Action time (s)", "frame": "outputs_setup_grid", "initial": 0.0, "switch_initial": false});
-        this.harvests = new Hvar({"huim": this.gui, "key": "harvests", "vtype": "output", "dtype": "string", "display": "Harvests", "frame": "outputs_setup_grid", "initial": 0.0, "switch_initial": false, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.items = new Hvar({"huim": this.gui, "key": "items", "vtype": "output", "dtype": "object", "display": "Item amounts", "frame": "outputs_setup_grid", "widget_width": 35, "widget_height": 10, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [this.md.get_display(entry[0]) + ":", this.gui.format_number_to_string(entry[1])])});
-        this.collections = new Hvar({"huim": this.gui, "key": "collections", "vtype": "output", "dtype": "object", "display": "Collection amounts", "frame": "outputs_setup_grid", "widget_width": 35, "widget_height": 5, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [this.md.get_display(entry[0]) + ":", this.gui.format_number_to_string(entry[1])])});
-        this.item_sell_loc = new Hvar({"huim": this.gui, "key": "item_sell_loc", "vtype": "output", "dtype": "object", "display": "Sell locations", "frame": "outputs_profit_grid", "widget_width": 35, "widget_height": 10, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [this.md.get_display(entry[0]) + ":", entry[1]])});
-        this.filltime = new Hvar({"huim": this.gui, "key": "filltime", "vtype": "output", "dtype": "number", "display": "Fill time", "frame": "outputs_setup_grid", "initial": 0.0, "switch_initial": null});  // turned off output switch until variable is used
-        this.used_storage = new Hvar({"huim": this.gui, "key": "used_storage", "vtype": "output", "dtype": "number", "display": "Used Storage", "frame": "outputs_setup_grid", "initial": 0, "switch_initial": false});
-        this.itemtype_profit = new Hvar({"huim": this.gui, "key": "itemtype_profit", "vtype": "output", "dtype": "object", "display": "Itemtype profits", "fancy_display": "Profits per item type", "frame": "outputs_profit_grid", "widget_width": 35, "widget_height": 10, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [this.md.get_display(entry[0]) + ":", this.gui.format_number_to_string(entry[1])])});
-        this.item_profit = new Hvar({"huim": this.gui, "key": "item_profit", "vtype": "output", "dtype": "string", "display": "Total item profit", "frame": "outputs_profit_grid", "initial": 0.0, "switch_initial": false, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.xp = new Hvar({"huim": this.gui, "key": "xp", "vtype": "output", "dtype": "object", "display": "XP amounts", "frame": "outputs_setup_grid", "widget_width": 35, "widget_height": 3, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [entry[0] + ":", this.gui.format_number_to_string(entry[1])])});
-        this.pets_levelled = new Hvar({"huim": this.gui, "key": "pets_levelled", "vtype": "output", "dtype": "object", "display": "Pets Levelled", "frame": "outputs_setup_grid", "widget_width": 35, "widget_height": 4, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [`${this.var_dict[entry[0] + "_rarity"].get(true)} ${this.var_dict[entry[0]].get(true)}` + ":", this.gui.format_number_to_string(entry[1])])});
-        this.pet_profit = new Hvar({"huim": this.gui, "key": "pet_profit", "vtype": "output", "dtype": "string", "display": "Pet profit", "frame": "outputs_profit_grid", "initial": 0.0, "switch_initial": false, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.pet_cost = new Hvar({"huim": this.gui, "key": "pet_cost", "vtype": "output", "dtype": "string", "display": "Pet cost", "frame": "outputs_profit_grid", "initial": 0.0, "switch_initial": false, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.fuelcost = new Hvar({"huim": this.gui, "key": "fuelcost", "vtype": "output", "dtype": "string", "display": "Fuel cost", "frame": "outputs_profit_grid", "initial": 0.0, "switch_initial": false, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.fuelamount = new Hvar({"huim": this.gui, "key": "fuelamount", "vtype": "output", "dtype": "string", "display": "Fuel amount", "frame": "outputs_setup_grid", "initial": 0.0, "switch_initial": false, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.total_profit = new Hvar({"huim": this.gui, "key": "total_profit", "vtype": "output", "dtype": "string", "display": "Total profit", "frame": "outputs_profit_grid", "initial": 0.0, "switch_initial": true, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.notes = new Hvar({"huim": this.gui, "key": "notes", "vtype": "output", "dtype": "object", "display": "Notes", "frame": "outputs_setup_grid", "widget_width": 50, "widget_height": 4, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [entry[0] + ":", entry[1]])});
-        this.bazaar_update_txt = new Hvar({"huim": this.gui, "key": "bazaar_update_txt", "vtype": "output", "dtype": "string", "display": "Bazaar data", "frame": "outputs_profit_grid", "initial": "Not Loaded", "switch_initial": true});
-        this.setupcost = new Hvar({"huim": this.gui, "key": "setupcost", "vtype": "output", "dtype": "string", "display": "Setup cost", "frame": "outputs_profit_grid", "initial": 0.0, "switch_initial": true, "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.setupcost_breakdown = new Hvar({"huim": this.gui, "key": "setupcost_breakdown", "vtype": "output", "dtype": "object", "display": "Setup part costs", "frame": "outputs_profit_grid", "widget_width": 35, "widget_height": 8, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [this.var_dict[entry[0]].get_display(false) + ":", this.gui.format_number_to_string(entry[1])])});
-        this.extracost = new Hvar({"huim": this.gui, "key": "extracost", "vtype": "output", "dtype": "string", "display": "Extra cost", "frame": "outputs_profit_grid", "initial": {}, "switch_initial": true, "formatting_function": (L) => this.gui.get_length(L) === 0 ? "None" : Array.from(Object.entries(L), (entry) => `${this.gui.format_number_to_string(entry[1])} ${this.md.get_display(entry[0])}`).join(", ")});
-        this.optimal_tier_free_will = new Hvar({"huim": this.gui, "key": "optimal_tier_free_will", "vtype": "output", "dtype": "number", "display": "Tier Free Will", "fancy_display": "Optimal tier Free Will", "frame": "outputs_profit_grid", "initial": 0, "switch_initial": true});
-        this.available_storage = new Hvar({"huim": this.gui, "key": "available_storage", "vtype": "output", "dtype": "number", "display": "Available Storage", "frame": "outputs_setup_grid", "initial": 0, "switch_initial": false});
-        this.add_ons_output_container = new Hvar({"huim": this.gui, "key": "add_ons_output_container", "vtype": "output", "dtype": "object", "display": "Add-on Outputs", "frame": "add_ons_output_grid", "widget_width": 65, "widget_height": 20, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [entry[0] + ":", entry[1]])});
-        this.empty_time_amount = new Hvar({"huim": this.gui, "key": "empty_time_amount", "vtype": "input", "dtype": "string", "display": "Empty Time span", "initial": 1.0, "frame": "inputs_player_grid", "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.empty_time_unit = new Hvar({"huim": this.gui, "key": "empty_time_unit", "vtype": "input", "dtype": "string", "display": "Empty Time unit", "initial": "Days", "frame": "inputs_player_grid", "options": this.md.input_options["time_unit"]});
-        this.scaled_time_amount = new Hvar({"huim": this.gui, "key": "scaled_time_amount", "vtype": "input", "dtype": "string", "display": "Scaled Time span", "initial": 1.0, "frame": "inputs_player_grid", "formatting_function": this.gui.format_number_to_string, "parsing_function": this.gui.format_str_to_number});
-        this.scaled_time_unit = new Hvar({"huim": this.gui, "key": "scaled_time_unit", "vtype": "input", "dtype": "string", "display": "Scaled Time unit", "initial": "Days", "frame": "inputs_player_grid", "options": this.md.input_options["time_unit"]});
-        this.rising_celsius_override = new Hvar({"huim": this.gui, "key": "rising_celsius_override", "vtype": "input", "dtype": "boolean", "display": "Force Rising Celsius", "initial": false, "frame": "inputs_minion_grid"});
-        this.used_pet_prices = new Hvar({"huim": this.gui, "key": "used_pet_prices", "vtype": "output", "dtype": "object", "display": "Used Pet Prices", "initial": {}, "frame": "outputs_profit_grid", "widget_width": 35, "widget_height": 4, "switch_initial": true, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [Array.from(entry[0].split("."), this.md.get_display).join(" ") + ":", this.gui.get_length(entry[1]) == 0 ? "Price not found" : `${this.gui.format_number_to_string(entry[1][0], 3)} - ${this.gui.format_number_to_string(entry[1][1], 3)} (Taxed: ${this.gui.format_number_to_string(entry[1][2], 3)})`])});
-        this.custom_upgrade_toggle = new Hvar({"huim": this.gui, "key": "custom_upgrade_toggle", "vtype": "storage", "dtype": "boolean", "display": "Custom Upgrade", "initial": false});
+        this.levelingpet = new Hvar({"huim": this.huim, "key": "levelingpet", "vtype": "input", "dtype": "string", "display": "Leveling pet", "frame": "inputs_player_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["levelingpet"]), "command": () => this.multiswitch("pet_leveling")});
+        this.levelingpet_rarity = new Hvar({"huim": this.huim, "key": "levelingpet_rarity", "vtype": "input", "dtype": "string", "display": "Leveling pet Rarity", "frame": "inputs_player_grid", "initial": "LEGENDARY", "options": this.md.get_display_options(this.md.input_options["pet_rarity"])});
+        this.pet_growth = new Hvar({"huim": this.huim, "key": "pet_growth", "vtype": "input", "dtype": "string", "display": "Pet Growth", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.taming = new Hvar({"huim": this.huim, "key": "taming", "vtype": "input", "dtype": "string", "display": "Taming", "frame": "inputs_player_grid", "initial": 0.0, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.falcon_attribute = new Hvar({"huim": this.huim, "key": "falcon_attribute", "vtype": "input", "dtype": "number", "display": "Battle Experience", "frame": "inputs_player_grid", "initial": 0, "options": this.md.input_options["attribute"]});
+        this.toucan_attribute = new Hvar({"huim": this.huim, "key": "toucan_attribute", "vtype": "input", "dtype": "number", "display": "Why Not More", "frame": "inputs_player_grid", "initial": 0, "options": this.md.input_options["attribute"]});
+        this.pet_exp_boost = new Hvar({"huim": this.huim, "key": "pet_exp_boost", "vtype": "input", "dtype": "string", "display": "Pet XP boost", "frame": "inputs_player_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["pet_exp_boost"])});
+        this.expsharepet = new Hvar({"huim": this.huim, "key": "expsharepet", "vtype": "input", "dtype": "string", "display": "Exp Share pet", "frame": "inputs_player_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["levelingpet"]), "command": () => this.expsharepet_rarity.update_option_list(this.md.calculator_data[this.expsharepet.parsing_function(this.expsharepet.get_ui(true))]["pet_rarities"])});
+        this.expsharepet_rarity = new Hvar({"huim": this.huim, "key": "expsharepet_rarity", "vtype": "input", "dtype": "string", "display": "Exp Share pet Rarity", "frame": "inputs_player_grid", "initial": "LEGENDARY", "options": this.md.get_display_options(this.md.input_options["pet_rarity"])});
+        this.expsharepetslot2 = new Hvar({"huim": this.huim, "key": "expsharepetslot2", "vtype": "input", "dtype": "string", "display": "Exp Share pet 2", "frame": "inputs_player_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["levelingpet"]), "command": () => this.expsharepetslot2_rarity.update_option_list(this.md.calculator_data[this.expsharepetslot2.parsing_function(this.expsharepetslot2.get_ui(true))]["pet_rarities"])});
+        this.expsharepetslot2_rarity = new Hvar({"huim": this.huim, "key": "expsharepetslot2_rarity", "vtype": "input", "dtype": "string", "display": "Exp Share pet Rarity", "frame": "inputs_player_grid", "initial": "LEGENDARY", "options": this.md.get_display_options(this.md.input_options["pet_rarity"])});
+        this.expsharepetslot3 = new Hvar({"huim": this.huim, "key": "expsharepetslot3", "vtype": "input", "dtype": "string", "display": "Exp Share pet 3", "frame": "inputs_player_grid", "initial": "NONE", "options": this.md.get_display_options(this.md.input_options["levelingpet"]), "command": () => this.expsharepetslot3_rarity.update_option_list(this.md.calculator_data[this.expsharepetslot3.parsing_function(this.expsharepetslot3.get_ui(true))]["pet_rarities"])});
+        this.expsharepetslot3_rarity = new Hvar({"huim": this.huim, "key": "expsharepetslot3_rarity", "vtype": "input", "dtype": "string", "display": "Exp Share pet Rarity", "frame": "inputs_player_grid", "initial": "LEGENDARY", "options": this.md.get_display_options(this.md.input_options["pet_rarity"])});
+        this.expshareitem = new Hvar({"huim": this.huim, "key": "expshareitem", "vtype": "input", "dtype": "boolean", "display": "Exp Share pet item", "frame": "inputs_player_grid", "initial": false});
+        this.scale_time = new Hvar({"huim": this.huim, "key": "scale_time", "vtype": "input", "dtype": "boolean", "display": "Scale Time", "frame": "inputs_player_grid", "initial": false, "command": this.huim.create_switch_call("scaled_time_switch", "scale_time")});
+        this.sell_loc = new Hvar({"huim": this.huim, "key": "sell_loc", "vtype": "input", "dtype": "string", "display": "Sell Location", "frame": "inputs_player_grid", "initial": "Best (NPC/Bazaar)", "options": this.md.input_options["sell_loc"], "command": this.huim.create_switch_call("NPC_Bazaar", "sell_loc")});
+        this.bazaar_sell_type = new Hvar({"huim": this.huim, "key": "bazaar_sell_type", "vtype": "input", "dtype": "string", "display": "Bazaar sell type", "frame": "inputs_player_grid", "initial": "buyPrice", "options": this.md.input_options["bazaar_sell_type"]});
+        this.bazaar_buy_type = new Hvar({"huim": this.huim, "key": "bazaar_buy_type", "vtype": "input", "dtype": "string", "display": "Bazaar buy type", "frame": "inputs_player_grid", "initial": "sellPrice", "options": this.md.input_options["bazaar_buy_type"]});
+        this.bazaar_taxes = new Hvar({"huim": this.huim, "key": "bazaar_taxes", "vtype": "input", "dtype": "boolean", "display": "Taxes", "frame": "inputs_player_grid", "initial": true, "command": this.huim.create_switch_call("bazaar_tax", "bazaar_taxes")});
+        this.bazaar_flipper = new Hvar({"huim": this.huim, "key": "bazaar_flipper", "vtype": "input", "dtype": "number", "display": "Bazaar Flipper", "frame": "inputs_player_grid", "initial": 1, "options": this.md.input_options["bazaar_flipper"]});
+        this.sell_form = new Hvar({"huim": this.huim, "key": "sell_form", "vtype": "input", "dtype": "string", "display": "Sell Form", "frame": "inputs_player_grid", "initial": 1, "options": this.md.input_options["sell_form"]})
+        this.calculated_ID = new Hvar({"huim": this.huim, "key": "calculated_ID", "vtype": "output", "dtype": "string", "display": "Setup ID", "frame": "outputs_setup_grid", "initial": "", "switch_initial": true});
+        this.ID_container = new Hvar({"huim": this.huim, "key": "ID_container", "vtype": "output", "dtype": "object", "display": "ID", "frame": "outputs_setup_grid", "widget_width": 35, "widget_height": 1, "initial": [], "switch_initial": null});
+        this.scaled_time = new Hvar({"huim": this.huim, "key": "scaled_time", "vtype": "output", "dtype": "string", "display": "Scaled Time", "frame": "outputs_setup_grid", "initial": [1, "Days"], "switch_initial": true, "formatting_function": (L) => `${this.huim.format_number_to_string(L[0])} ${L[1]}`});
+        this.time_seconds = new Hvar({"huim": this.huim, "key": "time_seconds", "vtype": "storage", "dtype": "number", "display": "Time (s)", "initial": 86400.0});
+        this.empty_time = new Hvar({"huim": this.huim, "key": "empty_time", "vtype": "output", "dtype": "string", "display": "Empty Time", "fancy_display": "Empty every", "frame": "outputs_setup_grid", "initial": [1, "Days"], "switch_initial": true, "formatting_function": (L) => `${this.huim.format_number_to_string(L[0])} ${L[1]}`});
+        this.actiontime = new Hvar({"huim": this.huim, "key": "actiontime", "vtype": "output", "dtype": "number", "display": "Action time (s)", "frame": "outputs_setup_grid", "initial": 0.0, "switch_initial": false});
+        this.harvests = new Hvar({"huim": this.huim, "key": "harvests", "vtype": "output", "dtype": "string", "display": "Harvests", "frame": "outputs_setup_grid", "initial": 0.0, "switch_initial": false, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.items = new Hvar({"huim": this.huim, "key": "items", "vtype": "output", "dtype": "object", "display": "Item amounts", "frame": "outputs_setup_grid", "widget_width": 35, "widget_height": 10, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [this.md.get_display(entry[0]) + ":", this.huim.format_number_to_string(entry[1])])});
+        this.collections = new Hvar({"huim": this.huim, "key": "collections", "vtype": "output", "dtype": "object", "display": "Collection amounts", "frame": "outputs_setup_grid", "widget_width": 35, "widget_height": 5, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [this.md.get_display(entry[0]) + ":", this.huim.format_number_to_string(entry[1])])});
+        this.item_sell_loc = new Hvar({"huim": this.huim, "key": "item_sell_loc", "vtype": "output", "dtype": "object", "display": "Sell locations", "frame": "outputs_profit_grid", "widget_width": 35, "widget_height": 10, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [this.md.get_display(entry[0]) + ":", entry[1]])});
+        this.filltime = new Hvar({"huim": this.huim, "key": "filltime", "vtype": "output", "dtype": "number", "display": "Fill time", "frame": "outputs_setup_grid", "initial": 0.0, "switch_initial": null});  // turned off output switch until variable is used
+        this.used_storage = new Hvar({"huim": this.huim, "key": "used_storage", "vtype": "output", "dtype": "number", "display": "Used Storage", "frame": "outputs_setup_grid", "initial": 0, "switch_initial": false});
+        this.itemtype_profit = new Hvar({"huim": this.huim, "key": "itemtype_profit", "vtype": "output", "dtype": "object", "display": "Itemtype profits", "fancy_display": "Profits per item type", "frame": "outputs_profit_grid", "widget_width": 35, "widget_height": 10, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [this.md.get_display(entry[0]) + ":", this.huim.format_number_to_string(entry[1])])});
+        this.item_profit = new Hvar({"huim": this.huim, "key": "item_profit", "vtype": "output", "dtype": "string", "display": "Total item profit", "frame": "outputs_profit_grid", "initial": 0.0, "switch_initial": false, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.xp = new Hvar({"huim": this.huim, "key": "xp", "vtype": "output", "dtype": "object", "display": "XP amounts", "frame": "outputs_setup_grid", "widget_width": 35, "widget_height": 3, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [entry[0] + ":", this.huim.format_number_to_string(entry[1])])});
+        this.pets_levelled = new Hvar({"huim": this.huim, "key": "pets_levelled", "vtype": "output", "dtype": "object", "display": "Pets Levelled", "frame": "outputs_setup_grid", "widget_width": 35, "widget_height": 4, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [`${this.var_dict[entry[0] + "_rarity"].get(true)} ${this.var_dict[entry[0]].get(true)}` + ":", this.huim.format_number_to_string(entry[1])])});
+        this.pet_profit = new Hvar({"huim": this.huim, "key": "pet_profit", "vtype": "output", "dtype": "string", "display": "Pet profit", "frame": "outputs_profit_grid", "initial": 0.0, "switch_initial": false, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.pet_cost = new Hvar({"huim": this.huim, "key": "pet_cost", "vtype": "output", "dtype": "string", "display": "Pet cost", "frame": "outputs_profit_grid", "initial": 0.0, "switch_initial": false, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.fuelcost = new Hvar({"huim": this.huim, "key": "fuelcost", "vtype": "output", "dtype": "string", "display": "Fuel cost", "frame": "outputs_profit_grid", "initial": 0.0, "switch_initial": false, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.fuelamount = new Hvar({"huim": this.huim, "key": "fuelamount", "vtype": "output", "dtype": "string", "display": "Fuel amount", "frame": "outputs_setup_grid", "initial": 0.0, "switch_initial": false, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.total_profit = new Hvar({"huim": this.huim, "key": "total_profit", "vtype": "output", "dtype": "string", "display": "Total profit", "frame": "outputs_profit_grid", "initial": 0.0, "switch_initial": true, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.notes = new Hvar({"huim": this.huim, "key": "notes", "vtype": "output", "dtype": "object", "display": "Notes", "frame": "outputs_setup_grid", "widget_width": 50, "widget_height": 4, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [entry[0] + ":", entry[1]])});
+        this.bazaar_update_txt = new Hvar({"huim": this.huim, "key": "bazaar_update_txt", "vtype": "output", "dtype": "string", "display": "Bazaar data", "frame": "outputs_profit_grid", "initial": "Not Loaded", "switch_initial": true});
+        this.setupcost = new Hvar({"huim": this.huim, "key": "setupcost", "vtype": "output", "dtype": "string", "display": "Setup cost", "frame": "outputs_profit_grid", "initial": 0.0, "switch_initial": true, "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.setupcost_breakdown = new Hvar({"huim": this.huim, "key": "setupcost_breakdown", "vtype": "output", "dtype": "object", "display": "Setup part costs", "frame": "outputs_profit_grid", "widget_width": 35, "widget_height": 8, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [this.var_dict[entry[0]].get_display(false) + ":", this.huim.format_number_to_string(entry[1])])});
+        this.extracost = new Hvar({"huim": this.huim, "key": "extracost", "vtype": "output", "dtype": "string", "display": "Extra cost", "frame": "outputs_profit_grid", "initial": {}, "switch_initial": true, "formatting_function": (L) => this.huim.get_length(L) === 0 ? "None" : Array.from(Object.entries(L), (entry) => `${this.huim.format_number_to_string(entry[1])} ${this.md.get_display(entry[0])}`).join(", ")});
+        this.optimal_tier_free_will = new Hvar({"huim": this.huim, "key": "optimal_tier_free_will", "vtype": "output", "dtype": "number", "display": "Tier Free Will", "fancy_display": "Optimal tier Free Will", "frame": "outputs_profit_grid", "initial": 0, "switch_initial": true});
+        this.available_storage = new Hvar({"huim": this.huim, "key": "available_storage", "vtype": "output", "dtype": "number", "display": "Available Storage", "frame": "outputs_setup_grid", "initial": 0, "switch_initial": false});
+        this.add_ons_output_container = new Hvar({"huim": this.huim, "key": "add_ons_output_container", "vtype": "output", "dtype": "object", "display": "Add-on Outputs", "frame": "add_ons_output_grid", "widget_width": 65, "widget_height": 20, "initial": {}, "switch_initial": false, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [entry[0] + ":", entry[1]])});
+        this.empty_time_amount = new Hvar({"huim": this.huim, "key": "empty_time_amount", "vtype": "input", "dtype": "string", "display": "Empty Time span", "initial": 1.0, "frame": "inputs_player_grid", "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.empty_time_unit = new Hvar({"huim": this.huim, "key": "empty_time_unit", "vtype": "input", "dtype": "string", "display": "Empty Time unit", "initial": "Days", "frame": "inputs_player_grid", "options": this.md.input_options["time_unit"]});
+        this.scaled_time_amount = new Hvar({"huim": this.huim, "key": "scaled_time_amount", "vtype": "input", "dtype": "string", "display": "Scaled Time span", "initial": 1.0, "frame": "inputs_player_grid", "formatting_function": x => this.huim.format_number_to_string(x), "parsing_function": x => this.huim.format_str_to_number(x)});
+        this.scaled_time_unit = new Hvar({"huim": this.huim, "key": "scaled_time_unit", "vtype": "input", "dtype": "string", "display": "Scaled Time unit", "initial": "Days", "frame": "inputs_player_grid", "options": this.md.input_options["time_unit"]});
+        this.rising_celsius_override = new Hvar({"huim": this.huim, "key": "rising_celsius_override", "vtype": "input", "dtype": "boolean", "display": "Force Rising Celsius", "initial": false, "frame": "inputs_minion_grid"});
+        this.used_pet_prices = new Hvar({"huim": this.huim, "key": "used_pet_prices", "vtype": "output", "dtype": "object", "display": "Used Pet Prices", "initial": {}, "frame": "outputs_profit_grid", "widget_width": 35, "widget_height": 4, "switch_initial": true, "formatting_function": (L) => Array.from(Object.entries(L), (entry) => [Array.from(entry[0].split("."), x => this.md.get_display(x)).join(" ") + ":", this.huim.get_length(entry[1]) == 0 ? "Price not found" : `${this.huim.format_number_to_string(entry[1][0], 3)} - ${this.huim.format_number_to_string(entry[1][1], 3)} (Taxed: ${this.huim.format_number_to_string(entry[1][2], 3)})`])});
+        this.custom_upgrade_toggle = new Hvar({"huim": this.huim, "key": "custom_upgrade_toggle", "vtype": "storage", "dtype": "boolean", "display": "Custom Upgrade", "initial": false});
 
+        console.debug("Variables initialized");
         this.empty_time_amount.widget.push(this.empty_time_unit.widget[this.empty_time_unit.widget.length - 1]);
         this.scaled_time_amount.widget.push(this.scaled_time_unit.widget[this.scaled_time_unit.widget.length - 1]);
         this.afkpet.widget.push(this.afkpet_rarity.widget[this.afkpet_rarity.widget.length - 1])
@@ -138,7 +141,7 @@ class Calculator {
         this.expsharepetslot2.widget.push(this.expsharepetslot2_rarity.widget[this.expsharepetslot2_rarity.widget.length - 1])
         this.expsharepetslot3.widget.push(this.expsharepetslot3_rarity.widget[this.expsharepetslot3_rarity.widget.length - 1])
 
-        this.notesAnchor = this.gui.genLabel("notesAnchor", "");
+        this.notesAnchor = this.huim.genLabel("notesAnchor", "");
         this.notesAnchor.className = "notes_anchor";
 
         let settings_dict = {};
@@ -153,48 +156,48 @@ class Calculator {
                 };
             };
         };
-        this.gui.new_edit_vars("settings", settings_dict, this.edit_settings.bind(this));
+        this.huim.new_edit_vars("settings", settings_dict, this.edit_settings.bind(this));
         this.md.create_custom_inputs_edit_vars(this.md.custom_inputs_edit_tree, "start");
 
-        let calcB = this.gui.create_button("Calculate", () => this.calculate.bind(this)(true), true);
+        let calcB = this.huim.create_button("Calculate", () => this.calculate.bind(this)(true), true);
         this.statusC = document.createElement("div");
         Object.assign(this.statusC, {innerText: "\n", className: "status_div", id: "status_div", style: "background: green;"});
-        let text_outputB = this.gui.create_button('Text Output', () => this.text_output.bind(this)(null, null, null, false), true);
-        let markdown_outputB = this.gui.create_button('Markdown Output', () => this.text_output.bind(this)(null, null, null, true), true);
-        let pricesB = this.gui.create_button("Update Prices", this.update_prices.bind(this), true);
-        let settingsB = this.gui.create_button('Edit Settings', () => this.gui.edit_vars.bind(this.gui)("settings"), true);
-        let add_onsB = this.gui.create_button("Add-ons Menu", () => document.getElementById("add_ons_menu").scrollIntoView({ behavior: "smooth", block: "start", inline: "center" }), true);
-        let custom_inputsB = this.gui.create_button("Custom Inputs", () => this.gui.edit_vars.bind(this.gui)("custom_input_start"), true);
-        let emptyspaceLB = this.gui.genLabel("control_frame_filler", "");
-        let creditLB = this.gui.genLabel("credit_label", `Minion Calculator v${this.version}\nMade by Herodirk`);
-        let API_creditLB = this.gui.genLabel("API_credit_label", `Bazaar data from <a href="https://api.hypixel.net">Hypixel API</a>,<br>AH data from <a href="https://sky.coflnet.com/data">SkyCofl API</a> `, true);
-        let manualLB = this.gui.genLabel("manual_label", `Online Manual:<br><a href="https://herodirk.github.io/minion/index.html">Calculator Manual</a>`, true);
+        let text_outputB = this.huim.create_button('Text Output', () => this.text_output.bind(this)(null, null, null, false), true);
+        let markdown_outputB = this.huim.create_button('Markdown Output', () => this.text_output.bind(this)(null, null, null, true), true);
+        let pricesB = this.huim.create_button("Update Prices", this.update_prices.bind(this), true);
+        let settingsB = this.huim.create_button('Edit Settings', () => this.huim.edit_vars.bind(this.huim)("settings"), true);
+        let add_onsB = this.huim.create_button("Add-ons Menu", () => document.getElementById("add_ons_menu").scrollIntoView({ behavior: "smooth", block: "start", inline: "center" }), true);
+        let custom_inputsB = this.huim.create_button("Custom Inputs", () => this.huim.edit_vars.bind(this.huim)("custom_input_start"), true);
+        let emptyspaceLB = this.huim.genLabel("control_frame_filler", "");
+        let creditLB = this.huim.genLabel("credit_label", `Minion Calculator v${this.version}\nMade by Herodirk`);
+        let API_creditLB = this.huim.genLabel("API_credit_label", `Bazaar data from <a href="https://api.hypixel.net">Hypixel API</a>,<br>AH data from <a href="https://sky.coflnet.com/data">SkyCofl API</a> `, true);
+        let manualLB = this.huim.genLabel("manual_label", `Online Manual:<br><a href="https://herodirk.github.io/minion/index.html">Calculator Manual</a>`, true);
         API_creditLB.className = "control_label";
         creditLB.className = "control_label";
         manualLB.className = "control_label";
         
         let controlsGrid = [calcB, this.statusC, text_outputB, markdown_outputB, pricesB, add_onsB, settingsB, custom_inputsB, emptyspaceLB, API_creditLB, manualLB, creditLB];
-        this.gui.fill_arr(controlsGrid, this.frames["controls"]);
+        this.huim.fill_arr(controlsGrid, this.frames["controls"]);
         
-        let miniontitleLB = this.gui.genLabel("miniontitleLB", "\nMinion options");
-        let islandtitleLB = this.gui.genLabel("islandtitleLB", "\nIsland options");
-        let playertitleLB = this.gui.genLabel("playertitleLB", "Player options");
-        let wisdomLB = this.gui.genLabel("wisdomLB", "Wisdoms:");
-        let mayorLB = this.gui.genLabel("mayorLB", "Mayor Perks:");
-        let timingtitleLB = this.gui.genLabel("timingtitleLB", "\nTime options");
-        let markettitleLB = this.gui.genLabel("markettitleLB", "\nMarket options");
-        let setupoutputsLB = this.gui.genLabel("setupoutputsLB", "Setup Information");
-        let setupprintLB = this.gui.genLabel("setupprintLB", "Share");
-        let minionoutputsLB = this.gui.genLabel("minionoutputsLB", "Minion Outputs");
-        let minionprintLB = this.gui.genLabel("minionprintLB", "Share");
-        let profitoutputsLB = this.gui.genLabel("profitoutputsLB", "Profit Outputs");
-        let profitprintLB = this.gui.genLabel("profitprintLB", "Share");
-        let add_onsprintLB = this.gui.genLabel("add_onsprintLB", "Share")
-        let add_onsoutputsLB = this.gui.genLabel("add_onsoutputsLB", "Add-on Outputs")
+        let miniontitleLB = this.huim.genLabel("miniontitleLB", "\nMinion options");
+        let islandtitleLB = this.huim.genLabel("islandtitleLB", "\nIsland options");
+        let playertitleLB = this.huim.genLabel("playertitleLB", "Player options");
+        let wisdomLB = this.huim.genLabel("wisdomLB", "Wisdoms:");
+        let mayorLB = this.huim.genLabel("mayorLB", "Mayor Perks:");
+        let timingtitleLB = this.huim.genLabel("timingtitleLB", "\nTime options");
+        let markettitleLB = this.huim.genLabel("markettitleLB", "\nMarket options");
+        let setupoutputsLB = this.huim.genLabel("setupoutputsLB", "Setup Information");
+        let setupprintLB = this.huim.genLabel("setupprintLB", "Share");
+        let minionoutputsLB = this.huim.genLabel("minionoutputsLB", "Minion Outputs");
+        let minionprintLB = this.huim.genLabel("minionprintLB", "Share");
+        let profitoutputsLB = this.huim.genLabel("profitoutputsLB", "Profit Outputs");
+        let profitprintLB = this.huim.genLabel("profitprintLB", "Share");
+        let add_onsprintLB = this.huim.genLabel("add_onsprintLB", "Share")
+        let add_onsoutputsLB = this.huim.genLabel("add_onsoutputsLB", "Add-on Outputs")
         
-        let afk_options_button = this.gui.create_show_hide_toggle("afking");
+        let afk_options_button = this.huim.create_show_hide_toggle("afking");
         this.afk.widget.push(afk_options_button);
-        let beacon_options_button = this.gui.create_show_hide_toggle("beacon");
+        let beacon_options_button = this.huim.create_show_hide_toggle("beacon");
         this.beacon.widget.push(beacon_options_button);
         
         this.grids = {
@@ -232,17 +235,17 @@ class Calculator {
                 "enchanted_clock": null,
                 "special_layout": null,
                 "potato_accessory": null,
-                "wisdom_label": [wisdomLB, this.gui.create_show_hide_toggle("wisdom_inputs")],
+                "wisdom_label": [wisdomLB, this.huim.create_show_hide_toggle("wisdom_inputs")],
                 "combat_wisdom": null,
                 "mining_wisdom": null,
                 "farming_wisdom": null,
                 "fishing_wisdom": null,
                 "foraging_wisdom": null,
                 "alchemy_wisdom": null,
-                "mayor_label": [mayorLB, this.gui.create_show_hide_toggle("mayor_perk_inputs")],
+                "mayor_label": [mayorLB, this.huim.create_show_hide_toggle("mayor_perk_inputs")],
                 ...Object.fromEntries(Array.from(Object.keys(this.md.mayor_perks), (perk_key) => [perk_key, null])),
                 "levelingpet": null,
-                "toggle_levelingpet_options": [null, this.gui.create_show_hide_toggle(() => this.multiswitch("pet_leveling", true))],
+                "toggle_levelingpet_options": [null, this.huim.create_show_hide_toggle(() => this.multiswitch("pet_leveling", true))],
                 "pet_growth": null,
                 "falcon_attribute": null,
                 "pet_exp_boost": null,
@@ -289,7 +292,7 @@ class Calculator {
                 "labels": [null, profitoutputsLB, profitprintLB],
                 "bazaar_update_txt": null,
                 "setupcost": null,
-                "setupcost_breakdown_toggle": [null, this.gui.create_show_hide_toggle("setup_cost_breakdown", "Toggle breakdown")],
+                "setupcost_breakdown_toggle": [null, this.huim.create_show_hide_toggle("setup_cost_breakdown", "Toggle breakdown")],
                 "setupcost_breakdown": null,
                 "extracost": null,
                 "optimal_tier_free_will": null,
@@ -308,7 +311,7 @@ class Calculator {
             },
         };
         for (let grid_key of Object.keys(this.grids)) {
-            this.gui.fill_grid(this.gui.create_grid(this.grids[grid_key]), this.frames[grid_key]);
+            this.huim.fill_grid(this.huim.create_grid(this.grids[grid_key]), this.frames[grid_key]);
         };
 
         this.notes.widget[1].className = "notes_box";
@@ -331,33 +334,31 @@ class Calculator {
             this.add_ons_widgets[add_on_name] = [];
             let button_function = () => add_on_data["function"]()
             this.add_ons_auto_run[add_on_data["auto_run"]].push(add_on_name)
-            this.add_ons_widgets[add_on_name].push(this.gui.create_button(add_on_name, button_function, false))
-            this.add_ons_widgets[add_on_name].push(this.gui.def_input_var(`${add_on_name}_auto_run`, "boolean", null, false))
+            this.add_ons_widgets[add_on_name].push(this.huim.create_button(add_on_name, button_function, false))
+            this.add_ons_widgets[add_on_name].push(this.huim.def_input_var(`${add_on_name}_auto_run`, "boolean", null, false))
         };
-        this.gui.fill_grid(Object.entries(this.add_ons_widgets), this.frames["add_ons_buttons_grid"]);
+        this.huim.fill_grid(Object.entries(this.add_ons_widgets), this.frames["add_ons_buttons_grid"]);
 
-        for (const var_key of Object.keys(this.var_dict)) {
-            if (this.var_dict[var_key].initial !== null) {
-                this.var_dict[var_key].set(this.var_dict[var_key].initial);
-            };
-        };
+        console.debug("Widgets placed");
 
-        this.gui.def_switch("wisdom_inputs", ["combat_wisdom", "mining_wisdom", "farming_wisdom", "fishing_wisdom", "foraging_wisdom", "alchemy_wisdom"], null, false, false)
-        this.gui.def_switch("wisdom_inputs", Object.keys(this.md.mayor_perks), null, false, false)
-        this.gui.def_switch("pet_leveling", ["taming", "pet_exp_boost", "pet_growth", "expsharepet", "expsharepet_rarity", "expshareitem", "pets_levelled", "pet_profit", "pet_cost", "falcon_attribute", "toucan_attribute", "used_pet_prices"], "None", true, false);
-        this.gui.def_switch("exp_share_diana", ["expsharepetslot2", "expsharepetslot3", "expsharepetslot2_rarity", "expsharepetslot3_rarity"], true, false, false);
-        this.gui.def_switch("NPC_Bazaar", ["item_sell_loc"], "Best (NPC/Bazaar)", false, true);
-        this.gui.def_switch("infernofuel", ["inferno_grade", "inferno_distillate", "inferno_eyedrops"], "Inferno Minion Fuel", false, false);
-        this.gui.def_switch("rising_celsius", ["rising_celsius_override"], "Inferno", false, false);
-        this.gui.def_switch("beacon", ["beacon_fuel", "free_fuel_beacon"], "None", true, false);
-        this.gui.def_switch("potato_accessory_switch", ["potato_accessory"], "Potatotrue", false, false);
-        this.gui.def_switch("bazaar_tax", ["bazaar_flipper"], true, false, true);
-        this.gui.def_switch("afking", ["afkpet", "afkpet_rarity", "afkpet_lvl", "enchanted_clock", "special_layout"], true, false, false);
-        this.gui.def_switch("fuel_amount", ["fuelamount"], -1, true, false);
-        this.gui.def_switch("scaled_time_switch", ["scaled_time_amount", "scaled_time_unit", "scaled_time"], true, false, false);
-        this.gui.def_switch("optimal_free_will", ["optimal_tier_free_will"], true, false, false);
-        this.gui.def_switch("setup_cost_breakdown", ["setupcost_breakdown"], null, false, false)
-        this.gui.def_switch("cornucopia_bonus", ["unique_farming_minions"], "Cornucopia Crystal", false, false);
+        this.huim.def_switch("wisdom_inputs", ["combat_wisdom", "mining_wisdom", "farming_wisdom", "fishing_wisdom", "foraging_wisdom", "alchemy_wisdom"], null, false, false)
+        this.huim.def_switch("mayor_perk_inputs", Object.keys(this.md.mayor_perks), null, false, false)
+        this.huim.def_switch("pet_leveling", ["taming", "pet_exp_boost", "pet_growth", "expsharepet", "expsharepet_rarity", "expshareitem", "pets_levelled", "pet_profit", "pet_cost", "falcon_attribute", "toucan_attribute", "used_pet_prices"], "None", true, false);
+        this.huim.def_switch("exp_share_diana", ["expsharepetslot2", "expsharepetslot3", "expsharepetslot2_rarity", "expsharepetslot3_rarity"], true, false, false);
+        this.huim.def_switch("NPC_Bazaar", ["item_sell_loc"], "Best (NPC/Bazaar)", false, true);
+        this.huim.def_switch("infernofuel", ["inferno_grade", "inferno_distillate", "inferno_eyedrops"], "Inferno Minion Fuel", false, false);
+        this.huim.def_switch("rising_celsius", ["rising_celsius_override"], "Inferno", false, false);
+        this.huim.def_switch("beacon", ["beacon_fuel", "free_fuel_beacon"], "None", true, false);
+        this.huim.def_switch("potato_accessory_switch", ["potato_accessory"], "Potatotrue", false, false);
+        this.huim.def_switch("bazaar_tax", ["bazaar_flipper"], true, false, true);
+        this.huim.def_switch("afking", ["afkpet", "afkpet_rarity", "afkpet_lvl", "enchanted_clock", "special_layout"], true, false, false);
+        this.huim.def_switch("fuel_amount", ["fuelamount"], -1, true, false);
+        this.huim.def_switch("scaled_time_switch", ["scaled_time_amount", "scaled_time_unit", "scaled_time"], true, false, false);
+        this.huim.def_switch("optimal_free_will", ["optimal_tier_free_will"], true, false, false);
+        this.huim.def_switch("setup_cost_breakdown", ["setupcost_breakdown"], null, false, false)
+        this.huim.def_switch("cornucopia_bonus", ["unique_farming_minions"], "Cornucopia Crystal", false, false);
+
+        console.debug("Switches activated");
 
         this.dependent_variables = {
             "afkpet_rarity": "afkpet",
@@ -425,20 +426,24 @@ class Calculator {
             "add_ons_output_container": null
         };
 
+        console.debug("Output orders defined");
+
         this.API_timer = 0;
         this.bazaar_items = [];
         this.AH_items = [];
         this.recipe_items = [];
-        this.init_prices();
-
+        await this.init_prices();
+        console.debug("Sorted prices");
+        await this.update_prices(false, true);
+        console.debug("Ready");
     };
 
     multiswitch(multi_ID, force=false) {
         if (multi_ID === "minion") {
-            let minion = this.minion.parsing_function(this.minion.get_ui(true));
-            this.miniontier.set_ui(this.md.max_tier_minion(minion))
-            this.gui.toggle_switch("potato_accessory_switch", minion + String(this.afk.get_ui(true)));
-            this.gui.toggle_switch("rising_celsius", minion);
+            let minion = this.minion.get_ui(true);
+            this.miniontier.set_ui(this.md.max_tier_minion(this.minion.parsing_function(minion)))
+            this.huim.toggle_switch("potato_accessory_switch", minion + String(this.afk.get_ui(true)));
+            this.huim.toggle_switch("rising_celsius", minion);
         } else if (multi_ID === "tier") {
             let minion = this.minion.parsing_function(this.minion.get_ui(true));
             if (!(this.md.check_data(`${minion}.speed.${this.miniontier.get_ui(true)}`))) {
@@ -446,13 +451,13 @@ class Calculator {
             };
         } else if (multi_ID === "fuel") {
             let control = this.fuel.get_ui(true);
-            this.gui.toggle_switch("infernofuel", control);
-            this.gui.toggle_switch("fuel_amount", this.md.calculator_data[this.fuel.parsing_function(control)]["fuel_duration"]);
+            this.huim.toggle_switch("infernofuel", control);
+            this.huim.toggle_switch("fuel_amount", this.md.calculator_data[this.fuel.parsing_function(control)]["fuel_duration"]);
         } else if (multi_ID === "afk") {
             let afk_state = this.afk.get_ui(true);
             let minion = this.minion.get_ui(true);
-            this.gui.toggle_switch("afking", afk_state);
-            this.gui.toggle_switch("potato_accessory_switch", minion + String(afk_state));
+            this.huim.toggle_switch("afking", afk_state);
+            this.huim.toggle_switch("potato_accessory_switch", minion + String(afk_state));
         } else if (multi_ID === "pet_leveling") {
             let control;
             if (force) {
@@ -460,17 +465,17 @@ class Calculator {
             } else {
                 control = this.levelingpet.get_ui(true);
             };
-            this.gui.toggle_switch("pet_leveling", control);
+            this.huim.toggle_switch("pet_leveling", control);
             let mayor = this.var_dict["PERK_SHARING_IS_CARING"].get_ui(true);
-            let pet_leveling_state = this.gui.switches["pet_leveling"]["state"];
-            this.gui.toggle_switch("exp_share_diana", mayor && pet_leveling_state);
+            let pet_leveling_state = this.huim.switches["pet_leveling"]["state"];
+            this.huim.toggle_switch("exp_share_diana", mayor && pet_leveling_state);
             if (control !== null) {
                 this.levelingpet_rarity.update_option_list(this.md.calculator_data[this.levelingpet.parsing_function(control)]["pet_rarities"]);
             };
         } else if (multi_ID === "PERK_SHARING_IS_CARING") {
             let mayor = this.var_dict["PERK_SHARING_IS_CARING"].get_ui(true);
-            let pet_leveling_state = this.gui.switches["pet_leveling"]["state"];
-            this.gui.toggle_switch("exp_share_diana", mayor && pet_leveling_state);
+            let pet_leveling_state = this.huim.switches["pet_leveling"]["state"];
+            this.huim.toggle_switch("exp_share_diana", mayor && pet_leveling_state);
         };
         return;
     };
@@ -496,14 +501,14 @@ class Calculator {
         } else {
             template = this.md.templates[template_name];
         };
-        this.gui.shorthand_number_outputs = false;
+        this.huim.shorthand_number_outputs = false;
         for (let [var_key, val] of Object.entries(template)) {
             if (var_key == "force_switch_on") {
                 if (typeof val === "string") {
-                    this.gui.force_switch(val, true);
+                    this.huim.force_switch(val, true);
                 } else {
                     for (let switch_name of val) {
-                        this.gui.force_switch(switch_name, true);
+                        this.huim.force_switch(switch_name, true);
                     };
                 };
                 continue;
@@ -516,7 +521,7 @@ class Calculator {
                 this.var_dict[var_key].command();
             };
         };
-        this.gui.shorthand_number_outputs = this.number_shorthand.get();
+        this.huim.shorthand_number_outputs = this.number_shorthand.get();
         return;
     };
 
@@ -571,10 +576,10 @@ class Calculator {
         } else if (this.var_dict[var_key].dtype === "boolean") {
             data = {"true": "True", "false": "False"}[`${calculation_data[var_key]}`];
         } else {
-            data = calculation_data[var_key];
+            data = `${calculation_data[var_key]}`;
         };
         
-        if ((["None", "0", "0.0", "", "False"].includes(data) || this.gui.get_length(data) === 0) && force === false) {
+        if ((["None", "0", "0.0", "", "False"].includes(data) || this.huim.get_length(data) === 0) && force === false) {
             return null;
         };
         
@@ -607,9 +612,9 @@ class Calculator {
     
     text_output(calculation_data=null, output_switches=null, output_order=null, markdown=true, to_terminal=true) {
         if (calculation_data === null) {
-            this.gui.shorthand_number_outputs = true;
-            calculation_data = this.gui.mass_get(Object.keys(this.var_dict), true, false);
-            this.gui.shorthand_number_outputs = this.number_shorthand.get();
+            this.huim.shorthand_number_outputs = true;
+            calculation_data = this.huim.mass_get(Object.keys(this.var_dict), true, false);
+            this.huim.shorthand_number_outputs = this.number_shorthand.get();
         };
         if (output_switches === null) {
             output_switches = {};
@@ -704,7 +709,7 @@ class Calculator {
         let val;
         let index;
         let setup_id = String(this.md.active_data_version) + "!";
-        this.gui.shorthand_number_outputs = false;
+        this.huim.shorthand_number_outputs = false;
         for (const var_key of this.md.id_order) {
             if (!(var_key in setup_data)) {
                 console.log(`WARNING: ${var_key} key not in setup_data, assuming default value`);
@@ -718,7 +723,7 @@ class Calculator {
                     val = this.var_dict[var_key].formatting_function(val);
                 };
                 setup_id += "!" + String(val) + "!";
-            } else if (this.gui.get_length(var_options) > 79) {
+            } else if (this.huim.get_length(var_options) > 79) {
                 index = var_options.indexOf(val);
                 setup_id += "!" + String(index) + "!";
             } else {
@@ -726,7 +731,7 @@ class Calculator {
                 setup_id += String.fromCharCode(48 + index);
             };
         };
-        this.gui.shorthand_number_outputs = this.number_shorthand.get();
+        this.huim.shorthand_number_outputs = this.number_shorthand.get();
         return setup_id;
     };
 
@@ -769,7 +774,7 @@ class Calculator {
                     };
                     setup_data[var_key] = val;
                     ID_index = end_val + 1;
-                } else if (this.gui.get_length(var_options) > 79) {
+                } else if (this.huim.get_length(var_options) > 79) {
                     if (setup_id[ID_index] !== "!") {
                         console.log(`WARNING: did not find ${var_key}`);
                         return {};
@@ -1032,12 +1037,12 @@ class Calculator {
     };
 
     get_time_constants(seconds_per_action, actions_per_harvest, setup_data) {
-        let empty_time_seconds = this.gui.time_number(setup_data["empty_time_unit"], setup_data["empty_time_amount"], seconds_per_action * actions_per_harvest);
+        let empty_time_seconds = this.huim.time_number(setup_data["empty_time_unit"], setup_data["empty_time_amount"], seconds_per_action * actions_per_harvest);
         let empty_time = [setup_data["empty_time_amount"], setup_data["empty_time_unit"]];
         let scaled_time = [setup_data["empty_time_amount"], setup_data["empty_time_unit"]];
         let timeratio = 1;
         if (setup_data["scale_time"]) {
-            let scaled_time_seconds = this.gui.time_number(setup_data["scaled_time_unit"], setup_data["scaled_time_amount"], seconds_per_action * actions_per_harvest);
+            let scaled_time_seconds = this.huim.time_number(setup_data["scaled_time_unit"], setup_data["scaled_time_amount"], seconds_per_action * actions_per_harvest);
             scaled_time = [setup_data["scaled_time_amount"], setup_data["scaled_time_unit"]];
             timeratio = scaled_time_seconds / empty_time_seconds;
         };
@@ -1212,7 +1217,7 @@ class Calculator {
                     this.add_drops("EGG", harvests_per_time * drop_multiplier, drops_list, upgrade_effects["spreading"], upgrade_effects["replacing"]);
                 };
                 for (let [item, amount] of Object.entries(effect_data)) {
-                    this.add_drops(item, harvests_per_time * amount * specific_multiplier, drops_list);
+                    this.add_drops(item, harvests_per_time * amount * specific_multiplier, drops_list, null, upgrade_effects["replacing"]);
                 };
             } else {
                 for (let [item, amount] of Object.entries(effect_data)) {
@@ -1379,7 +1384,7 @@ class Calculator {
     get_used_storage(drops_list) {
         let used_storage_slots = 0;
         for (let [item, amount] of Object.entries(drops_list)) {
-            stack_size = this.md.get_data(item + ".stack_size", 64);
+            let stack_size = this.md.get_data(item + ".stack_size", 64);
             if (stack_size == 0) {
                 used_storage_slots += 1;
             } else {
@@ -1447,7 +1452,7 @@ class Calculator {
                     };
                 };
             };
-            this.gui.clear_object(item_prices);
+            this.huim.clear_object(item_prices);
             item_prices["NPC"] = this.get_price(sell_itemtype, setup_data, "sell", "npc");
             item_prices["bazaar"] = this.get_price(sell_itemtype, setup_data, "sell", "bazaar");
             // item_prices["custom"] = this.get_price(sell_itemtype, setup_data, "sell", "custom", true)  // might use later
@@ -1480,9 +1485,9 @@ class Calculator {
                 skill_xp[xptype] += amount * value * (1 + setup_data[xptype + "_wisdom"] / 100);
             };
         };
-        this.gui.deepmultiply(skill_xp, this.get_mayor_boosts("xp_multiplier", setup_data));
+        this.huim.deepmultiply(skill_xp, this.get_mayor_boosts("xp_multiplier", setup_data));
         if (setup_data["custom_upgrade_toggle"]) {
-            this.gui.deepmultiply(skill_xp, this.md.calculator_data["CUSTOM_UPGRADE"]["xp_multiplier"]);
+            this.huim.deepmultiply(skill_xp, this.md.calculator_data["CUSTOM_UPGRADE"]["xp_multiplier"]);
         };
         return skill_xp;
     };
@@ -1506,7 +1511,7 @@ class Calculator {
                 over_compacting.push(this.md.get_display(item));
             };
         };
-        if (this.gui.get_length(over_compacting) != 0) {
+        if (this.huim.get_length(over_compacting) != 0) {
             setup_notes["Over-compacting"] = over_compacting.join(', ');
         };
         return;
@@ -1694,7 +1699,7 @@ class Calculator {
                 };
             };
         };
-        if (this.gui.get_length(tiered_extra_cost) != 0) {
+        if (this.huim.get_length(tiered_extra_cost) != 0) {
             extra_cost = tiered_extra_cost[minion_tier]
         };
         cost_per_part["minion"] = tiered_coin_cost[minion_tier];
@@ -1745,8 +1750,8 @@ class Calculator {
         };
         
         // multiply by minion amount
-        this.gui.deepmultiply(cost_per_part, minion_amount);
-        this.gui.deepmultiply(extra_cost, minion_amount);
+        this.huim.deepmultiply(cost_per_part, minion_amount);
+        this.huim.deepmultiply(extra_cost, minion_amount);
 
         // Beacon cost
         if (setup_data["beacon"] != "NONE") {
@@ -1800,14 +1805,15 @@ class Calculator {
         if (inGUI === true) {
             this.statusC.style.background = "yellow";
 
-            this.gui.clear_object(this.add_ons_output_container.get());
+            this.huim.clear_object(this.add_ons_output_container.get());
+            this.add_ons_output_container.set_ui();
             for (let add_on_name of this.add_ons_auto_run["pre"]) {
-                if (this.gui.get_value(`${add_on_name}_auto_run`)) {
+                if (this.huim.get_value(`${add_on_name}_auto_run`)) {
                     await this.add_ons_list[add_on_name]["function"]();
                 };
             };
             for (let add_on_name of this.add_ons_auto_run["replace"]) {
-                if (this.gui.get_value(`${add_on_name}_auto_run`)) {
+                if (this.huim.get_value(`${add_on_name}_auto_run`)) {
                     await this.add_ons_list[add_on_name]["function"]();
                     this.statusC.style.background = "green";
                     return;
@@ -1815,7 +1821,7 @@ class Calculator {
             };
         };
         if (setup_data === null) {
-            setup_data = this.gui.mass_get(this.md.id_order, false, true);
+            setup_data = this.huim.mass_get(this.md.id_order, false, true);
         };
         if (inGUI === true && this.API_auto_update.get()) {
             // auto update API
@@ -1899,7 +1905,7 @@ class Calculator {
         
         // multiply drops by minion amount
         // all processes as calculated above should be linear with minion amount
-        this.gui.deepmultiply(drops_list, minion_amount);
+        this.huim.deepmultiply(drops_list, minion_amount);
 
         // convert items into coins and xp
         // while keeping track where items get sold
@@ -1955,7 +1961,7 @@ class Calculator {
             outputs["pets_levelled"][pet_slot] = setup_pets[pet_slot]["levelled_pets"];
         };
 
-        this.gui.deepmultiply(outputs, timeratio);
+        this.huim.deepmultiply(outputs, timeratio);
         outputs["fuelamount"] = Math.ceil(outputs["fuelamount"] / minion_amount) * minion_amount;
         Object.assign(outputs, {
             "available_storage": available_storage,
@@ -1977,9 +1983,9 @@ class Calculator {
 
         // Update GUI
         if (inGUI === true) {
-            this.gui.mass_set(outputs, false, true);
+            this.huim.mass_set(outputs, false, true);
             for (let add_on_name of this.add_ons_auto_run["post"]) {
-                if (this.gui.get_value(`${add_on_name}_auto_run`)) {
+                if (this.huim.get_value(`${add_on_name}_auto_run`)) {
                     this.add_ons_list[add_on_name]["function"]();
                 };
             };
@@ -1992,7 +1998,7 @@ class Calculator {
     };
 
     async init_prices() {
-        let raw_bazaar_data = await this.gui.call_API("https://api.hypixel.net/v2/skyblock/bazaar", "Hypixel Bazaar API");
+        let raw_bazaar_data = await this.huim.call_API("https://api.hypixel.net/v2/skyblock/bazaar", "Hypixel Bazaar API");
         if (!("success" in raw_bazaar_data) || raw_bazaar_data["success"] === false) {
             console.log("ERROR: Hypixel Bazaar API call was unsuccessful");
             return;
@@ -2007,12 +2013,11 @@ class Calculator {
                 this.AH_items.push(item_id);
             };
         };
-        await this.update_prices(false, true);
     };
 
     async update_bazaar_prices() {
         this.bazaar_update_txt.set_ui("Loading...");
-        let raw_bazaar_data = await this.gui.call_API("https://api.hypixel.net/v2/skyblock/bazaar", "Hypixel Bazaar API");
+        let raw_bazaar_data = await this.huim.call_API("https://api.hypixel.net/v2/skyblock/bazaar", "Hypixel Bazaar API");
         if (!("success" in raw_bazaar_data) || raw_bazaar_data["success"] === false) {
             console.log("ERROR: Hypixel Bazaar API call was unsuccessful");
             return;
@@ -2056,7 +2061,7 @@ class Calculator {
                 };
             };
         };
-        this.bazaar_update_txt.set(this.gui.format_date(raw_bazaar_data["lastUpdated"]));
+        this.bazaar_update_txt.set(this.huim.format_date(raw_bazaar_data["lastUpdated"]));
         this.bazaar_update_txt.set_ui()
     };
 
@@ -2084,13 +2089,13 @@ class Calculator {
     };
 
     async update_auction_prices() {
-        let raw_auction_data = await this.gui.call_API("https://sky.coflnet.com/api/prices/neu", "SkyCofl AH API");
+        let raw_auction_data = await this.huim.call_API("https://sky.coflnet.com/api/prices/neu", "SkyCofl AH API");
         for (const item_id of this.AH_items) {
             let price = 0;
             if (item_id in raw_auction_data) {
                 price = raw_auction_data[item_id];
             } else {
-                let raw_auction_bin_data = await this.gui.call_API("https://sky.coflnet.com/api/item/price/" + item_id + "/bin", `SkyCofl AH BIN API: ${item_id}`);
+                let raw_auction_bin_data = await this.huim.call_API("https://sky.coflnet.com/api/item/price/" + item_id + "/bin", `SkyCofl AH BIN API: ${item_id}`);
                 price = (raw_auction_bin_data["lowest"] + raw_auction_bin_data["secondLowest"]) / 2;
             };
             this.md.set_data(item_id + ".prices.ah", price);
@@ -2153,12 +2158,12 @@ class Calculator {
         let api_static_filters = "?filters[Rarity]=" + rarity + "&filters[Candy]=0&filters[PetItem]=NOT_TIER_BOOST&filters[PetLevel]=";
         let results = {"min": 0, "max": 0};
         for (let [level_type, level_range] of Object.entries(level_ranges)) {
-            let raw_auction_data = await this.gui.call_API(api_end_point + api_pet_id + api_bin + api_static_filters + level_range, `SkyCofl pet AH BIN API: ${api_pet_id}`);
+            let raw_auction_data = await this.huim.call_API(api_end_point + api_pet_id + api_bin + api_static_filters + level_range, `SkyCofl pet AH BIN API: ${api_pet_id}`);
             let lowest_price = raw_auction_data["lowest"];
             let second_lowest_price = raw_auction_data["secondLowest"];
             if (lowest_price === 0 || second_lowest_price === 0) {
                 // fall back to average of last 2 days if not enough BINs are found
-                raw_auction_data = await this.gui.call_API(api_end_point + api_pet_id + api_static_filters + level_range, `SkyCofl pet AH API: ${api_pet_id}`);
+                raw_auction_data = await this.huim.call_API(api_end_point + api_pet_id + api_static_filters + level_range, `SkyCofl pet AH API: ${api_pet_id}`);
                 results[level_type] = raw_auction_data["mean"]
             } else {
                 results[level_type] = (lowest_price + second_lowest_price) / 2;
@@ -2182,10 +2187,10 @@ class Calculator {
     };
 
     edit_settings(new_settings) {
-        for (setting of Object.keys(new_settings)) {
-            this.var_dict[setting].set_ui();
+        for (let [setting, setting_val] of Object.entries(new_settings)) {
+            this.var_dict[setting].set(setting_val);
         };
-        this.gui.update_color_palette();
+        this.huim.update_color_palette();
         if (new_settings["API_cooldown"] < 60) {
             console.log("WARNING: API Cooldown may not be lower than 60 seconds");
             this.API_cooldown.set(60);
@@ -2194,7 +2199,7 @@ class Calculator {
             this.pet_API_cooldown.set(60);
             console.log("WARNING: Pet API Cooldown may not be lower than 60 seconds");
         };
-        this.gui.shorthand_number_outputs = new_settings["number_shorthand"];
+        this.huim.shorthand_number_outputs = new_settings["number_shorthand"];
     };
 
     save_calculator_data() {

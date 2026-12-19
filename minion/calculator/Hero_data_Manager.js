@@ -94,53 +94,53 @@ class H_data_M {
             "Materials": {
                 "Cancel": "Material to edit",
                 "Base Custom": {
-                    "CUSTOM.prices.npc": {"dtype": "string", "display": "Base Custom NPC price", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM.xp.alchemy": {"dtype": "string", "display": "Base Custom Alchemy XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM.xp.combat": {"dtype": "string", "display": "Base Custom Combat XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM.xp.farming": {"dtype": "string", "display": "Base Custom Farming XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM.xp.fishing": {"dtype": "string", "display": "Base Custom Fishing XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM.xp.foraging": {"dtype": "string", "display": "Base Custom Foraging XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM.xp.mining": {"dtype": "string", "display": "Base Custom Mining XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM.compacting.block.per": {"dtype": "string", "display": "Base Custom per Custom Block craft", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM.compacting.block.amount": {"dtype": "string", "display": "Custom Block amount from craft", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM.compacting.compact.per": {"dtype": "string", "display": "Base Custom per Enchanted Custom craft", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM.compacting.compact.amount": {"dtype": "string", "display": "Enchanted Custom amount from craft", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM.collection_amount": {"dtype": "string", "display": "Base Custom Collection Amount", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM.max_collection": {"dtype": "string", "display": "Max Custom Collection", "options": null, "parsing": this.huim.format_str_to_number},
+                    "CUSTOM.prices.npc": {"dtype": "string", "display": "Base Custom NPC price", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM.xp.alchemy": {"dtype": "string", "display": "Base Custom Alchemy XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM.xp.combat": {"dtype": "string", "display": "Base Custom Combat XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM.xp.farming": {"dtype": "string", "display": "Base Custom Farming XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM.xp.fishing": {"dtype": "string", "display": "Base Custom Fishing XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM.xp.foraging": {"dtype": "string", "display": "Base Custom Foraging XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM.xp.mining": {"dtype": "string", "display": "Base Custom Mining XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM.compacting.block.per": {"dtype": "string", "display": "Base Custom per Custom Block craft", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM.compacting.block.amount": {"dtype": "string", "display": "Custom Block amount from craft", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM.compacting.compact.per": {"dtype": "string", "display": "Base Custom per Enchanted Custom craft", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM.compacting.compact.amount": {"dtype": "string", "display": "Enchanted Custom amount from craft", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM.collection_amount": {"dtype": "string", "display": "Base Custom Collection Amount", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM.max_collection": {"dtype": "string", "display": "Max Custom Collection", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
                 },
                 "Custom Block": {
-                    "CUSTOM_BLOCK.prices.npc": {"dtype": "string", "display": "Custom Block NPC price", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_BLOCK.xp.alchemy": {"dtype": "string", "display": "Custom Block Alchemy XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_BLOCK.xp.combat": {"dtype": "string", "display": "Custom Block Combat XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_BLOCK.xp.farming": {"dtype": "string", "display": "Custom Block Farming XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_BLOCK.xp.fishing": {"dtype": "string", "display": "Custom Block Fishing XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_BLOCK.xp.foraging": {"dtype": "string", "display": "Custom Block Foraging XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_BLOCK.xp.mining": {"dtype": "string", "display": "Custom Block Mining XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_BLOCK.compacting.compact.per": {"dtype": "string", "display": "Custom Block per Enchanted Custom craft", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_BLOCK.compacting.compact.amount": {"dtype": "string", "display": "Enchanted Custom amount from craft", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_BLOCK.collection_amount": {"dtype": "string", "display": "Custom Block Collection Amount", "options": null, "parsing": this.huim.format_str_to_number},
+                    "CUSTOM_BLOCK.prices.npc": {"dtype": "string", "display": "Custom Block NPC price", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_BLOCK.xp.alchemy": {"dtype": "string", "display": "Custom Block Alchemy XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_BLOCK.xp.combat": {"dtype": "string", "display": "Custom Block Combat XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_BLOCK.xp.farming": {"dtype": "string", "display": "Custom Block Farming XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_BLOCK.xp.fishing": {"dtype": "string", "display": "Custom Block Fishing XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_BLOCK.xp.foraging": {"dtype": "string", "display": "Custom Block Foraging XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_BLOCK.xp.mining": {"dtype": "string", "display": "Custom Block Mining XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_BLOCK.compacting.compact.per": {"dtype": "string", "display": "Custom Block per Enchanted Custom craft", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_BLOCK.compacting.compact.amount": {"dtype": "string", "display": "Enchanted Custom amount from craft", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_BLOCK.collection_amount": {"dtype": "string", "display": "Custom Block Collection Amount", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
                 },
                 "Enchanted Custom": {
-                    "ENCHANTED_CUSTOM.prices.npc": {"dtype": "string", "display": "Enchanted Custom NPC price", "options": null, "parsing": this.huim.format_str_to_number},
-                    "ENCHANTED_CUSTOM.xp.alchemy": {"dtype": "string", "display": "Enchanted Custom Alchemy XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "ENCHANTED_CUSTOM.xp.combat": {"dtype": "string", "display": "Enchanted Custom Combat XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "ENCHANTED_CUSTOM.xp.farming": {"dtype": "string", "display": "Enchanted Custom Farming XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "ENCHANTED_CUSTOM.xp.fishing": {"dtype": "string", "display": "Enchanted Custom Fishing XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "ENCHANTED_CUSTOM.xp.foraging": {"dtype": "string", "display": "Enchanted Custom Foraging XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "ENCHANTED_CUSTOM.xp.mining": {"dtype": "string", "display": "Enchanted Custom Mining XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "ENCHANTED_CUSTOM.compacting.compact.per": {"dtype": "string", "display": "Enchanted Custom per Enchanted Custom Block craft", "options": null, "parsing": this.huim.format_str_to_number},
-                    "ENCHANTED_CUSTOM.compacting.compact.amount": {"dtype": "string", "display": "Enchanted Custom Block amount from craft", "options": null, "parsing": this.huim.format_str_to_number},
-                    "ENCHANTED_CUSTOM.collection_amount": {"dtype": "string", "display": "Enchanted Custom Collection Amount", "options": null, "parsing": this.huim.format_str_to_number},
+                    "ENCHANTED_CUSTOM.prices.npc": {"dtype": "string", "display": "Enchanted Custom NPC price", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "ENCHANTED_CUSTOM.xp.alchemy": {"dtype": "string", "display": "Enchanted Custom Alchemy XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "ENCHANTED_CUSTOM.xp.combat": {"dtype": "string", "display": "Enchanted Custom Combat XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "ENCHANTED_CUSTOM.xp.farming": {"dtype": "string", "display": "Enchanted Custom Farming XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "ENCHANTED_CUSTOM.xp.fishing": {"dtype": "string", "display": "Enchanted Custom Fishing XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "ENCHANTED_CUSTOM.xp.foraging": {"dtype": "string", "display": "Enchanted Custom Foraging XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "ENCHANTED_CUSTOM.xp.mining": {"dtype": "string", "display": "Enchanted Custom Mining XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "ENCHANTED_CUSTOM.compacting.compact.per": {"dtype": "string", "display": "Enchanted Custom per Enchanted Custom Block craft", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "ENCHANTED_CUSTOM.compacting.compact.amount": {"dtype": "string", "display": "Enchanted Custom Block amount from craft", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "ENCHANTED_CUSTOM.collection_amount": {"dtype": "string", "display": "Enchanted Custom Collection Amount", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
                 },
                 "Enchanted Custom Block": {
-                    "ENCHANTED_CUSTOM_BLOCK.prices.npc": {"dtype": "string", "display": "Enchanted Custom Block NPC price", "options": null, "parsing": this.huim.format_str_to_number},
-                    "ENCHANTED_CUSTOM_BLOCK.xp.alchemy": {"dtype": "string", "display": "Enchanted Custom Block Alchemy XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "ENCHANTED_CUSTOM_BLOCK.xp.combat": {"dtype": "string", "display": "Enchanted Custom Block Combat XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "ENCHANTED_CUSTOM_BLOCK.xp.farming": {"dtype": "string", "display": "Enchanted Custom Block Farming XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "ENCHANTED_CUSTOM_BLOCK.xp.fishing": {"dtype": "string", "display": "Enchanted Custom Block Fishing XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "ENCHANTED_CUSTOM_BLOCK.xp.foraging": {"dtype": "string", "display": "Enchanted Custom Block Foraging XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "ENCHANTED_CUSTOM_BLOCK.xp.mining": {"dtype": "string", "display": "Enchanted Custom Block Mining XP", "options": null, "parsing": this.huim.format_str_to_number},
-                    "ENCHANTED_CUSTOM_BLOCK.collection_amount": {"dtype": "string", "display": "Enchanted Custom Block Collection Amount", "options": null, "parsing": this.huim.format_str_to_number},
+                    "ENCHANTED_CUSTOM_BLOCK.prices.npc": {"dtype": "string", "display": "Enchanted Custom Block NPC price", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "ENCHANTED_CUSTOM_BLOCK.xp.alchemy": {"dtype": "string", "display": "Enchanted Custom Block Alchemy XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "ENCHANTED_CUSTOM_BLOCK.xp.combat": {"dtype": "string", "display": "Enchanted Custom Block Combat XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "ENCHANTED_CUSTOM_BLOCK.xp.farming": {"dtype": "string", "display": "Enchanted Custom Block Farming XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "ENCHANTED_CUSTOM_BLOCK.xp.fishing": {"dtype": "string", "display": "Enchanted Custom Block Fishing XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "ENCHANTED_CUSTOM_BLOCK.xp.foraging": {"dtype": "string", "display": "Enchanted Custom Block Foraging XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "ENCHANTED_CUSTOM_BLOCK.xp.mining": {"dtype": "string", "display": "Enchanted Custom Block Mining XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "ENCHANTED_CUSTOM_BLOCK.collection_amount": {"dtype": "string", "display": "Enchanted Custom Block Collection Amount", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
                 }
             },
             "Custom Minion": {
@@ -149,46 +149,46 @@ class H_data_M {
                     "CUSTOM_MINION.drops": {"dtype": "object", "display": "Minion drops"}
                 },
                 "Action Time": {
-                    "CUSTOM_MINION.speed.1": {"dtype": "string", "display": "Action time (s) t1", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.speed.2": {"dtype": "string", "display": "Action time (s) t2", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.speed.3": {"dtype": "string", "display": "Action time (s) t3", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.speed.4": {"dtype": "string", "display": "Action time (s) t4", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.speed.5": {"dtype": "string", "display": "Action time (s) t5", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.speed.6": {"dtype": "string", "display": "Action time (s) t6", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.speed.7": {"dtype": "string", "display": "Action time (s) t7", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.speed.8": {"dtype": "string", "display": "Action time (s) t8", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.speed.9": {"dtype": "string", "display": "Action time (s) t9", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.speed.10": {"dtype": "string", "display": "Action time (s) t10", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.speed.11": {"dtype": "string", "display": "Action time (s) t11", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.speed.12": {"dtype": "string", "display": "Action time (s) t12", "options": null, "parsing": this.huim.format_str_to_number},
+                    "CUSTOM_MINION.speed.1": {"dtype": "string", "display": "Action time (s) t1", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.speed.2": {"dtype": "string", "display": "Action time (s) t2", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.speed.3": {"dtype": "string", "display": "Action time (s) t3", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.speed.4": {"dtype": "string", "display": "Action time (s) t4", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.speed.5": {"dtype": "string", "display": "Action time (s) t5", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.speed.6": {"dtype": "string", "display": "Action time (s) t6", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.speed.7": {"dtype": "string", "display": "Action time (s) t7", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.speed.8": {"dtype": "string", "display": "Action time (s) t8", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.speed.9": {"dtype": "string", "display": "Action time (s) t9", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.speed.10": {"dtype": "string", "display": "Action time (s) t10", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.speed.11": {"dtype": "string", "display": "Action time (s) t11", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.speed.12": {"dtype": "string", "display": "Action time (s) t12", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
                 },
                 "Storage": {
-                    "CUSTOM_MINION.storage.1": {"dtype": "string", "display": "Storage (slots) t1", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.storage.2": {"dtype": "string", "display": "Storage (slots) t2", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.storage.3": {"dtype": "string", "display": "Storage (slots) t3", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.storage.4": {"dtype": "string", "display": "Storage (slots) t4", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.storage.5": {"dtype": "string", "display": "Storage (slots) t5", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.storage.6": {"dtype": "string", "display": "Storage (slots) t6", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.storage.7": {"dtype": "string", "display": "Storage (slots) t7", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.storage.8": {"dtype": "string", "display": "Storage (slots) t8", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.storage.9": {"dtype": "string", "display": "Storage (slots) t9", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.storage.10": {"dtype": "string", "display": "Storage (slots) t10", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.storage.11": {"dtype": "string", "display": "Storage (slots) t11", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_MINION.storage.12": {"dtype": "string", "display": "Storage (slots) t12", "options": null, "parsing": this.huim.format_str_to_number},
+                    "CUSTOM_MINION.storage.1": {"dtype": "string", "display": "Storage (slots) t1", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.storage.2": {"dtype": "string", "display": "Storage (slots) t2", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.storage.3": {"dtype": "string", "display": "Storage (slots) t3", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.storage.4": {"dtype": "string", "display": "Storage (slots) t4", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.storage.5": {"dtype": "string", "display": "Storage (slots) t5", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.storage.6": {"dtype": "string", "display": "Storage (slots) t6", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.storage.7": {"dtype": "string", "display": "Storage (slots) t7", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.storage.8": {"dtype": "string", "display": "Storage (slots) t8", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.storage.9": {"dtype": "string", "display": "Storage (slots) t9", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.storage.10": {"dtype": "string", "display": "Storage (slots) t10", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.storage.11": {"dtype": "string", "display": "Storage (slots) t11", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_MINION.storage.12": {"dtype": "string", "display": "Storage (slots) t12", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
                 },
                 "AFK corrupt multiplier": {
-                    "CUSTOM_MINION.afkcorrupt": {"dtype": "string", "display": "AFK corrupt multiplier", "options": null, "parsing": this.huim.format_str_to_number}
+                    "CUSTOM_MINION.afkcorrupt": {"dtype": "string", "display": "AFK corrupt multiplier", "options": null, "parsing": x => this.huim.format_str_to_number(x)}
                 }
             },
             "Custom Upgrade": {
                 "Cancel": "Attribute to edit",
                 "General": {
                     "CUSTOM_UPGRADE.toggle": {"dtype": "boolean", "display": "Apply Custom Upgrade", "options": null, "parsing": (x) => [this.huim.main.custom_upgrade_toggle.set(x), x][1]},
-                    "CUSTOM_UPGRADE.speed_boost": {"dtype": "string", "display": "Custom Upgrade Speed boost", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_UPGRADE.drop_multiplier": {"dtype": "string", "display": "Custom Upgrade Drop multiplier", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_UPGRADE.xp_multiplier": {"dtype": "string", "display": "Custom Upgrade XP multiplier", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_UPGRADE.upgrade_effects.cooldown.online_cooldown": {"dtype": "string", "display": "Custom Upgrade Online Cooldown", "options": null, "parsing": this.huim.format_str_to_number},
-                    "CUSTOM_UPGRADE.upgrade_effects.cooldown.offline_cooldown": {"dtype": "string", "display": "Custom Upgrade Offline Cooldown", "options": null, "parsing": this.huim.format_str_to_number},
+                    "CUSTOM_UPGRADE.speed_boost": {"dtype": "string", "display": "Custom Upgrade Speed boost", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_UPGRADE.drop_multiplier": {"dtype": "string", "display": "Custom Upgrade Drop multiplier", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_UPGRADE.xp_multiplier": {"dtype": "string", "display": "Custom Upgrade XP multiplier", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_UPGRADE.upgrade_effects.cooldown.online_cooldown": {"dtype": "string", "display": "Custom Upgrade Online Cooldown", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                    "CUSTOM_UPGRADE.upgrade_effects.cooldown.offline_cooldown": {"dtype": "string", "display": "Custom Upgrade Offline Cooldown", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
                 },
                 "Spreading effect": {
                     "CUSTOM_UPGRADE.upgrade_effects.spreading": {"dtype": "object", "display": "Spreading drops"}
@@ -202,9 +202,9 @@ class H_data_M {
             },
             "Custom Pet": {
                 "PET_CUSTOM_PET.pet_type": {"dtype": "string", "display": "Pet Type", "options": ["all", "alchemy", "combat", "enchanting", "farming", "fishing", "foraging", "mining"]},
-                "CUSTOM_RARITY.max_lvl_pet_xp_amount": {"dtype": "string", "display": "Custom Rarity max Pet XP", "options": null, "parsing": this.huim.format_str_to_number},
-                "PET_CUSTOM_PET.pet_prices.CUSTOM_RARITY.min": {"dtype": "string", "display": "Custom Pet lvl 1 cost", "options": null, "parsing": this.huim.format_str_to_number},
-                "PET_CUSTOM_PET.pet_prices.CUSTOM_RARITY.max": {"dtype": "string", "display": "Custom Pet max lvl cost", "options": null, "parsing": this.huim.format_str_to_number}
+                "CUSTOM_RARITY.max_lvl_pet_xp_amount": {"dtype": "string", "display": "Custom Rarity max Pet XP", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                "PET_CUSTOM_PET.pet_prices.CUSTOM_RARITY.min": {"dtype": "string", "display": "Custom Pet lvl 1 cost", "options": null, "parsing": x => this.huim.format_str_to_number(x)},
+                "PET_CUSTOM_PET.pet_prices.CUSTOM_RARITY.max": {"dtype": "string", "display": "Custom Pet max lvl cost", "options": null, "parsing": x => this.huim.format_str_to_number(x)}
             }
         };
     };
@@ -223,6 +223,7 @@ class H_data_M {
             console.log("WARNING: Hard refresh page for new Calculator version to be able to use the latest data version");
         };
         await this.set_data_version(initial_data_version);
+        console.debug("Calculator Data loaded")
 
         this.reverse_affected_minions = {
             "afkpet": {},
@@ -411,6 +412,7 @@ class H_data_M {
         let data_location_keys = data_location.split(".");
         for (let key of data_location_keys) {
             if (!(key in data_pointer)) {
+                console.debug(`get_data - Could not find ${key} in calculator data for ${data_location}, fallback used: ${fallback}`)
                 return fallback;
             };
             data_pointer = data_pointer[key];
@@ -419,7 +421,7 @@ class H_data_M {
     };
 
     get_display(data_ID) {
-        return this.get_data(`"${data_ID}.display`,this.huim.toTitleCase(data_ID.replace(/_/g, ' ')));
+        return this.get_data(`${data_ID}.display`, this.huim.toTitleCase(data_ID.replace(/_/g, ' ')));
     };
 
     check_data(data_location) {

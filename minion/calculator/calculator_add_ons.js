@@ -5,29 +5,29 @@ class Calc_add_ons {
 
         let collections_list = Object.fromEntries(Object.values(this.calc.md.calculator_data).filter((item_data) => "collection" in item_data).map((item_data) => [this.calc.md.get_display(item_data["collection"]), item_data["collection"]]));
 
-        this.calc.gui.new_edit_vars("basic_minion_loop", {
-            "setup_cost_limit": {"dtype": "string", "display": "Setup Cost Limit", "initial": 0, "options": null, "parsing": this.calc.gui.format_str_to_number},
+        this.calc.huim.new_edit_vars("basic_minion_loop", {
+            "setup_cost_limit": {"dtype": "string", "display": "Setup Cost Limit", "initial": 0, "options": null, "parsing": x => this.calc.huim.format_str_to_number(x)},
             "auto_crystal": {"dtype": "boolean", "display": "Automatic Crystal", "initial": true, "options": null},
             "auto_afkpet": {"dtype": "boolean", "display": "Automatic AFK Pet", "initial": true, "options": null},
             "markdown_output": {"dtype": "boolean", "display": "Markdown Output", "initial": true, "options": null}
         }, (results) => this.basic_minion_loop.bind(this)(results));
-        this.calc.gui.new_edit_vars("inferno_minion_loop", {
-            "setup_cost_limit": {"dtype": "string", "display": "Setup Cost Limit", "initial": 0, "options": null, "parsing": this.calc.gui.format_str_to_number},
-            "amount_limit": {"dtype": "string", "display": "Minion Amount Limit", "initial": 32, "options": null, "parsing": this.calc.gui.function_composition(Math.floor, this.calc.gui.format_str_to_number)},
+        this.calc.huim.new_edit_vars("inferno_minion_loop", {
+            "setup_cost_limit": {"dtype": "string", "display": "Setup Cost Limit", "initial": 0, "options": null, "parsing": x => this.calc.huim.format_str_to_number(x)},
+            "amount_limit": {"dtype": "string", "display": "Minion Amount Limit", "initial": 33, "options": null, "parsing": this.calc.huim.function_composition(Math.floor, x => this.calc.huim.format_str_to_number(x))},
             "markdown_output": {"dtype": "boolean", "display": "Markdown Output", "initial": true, "options": null}
         }, (results) => this.inferno_minion_loop.bind(this)(results));
-        this.calc.gui.new_edit_vars("collection_maxing", {
+        this.calc.huim.new_edit_vars("collection_maxing", {
             "collection": {"dtype": "string", "display": "Collection", "initial": "Cobblestone", "options": Object.keys(collections_list), "parsing": (col) => collections_list[col]},
-            "collection_amount": {"dtype": "string", "display": "Collection Amount", "initial": "max", "options": null, "parsing": (text) => text.toLowerCase() === "max" ? "max" : this.calc.gui.format_str_to_number(text)},
+            "collection_amount": {"dtype": "string", "display": "Collection amount", "initial": "max", "options": null, "parsing": (text) => text.toLowerCase() === "max" ? "max" : this.calc.huim.format_str_to_number(text)},
             "sort_by": {"dtype": "string", "display": "Sort By", "initial": "Fastest Time", "options": ["Fastest Time", "Lowest Setup Cost", "Lowest Total Cost"]},
-            "time_limit": {"dtype": "string", "display": "Time Limit", "initial": 0, "options": null, "parsing": this.calc.gui.format_str_to_number},
+            "time_limit": {"dtype": "string", "display": "Time Limit", "initial": 0, "options": null, "parsing": x => this.calc.huim.format_str_to_number(x)},
             "time_limit_unit": {"dtype": "string", "display": "Time Limit Unit", "initial": "Days", "options": this.calc.md.input_options["time_unit"]},
-            "setup_cost_limit": {"dtype": "string", "display": "Setup Cost Limit", "initial": 0, "options": null, "parsing": this.calc.gui.format_str_to_number},
-            "amount_limit": {"dtype": "string", "display": "Minion Amount Limit", "initial": 32, "options": null, "parsing": this.calc.gui.function_composition(Math.floor, this.calc.gui.format_str_to_number)},
+            "setup_cost_limit": {"dtype": "string", "display": "Setup Cost Limit", "initial": 0, "options": null, "parsing": x => this.calc.huim.format_str_to_number(x)},
+            "amount_limit": {"dtype": "string", "display": "Minion Amount Limit", "initial": 33, "options": null, "parsing": this.calc.huim.function_composition(Math.floor, x => this.calc.huim.format_str_to_number(x))},
             "markdown_output": {"dtype": "boolean", "display": "Markdown Output", "initial": true, "options": null}
         }, (results) => this.collection_maxing.bind(this)(results));
-        this.calc.gui.new_edit_vars("partial_setup_cost", Object.fromEntries(Array.from(Object.entries({"minion": "Minion", "fuel": "Fuel", "hopper": "Hopper", "upgrade1": "Upgrade 1", "upgrade2": "Upgrade 2", "infusion": "Infusion", "free_will": "Free Will", "chest": "Chest", "beacon": "Beacon", "crystal": "Crystal", "postcard": "Postcard", "potato_accessory": "Potato Accessory","pet_exp_boost": "Pet EXP Boost","expshareitem": "EXP Share Item","toucan_attribute": "Toucan Shards","falcon_attribute": "Falcon Shards"}), entry => [entry[0], {"dtype": "boolean", "display": entry[1], "initial": true, "options": null}])), (results) => this.partial_setup_cost.bind(this)(results));
-        this.calc.gui.new_edit_vars("manual_harvesting", {"magic_find": {"dtype": "string", "display": "Magic Find", "initial": 0, "options": null, "parsing": this.calc.gui.format_str_to_number}}, (results) => this.manual_harvesting.bind(this)(results))
+        this.calc.huim.new_edit_vars("partial_setup_cost", Object.fromEntries(Array.from(Object.entries({"minion": "Minion", "fuel": "Fuel", "hopper": "Hopper", "upgrade1": "Upgrade 1", "upgrade2": "Upgrade 2", "infusion": "Infusion", "free_will": "Free Will", "chest": "Chest", "beacon": "Beacon", "crystal": "Crystal", "postcard": "Postcard", "potato_accessory": "Potato Accessory","pet_exp_boost": "Pet EXP Boost","expshareitem": "EXP Share Item","toucan_attribute": "Toucan Shards","falcon_attribute": "Falcon Shards"}), entry => [entry[0], {"dtype": "boolean", "display": entry[1], "initial": true, "options": null}])), (results) => this.partial_setup_cost.bind(this)(results));
+        this.calc.huim.new_edit_vars("manual_harvesting", {"magic_find": {"dtype": "string", "display": "Magic Find", "initial": 0, "options": null, "parsing": x => this.calc.huim.format_str_to_number(x)}}, (results) => this.manual_harvesting.bind(this)(results))
 
         this.output_order_inputs = {
             "Upgrades: ": { "": new Set(["fuel", "hopper", "upgrade1", "upgrade2", "chest", "beacon", "crystal", "postcard", "infusion", "free_will"])},
@@ -63,7 +63,7 @@ class Calc_add_ons {
     };
 
     craft_material_amount() {
-        let setup_data = this.calc.gui.mass_get(["minion", "miniontier", "amount"]);
+        let setup_data = this.calc.huim.mass_get(["minion", "miniontier", "amount"]);
         const materials = this.calc.md.minion_cost_sum(setup_data["minion"], setup_data["miniontier"]);
         const extra_costs_string = this.calc.extracost.get(true);
         let materials_string = Object.keys(materials).filter(material => material in this.calc.md.calculator_data).map(material => `${materials[material] * setup_data["amount"]} ${this.calc.md.get_display(material)}`).join(", ");
@@ -103,7 +103,7 @@ class Calc_add_ons {
                 "TIMESTALK": 1,
             }
         };
-        let setup_data = this.calc.gui.mass_get(this.calc.md.id_order, false, true);
+        let setup_data = this.calc.huim.mass_get(this.calc.md.id_order, false, true);
         let coins_per_copper = [];
         for (let [mutation, base_copper] of Object.entries({ "ALL_IN_ALOE": 2300, "PHANTOMLEAF": 1500, "ZOMBUD": 500, "FLESHTRAP": 180 })) {
             coins_per_copper.push((this.calc.get_price(mutation, setup_data, "buy", "bazaar") + base_copper * 2000) / (base_copper * 1.6));
@@ -132,7 +132,7 @@ class Calc_add_ons {
 
     setup_repay_time() {
         // Outputs the time (in days) it take for a setup to repay itself
-        let setup_data = this.calc.gui.mass_get(["time_seconds", "setupcost", "total_profit"]);
+        let setup_data = this.calc.huim.mass_get(["time_seconds", "setupcost", "total_profit"]);
         let setupcost = setup_data["setupcost"];
         let profit = setup_data["total_profit"];
         if (profit < 0) {
@@ -151,7 +151,7 @@ class Calc_add_ons {
     };
 
     async basic_minion_loop(results) {
-        let setup_data = this.calc.gui.mass_get(this.calc.md.id_order, false, true);
+        let setup_data = this.calc.huim.mass_get(this.calc.md.id_order, false, true);
         let cost_filter = results["setup_cost_limit"];
         if (cost_filter === 0) {
             cost_filter = Infinity;
@@ -208,7 +208,7 @@ class Calc_add_ons {
                 calculated_setup_costs[loop_minion] = outputs["setupcost"];
             };
         };
-        if (this.calc.gui.get_length(calculated_setup_profits) === 0) {
+        if (this.calc.huim.get_length(calculated_setup_profits) === 0) {
             this.calc.collect_add_on_output("Basic Minion Loop", "No setups pass the cost filter");
             return;
         };
@@ -240,13 +240,13 @@ class Calc_add_ons {
             };
             output_str += "\n";
         };
-        output_str += `\nMinion: profit, setup cost (limit: ${this.calc.gui.format_number_to_string(cost_filter)})`;
+        output_str += `\nMinion: profit, setup cost (limit: ${this.calc.huim.format_number_to_string(cost_filter)})`;
         for (let i = 1; i <= 10; i++) {
-            if (this.calc.gui.get_length(calculated_setup_profits) === 0) {
+            if (this.calc.huim.get_length(calculated_setup_profits) === 0) {
                 break;
             };
             let top_minion = Object.keys(calculated_setup_profits).reduce((a, b) => calculated_setup_profits[a] > calculated_setup_profits[b] ? a : b);
-            output_str += "\n" + this.calc.md.get_display(top_minion) + ": " + this.calc.gui.format_number_to_string(calculated_setup_profits[top_minion]) + ", " + this.calc.gui.format_number_to_string(calculated_setup_costs[top_minion]);
+            output_str += "\n" + this.calc.md.get_display(top_minion) + ": " + this.calc.huim.format_number_to_string(calculated_setup_profits[top_minion]) + ", " + this.calc.huim.format_number_to_string(calculated_setup_costs[top_minion]);
             delete calculated_setup_profits[top_minion];
         };
         if (markdown_output) {
@@ -272,8 +272,8 @@ class Calc_add_ons {
     bad_luck_inferno(setup_data=null, outputs=null, return_value=false) {
         // Outputs the profit of the common Hypergolic drops and the price per Inferno Vertex
         if (setup_data === null) {
-            setup_data = this.calc.gui.mass_get(["fuel", "inferno_grade", "bazaar_buy_type", "bazaar_sell_type", "bazaar_taxes", "bazaar_flipper", ...Object.keys(this.calc.md.mayor_perks)]);
-            outputs = this.calc.gui.mass_get(["total_profit", "itemtype_profit", "harvests"]);
+            setup_data = this.calc.huim.mass_get(["fuel", "inferno_grade", "bazaar_buy_type", "bazaar_sell_type", "bazaar_taxes", "bazaar_flipper", ...Object.keys(this.calc.md.mayor_perks)]);
+            outputs = this.calc.huim.mass_get(["total_profit", "itemtype_profit", "harvests"]);
         };
         if (setup_data["fuel"] != "INFERNO_FUEL") {
             this.calc.collect_add_on_output("Bad Luck Inferno", "No Inferno Minion Fuel Found");
@@ -297,12 +297,12 @@ class Calc_add_ons {
         let per_vertex = this.calc.get_price("INFERNO_VERTEX", setup_data, "sell", "bazaar");
         let interval_min = no_rng_profit_average - per_vertex * interval_radius_vertex_amount
         let interval_max = no_rng_profit_average + per_vertex * interval_radius_vertex_amount
-        this.calc.collect_add_on_output("Bad Luck Inferno Profit", `average: ${this.calc.gui.format_number_to_string(no_rng_profit_average)}, 95% of cases: ${this.calc.gui.format_number_to_string(interval_min)} -- ${this.calc.gui.format_number_to_string(interval_max)}, average (no Vertexes): ${this.calc.gui.format_number_to_string(no_rng_profit_average - item_type_profit["INFERNO_VERTEX"])}`);
+        this.calc.collect_add_on_output("Bad Luck Inferno Profit", `average: ${this.calc.huim.format_number_to_string(no_rng_profit_average)}, 95% of cases: ${this.calc.huim.format_number_to_string(interval_min)} -- ${this.calc.huim.format_number_to_string(interval_max)}, average (no Vertexes): ${this.calc.huim.format_number_to_string(no_rng_profit_average - item_type_profit["INFERNO_VERTEX"])}`);
         return;
     };
 
     async inferno_minion_loop(results) {
-        let setup_data = this.calc.gui.mass_get(this.calc.md.id_order, false, true);
+        let setup_data = this.calc.huim.mass_get(this.calc.md.id_order, false, true);
         let calculated_setup_profits = {};
         let calculated_setup_bad_luck_profits = {};
         let calculated_setup_costs = {};
@@ -341,7 +341,7 @@ class Calc_add_ons {
                 };
             };
         };
-        if (this.calc.gui.get_length(calculated_setup_bad_luck_profits) === 0) {
+        if (this.calc.huim.get_length(calculated_setup_bad_luck_profits) === 0) {
             this.calc.collect_add_on_output("Inferno Minion Loop", "No setups pass the cost filter");
             return;
         };
@@ -354,13 +354,13 @@ class Calc_add_ons {
         } else {
             output_str += "\n";
         };
-        output_str += `\nTier, Amount (limit: ${this.calc.gui.format_number_to_string(minion_amount_limit)}): bad luck profit, setup cost (limit: ${this.calc.gui.format_number_to_string(cost_filter)}), true average profit`;
+        output_str += `\nTier, Amount (limit: ${this.calc.huim.format_number_to_string(minion_amount_limit)}): bad luck profit, setup cost (limit: ${this.calc.huim.format_number_to_string(cost_filter)}), true average profit`;
         for (let i = 1; i <= 10; i++) {
-            if (this.calc.gui.get_length(calculated_setup_bad_luck_profits) === 0) {
+            if (this.calc.huim.get_length(calculated_setup_bad_luck_profits) === 0) {
                 break;
             };
             let top_minion = Object.keys(calculated_setup_bad_luck_profits).reduce((a, b) => calculated_setup_bad_luck_profits[a] > calculated_setup_bad_luck_profits[b] ? a : b);
-            output_str += "\n" + top_minion + ": " + this.calc.gui.format_number_to_string(calculated_setup_bad_luck_profits[top_minion]) + ", " + this.calc.gui.format_number_to_string(calculated_setup_costs[top_minion]) + ", " + this.calc.gui.format_number_to_string(calculated_setup_profits[top_minion]);
+            output_str += "\n" + top_minion + ": " + this.calc.huim.format_number_to_string(calculated_setup_bad_luck_profits[top_minion]) + ", " + this.calc.huim.format_number_to_string(calculated_setup_costs[top_minion]) + ", " + this.calc.huim.format_number_to_string(calculated_setup_profits[top_minion]);
             delete calculated_setup_bad_luck_profits[top_minion];
         };
         if (markdown_output) {
@@ -384,24 +384,24 @@ class Calc_add_ons {
     };
 
     basic_minion_loop_inputs() {
-        this.calc.gui.edit_vars("basic_minion_loop");
+        this.calc.huim.edit_vars("basic_minion_loop");
         return;
     };
 
     inferno_minion_loop_inputs() {
-        this.calc.gui.edit_vars("inferno_minion_loop");
+        this.calc.huim.edit_vars("inferno_minion_loop");
         return;
     };
 
     collection_maxing_inputs() {
-        this.calc.gui.edit_vars("collection_maxing");
+        this.calc.huim.edit_vars("collection_maxing");
         return;
     };
 
     async collection_maxing(results) {
         let collection = results["collection"];
         let display_name = `${this.calc.md.get_display(collection)} Collection Maxing`;
-        let setup_data = this.calc.gui.mass_get(this.calc.md.id_order, false, true);
+        let setup_data = this.calc.huim.mass_get(this.calc.md.id_order, false, true);
         let calculated_setup_profits = {};
         let calculated_setup_costs = {};
         let calculated_collection_max_cost = {};
@@ -433,7 +433,7 @@ class Calc_add_ons {
         setup_data["empty_time_unit"] = results["time_limit_unit"];
 
         // check run
-        outputs = await this.calc.calculate(false, setup_data, true);
+        let outputs = await this.calc.calculate(false, setup_data, true);
         if (!(collection in outputs["collections"])) {
             this.calc.collect_add_on_output(display_name, `This setup does not make ${this.calc.md.get_display(collection)} Collection`);
             return;
@@ -441,7 +441,6 @@ class Calc_add_ons {
         
         const loop_tiers = [...Array(this.calc.md.max_tier_minion(setup_data["minion"]) + 1).keys()].splice(1);
         const loop_amounts = [...Array(minion_amount_limit + 1).keys()].splice(1);
-        let outputs;
         for (const loop_tier of loop_tiers) {
             setup_data["miniontier"] = loop_tier;
             for (const loop_amount of loop_amounts) {
@@ -458,7 +457,7 @@ class Calc_add_ons {
                 };
             };
         };
-        if (this.calc.gui.get_length(calculated_collection_max_cost) === 0) {
+        if (this.calc.huim.get_length(calculated_collection_max_cost) === 0) {
             this.calc.collect_add_on_output(display_name, "No setups pass the filters");
             return;
         };
@@ -467,9 +466,9 @@ class Calc_add_ons {
         setup_data["bazaar_update_txt"] = this.calc.bazaar_update_txt.get();
         let output_str;
         if (markdown_output) {
-            output_str = "\n### " + display_name + " (Goal: `" + this.calc.gui.format_number_to_string(collection_amount) + "`)\nMinion: `" + this.calc.md.get_display(setup_data["minion"]) + "`";
+            output_str = "\n### " + display_name + " (Goal: `" + this.calc.huim.format_number_to_string(collection_amount) + "`)\nMinion: `" + this.calc.md.get_display(setup_data["minion"]) + "`";
         } else {
-            output_str = "\n" + display_name + " (Goal: " + this.calc.gui.format_number_to_string(collection_amount) + ")\nMinion: " + this.calc.md.get_display(setup_data["minion"]);
+            output_str = "\n" + display_name + " (Goal: " + this.calc.huim.format_number_to_string(collection_amount) + ")\nMinion: " + this.calc.md.get_display(setup_data["minion"]);
         };
         output_str += this.calc.text_output(setup_data, {}, this.output_order_inputs, markdown_output, false);
         if (markdown_output) {
@@ -477,14 +476,14 @@ class Calc_add_ons {
         } else {
             output_str += "\n";
         };
-        output_str += `\nTier, Amount (limit: ${this.calc.gui.format_number_to_string(minion_amount_limit)}): max collection cost, time (limit: ${this.calc.gui.format_number_to_string(time_filter)} ${setup_data["empty_time_unit"]}), setup cost (limit: ${this.calc.gui.format_number_to_string(cost_filter)}), profit`;
+        output_str += `\nTier, Amount (limit: ${this.calc.huim.format_number_to_string(minion_amount_limit)}): max collection cost, time (limit: ${this.calc.huim.format_number_to_string(time_filter)} ${setup_data["empty_time_unit"]}), setup cost (limit: ${this.calc.huim.format_number_to_string(cost_filter)}), profit`;
 
         for (let i = 1; i <= 10; i++) {
-            if (this.calc.gui.get_length(ordering_data) === 0) {
+            if (this.calc.huim.get_length(ordering_data) === 0) {
                 break;
             };
             let top_minion = Object.keys(ordering_data).reduce((a, b) => ordering_data[a] < ordering_data[b] ? a : b);
-            output_str += "\n" + top_minion + ": " + this.calc.gui.format_number_to_string(calculated_collection_max_cost[top_minion]) + ", " + `${this.calc.gui.format_number_to_string(calculated_needed_time[top_minion])} ${setup_data["empty_time_unit"]}` + ", " + this.calc.gui.format_number_to_string(calculated_setup_costs[top_minion]) + ", " + this.calc.gui.format_number_to_string(calculated_setup_profits[top_minion]);
+            output_str += "\n" + top_minion + ": " + this.calc.huim.format_number_to_string(calculated_collection_max_cost[top_minion]) + ", " + `${this.calc.huim.format_number_to_string(calculated_needed_time[top_minion])} ${setup_data["empty_time_unit"]}` + ", " + this.calc.huim.format_number_to_string(calculated_setup_costs[top_minion]) + ", " + this.calc.huim.format_number_to_string(calculated_setup_profits[top_minion]);
             delete ordering_data[top_minion];
         };
         output_str += "\n";
@@ -510,12 +509,12 @@ class Calc_add_ons {
     };
 
     partial_setup_cost_inputs() {
-        this.calc.gui.edit_vars("partial_setup_cost");
+        this.calc.huim.edit_vars("partial_setup_cost");
         return;
     };
 
     partial_setup_cost(results) {
-        let outputs = this.calc.gui.mass_get(["setupcost_breakdown"]);
+        let outputs = this.calc.huim.mass_get(["setupcost_breakdown"]);
         let partial_cost = 0;
         let used_parts = [];
         for (let [setup_part, state] of Object.entries(results)) {
@@ -528,18 +527,18 @@ class Calc_add_ons {
             this.calc.collect_add_on_output("Partial Setup Cost", "No setup parts pass the filter");
             return;
         };
-        this.calc.collect_add_on_output("Partial Setup Cost", this.calc.gui.format_number_to_string(partial_cost) + " for " + used_parts.join(", "));
+        this.calc.collect_add_on_output("Partial Setup Cost", this.calc.huim.format_number_to_string(partial_cost) + " for " + used_parts.join(", "));
         return;
     };
 
     manual_harvesting_inputs() {
-        this.calc.gui.edit_vars("manual_harvesting");
+        this.calc.huim.edit_vars("manual_harvesting");
         return;
     };
 
     manual_harvesting(results) {
         let magic_find = results["magic_find"];
-        let setup_data = this.calc.gui.mass_get(this.calc.md.id_order, false, true);
+        let setup_data = this.calc.huim.mass_get(this.calc.md.id_order, false, true);
         
         let minion_type = setup_data["minion"];
         let minion_tier = setup_data["miniontier"];
@@ -550,7 +549,7 @@ class Calc_add_ons {
         let clock_override = false;
         setup_data["enchanted_clock"] = false;
         
-        if (this.md.has_data_tag(minion_type, "only_harvests")) {
+        if (this.calc.md.has_data_tag(minion_type, "only_harvests")) {
             this.calc.collect_add_on_output("Manual Harvesting", "Cannot manually harvest Fishing Minion");
             return;
         };
@@ -608,11 +607,11 @@ class Calc_add_ons {
         
         // multiply drops by minion amount
         // all processes as calculated above should be linear with minion amount
-        this.calc.gui.deepmultiply(drops_list, minion_amount);
+        this.calc.huim.deepmultiply(drops_list, minion_amount);
         
         let [sell_location, hopper_multiplier] = this.calc.get_sell_location(setup_data);
         // Collection
-        let collections = this.get_collections(drops_list);
+        let collections = this.calc.get_collections(drops_list);
         // Coins
         let [item_profit, per_item_profit, per_item_sell_location] = this.calc.get_item_profit(sell_location, hopper_multiplier, drops_list, setup_data);
         // XP
@@ -661,7 +660,7 @@ class Calc_add_ons {
             outputs["pets_levelled"][pet_slot] = setup_pets[pet_slot]["levelled_pets"];
         };
         
-        this.calc.gui.deepmultiply(outputs, timeratio)
+        this.calc.huim.deepmultiply(outputs, timeratio)
         outputs["fuelamount"] = Math.ceil(outputs["fuelamount"] / minion_amount) * minion_amount
         Object.assign(outputs, {
             "available_storage": 0,
@@ -680,8 +679,8 @@ class Calc_add_ons {
             "used_pet_prices": used_pet_prices,
             "optimal_tier_free_will": free_will_optimal_tier,
         })
-        this.calc.gui.mass_set(outputs, false, true)
-        this.calc.collect_add_on_output("Manual Harvesting", ", ".join(manual_harvesting_notes))
+        this.calc.huim.mass_set(outputs, false, true)
+        this.calc.collect_add_on_output("Manual Harvesting", manual_harvesting_notes.join(", "))
         return
     };
 };

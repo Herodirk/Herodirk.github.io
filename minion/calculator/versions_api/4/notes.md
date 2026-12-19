@@ -205,6 +205,12 @@ If data has been checked but still isn't a logical value, then there is "correct
 - FLINT.collection: correct (2026-12-7)
 - ENCHANTED_FLINT.collection: correct (2026-12-7)
 
+### Stack Sizes:
+The following items are normally only stackable to 16, while in the minions they can stack up to 64, even when it visually does not look like it:
+- EGG
+- ENCHANTED_EGG
+- ENDER_PEARL
+- ENCHANTED_ENDER_PEARL
 
 ### Miscellaneous
 The following items are not in Hypixel's Item API:

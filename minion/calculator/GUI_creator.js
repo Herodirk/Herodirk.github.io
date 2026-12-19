@@ -1,6 +1,6 @@
 class GUI_creator {
     constructor(main) {
-        this.main = main
+        this.main = main;
         this.switches = {};
         this.reduced_amounts = {0: "", 1: "k", 2: "M", 3: "B", 4: "T", 5: "Q"};
         this.expanded_amounts = {"": 0, "k": 1, "M": 2, "B": 3, "T": 4, "Q": 5, "K": 1, "m": 2, "b": 3, "t": 4, "q": 5};
@@ -327,7 +327,7 @@ class GUI_creator {
         if (controlvar === null) {
             return () => this.toggle_switch(switch_id, null);
         } else {
-            return () => this.toggle_switch(switch_id, this.get_value(controlvar));
+            return () => this.toggle_switch(switch_id, this.main.var_dict[controlvar].get_ui(true));
         };
     };
 
@@ -437,7 +437,7 @@ class GUI_creator {
         };
     };
 
-    get_value(id) {
+    get_value(id, auto_format_number=true) {
         let html_element = document.getElementById(id);
         let value;
         if (html_element === null) {
@@ -451,10 +451,8 @@ class GUI_creator {
         } else {
             value = html_element.value;
         };
-        if (typeof value === "string") {
-            if (!isNaN(value) && !isNaN(parseFloat(value))) {
-                return Number(value);
-            };
+        if (auto_format_number && typeof value === "string" && !isNaN(value) && !isNaN(parseFloat(value))) {
+            return Number(value);
         };
         return value;
     };
@@ -524,11 +522,11 @@ class GUI_creator {
         try {
             isolated_number = number.match(this.regex_shorthand_number)[0]
         } catch(error) {
+            isolated_number = fallback
+            console.log("ERROR - format_str_to_number - failed to parse number: " + number + ", " + typeof(number))
             if (fallback === null) {
                 return null;
             };
-            isolated_number = fallback
-            console.log("ERROR - format_str_to_number - failed to parse number: " + number + ", " + typeof(number))
         }
         let scale_letter = isolated_number.slice(-1);
         let numerical_part = isolated_number.slice(0, -1);
@@ -580,11 +578,11 @@ class GUI_creator {
         for (let [var_key, var_data] of Object.entries(this.edit_vars_requests[request_id]["variables"])) {
             let var_val;
             if (var_data === null) {
-                var_val = this.get_value(request_id + "_" + var_key);
+                var_val = this.get_value(request_id + "_" + var_key, false);
             } else if (typeof var_data === "object") {
                 var_val = var_data;
             } else {
-                var_val = this.get_value(var_data);
+                var_val = this.get_value(var_data, false);
             };
             if (var_key in this.edit_vars_requests[request_id]["parse_funcs"] && this.edit_vars_requests[request_id]["parse_funcs"][var_key] !== null) {
                 results[var_key] = this.edit_vars_requests[request_id]["parse_funcs"][var_key](var_val);
@@ -728,13 +726,15 @@ class Hvar {
         };
         let translation = null;
         let reverse_translation = null;
+        this.translation_dict = {};
+        this.reverse_translation_dict = {};
         if (this.options !== null && !(this.options instanceof Array)) {
-            translation = (x, d=this.options) => d[x];
-            let reverse_translation_dict = {};
+            this.translation_dict = JSON.parse(JSON.stringify(this.options));
+            translation = (x) => this.translation_dict[x];
             for (let [untranslated, translated] of Object.entries(this.options)) {
-                reverse_translation_dict[translated] = untranslated;
+                this.reverse_translation_dict[translated] = untranslated;
             };
-            reverse_translation = (x, d=reverse_translation_dict) => d[x]
+            reverse_translation = (x) => this.reverse_translation_dict[x]
             this.options = Object.values(this.options);
         };
         this.formatting_function = this.huim.function_composition(inputted_data["formatting_function"], reverse_translation)
@@ -766,10 +766,19 @@ class Hvar {
         if (document.getElementById(this.key) === null) {
             return;
         };
-        if (return_val) {
-            return this.huim.get_value(this.key);
+        let val = this.huim.get_value(this.key, false);
+        if (this.dtype == "number") {
+            if (!isNaN(val) && !isNaN(parseFloat(val))) {
+                val = Number(val);
+            } else {
+                console.warn(`Failed to read a valid number from UI for ${this.key}, defaulting to initial value`)
+                val = this.initial;
+            };
         };
-        this.set(this.huim.get_value(this.key), true);
+        if (return_val) {
+            return val;
+        };
+        this.set(val, true);
         return;
     };
 
@@ -831,7 +840,7 @@ class Hvar {
             return;
         };
         if (!(formatted)) {
-            new_list = Array.from(new_list, this.formatting_function);
+            new_list = Array.from(new_list, x => this.formatting_function(x));
         };
         if (!(new_list.every((list_item) => this.formatted_options.includes(list_item)))) {
             return;

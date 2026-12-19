@@ -1,24 +1,27 @@
 class converter {
-    constructor(json_data, huim) {
-        this.huim = huim;
-        this.huim.main = this;
+    constructor() {};
+    
+    async init() {
+        this.huim = new GUI_creator(this);
         this.var_dict = {};
         this.frames = {
             "inputs_grid": document.getElementById("inputs_grid"),
             "outputs_grid": document.getElementById("outputs_grid"),
         };
 
-        this.version_options = json_data["version_ranges"]["available"];
+        let version_ranges = await this.huim.call_API("https://herodirk.github.io/minion/calculator/versions_api/ranges.json", "Herodirk Github Data Version Ranges")
+
+        this.version_options = version_ranges["available"];
         this.load_id = new Hvar({"huim": this.huim, "key": "load_id", "vtype": "input", "dtype": "string", "frame": "inputs_grid", "display": "Initial ID", "initial": ""});
-        this.output_version = new Hvar({"huim": this.huim, "key": "output_version", "vtype": "input", "dtype": "string", "display": "Convert to", "frame": "inputs_grid", "initial": json_data["version_ranges"]["latest"], "options": this.version_options});
+        this.output_version = new Hvar({"huim": this.huim, "key": "output_version", "vtype": "input", "dtype": "string", "display": "Convert to", "frame": "inputs_grid", "initial": version_ranges["latest"], "options": this.version_options});
         this.converted_id = new Hvar({"huim": this.huim, "key": "converted_id", "vtype": "output", "dtype": "string", "display": "Converted ID", "frame": "outputs_grid", "initial": ""});
         this.id_container = new Hvar({"huim": this.huim, "key": "id_container", "vtype": "output", "dtype": "object", "display": "ID", "frame": "outputs_grid", "widget_width": 35, "widget_height": 1, "initial": []});
-        this.id_differences = new Hvar({"huim": this.huim, "key": "id_differences", "vtype": "output", "dtype": "object", "display": "Differences", "frame": "outputs_grid", "widget_width": 35, "widget_height": 10, "initial": {}})
+        this.id_differences = new Hvar({"huim": this.huim, "key": "id_differences", "vtype": "output", "dtype": "object", "display": "Differences", "frame": "outputs_grid", "widget_width": 35, "widget_height": 10, "initial": {}, "formatting_function": L => Array.from(Object.entries(L), (entry) => [entry[0] + ":", entry[1]])})
         this.loaded_version_data = {}  // "version number": {"id_order": [...], "input_options": {...}}
 
         let convertB = this.huim.create_button("Convert", () => this.convert.bind(this)(true), false);
         let copyB = this.huim.create_button("Copy", () => this.copy_id.bind(this)(true), false);
-        
+
         let inputLB = this.huim.genLabel("inputLB", "Inputs");
         let outputLB = this.huim.genLabel("outputLB", "Outputs");
 
@@ -39,36 +42,30 @@ class converter {
         for (let grid_key of Object.keys(this.grids)) {
             this.huim.fill_grid(this.huim.create_grid(this.grids[grid_key]), this.frames[grid_key]);
         };
-
-        for (const var_key of Object.keys(this.var_dict)) {
-            if (this.var_dict[var_key].initial !== null) {
-                this.var_dict[var_key].set(this.var_dict[var_key].initial);
-            };
-        };
         return;
     };
 
     get_var_options(var_key, input_options) {
         let var_options = null;
         if (var_key in input_options) {
+            console.log(input_options[var_key])
             if (input_options[var_key] instanceof Array) {
                 var_options = input_options[var_key];
             } else if (typeof input_options[var_key] === "string") {
-                var_options = Object.keys(input_options[input_options[var_key]]);
+                var_options = Object.values(input_options[input_options[var_key]]);
             } else {
-                var_options = Object.keys(input_options[var_key]);
+                var_options = Object.values(input_options[var_key]);
             };
         };
         return var_options;
     };
 
     async convert() {
-        let input_data = this.huim.get_from_GUI(["load_id", "output_version"])
+        let input_data = this.huim.mass_get(["load_id", "output_version"], false, true)
         let initial_id = input_data["load_id"];
         let [initial_version, template] = await this.decode_id(initial_id);
         if (initial_version === "ERROR") {
-            this.huim.send_to_GUI({"id_container": [template]});
-            this.update_listboxes();
+            this.huim.mass_set({"id_container": [template]});
             return;
         }
         let new_version = input_data["output_version"];
@@ -97,8 +94,7 @@ class converter {
             "id_container": [new_setup_id],
             "id_differences": differences
         };
-        this.huim.send_to_GUI(output_data);
-        this.update_listboxes();
+        this.huim.mass_set(output_data, false, true);
         return;
     };
 
@@ -200,11 +196,5 @@ class converter {
             return ["ERROR", "Invalid setup ID, ID incomplete"];
         };
         return [ID_version, setup_data];
-    };
-
-    update_listboxes() {
-        this.id_container.update_listbox();
-        this.id_differences.update_listbox();
-        return;
     };
 };
