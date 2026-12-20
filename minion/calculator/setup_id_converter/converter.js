@@ -48,7 +48,6 @@ class converter {
     get_var_options(var_key, input_options) {
         let var_options = null;
         if (var_key in input_options) {
-            console.log(input_options[var_key])
             if (input_options[var_key] instanceof Array) {
                 var_options = input_options[var_key];
             } else if (typeof input_options[var_key] === "string") {
@@ -65,9 +64,9 @@ class converter {
         let initial_id = input_data["load_id"];
         let [initial_version, template] = await this.decode_id(initial_id);
         if (initial_version === "ERROR") {
-            this.huim.mass_set({"id_container": [template]});
+            this.huim.mass_set({"id_container": [template]}, false, true);
             return;
-        }
+        };
         let new_version = input_data["output_version"];
         let new_version_data = await this.load_version_data(new_version);
         let var_options;
@@ -165,6 +164,9 @@ class converter {
         } catch(Exception) {
             return ["ERROR", "Invalid setup ID, could not find version number"];
         };
+        if (!(this.version_options.includes(ID_version))) {
+            return ["ERROR", "Setup ID version not supported by converter"];
+        }
         let ID_index = end_ver + 1;
         let version_data = await this.load_version_data(ID_version);
         let ID_order = version_data["id_order"];
